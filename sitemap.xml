@@ -1,89 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-    
-    <!-- Homepage - Highest priority as it's your main entry point -->
-    <url>
-        <loc>https://devtoolsninja.site/</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
-    </url>
-    
-    <!-- Tools Section -->
-    <url>
-        <loc>https://devtoolsninja.site/tools</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    
-    <!-- Popular Tools (example entries - adjust based on your actual tools) -->
-    <url>
-        <loc>https://devtoolsninja.site/tools/json-formatter</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://devtoolsninja.site/tools/base64-encoder</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://devtoolsninja.site/tools/regex-tester</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <!-- Documentation/Help Section -->
-   
-    
-    <!-- Blog Section (if applicable) -->
-    <url>
-        <loc>https://devtoolsninja.site/blog</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    
-    <!-- Example blog posts (if applicable) -->
-  
-    
-    <!-- About Page -->
-    <url>
-        <loc>https://devtoolsninja.site/about</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    
-    <!-- Contact Page -->
-    <url>
-        <loc>https://devtoolsninja.site/contact</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    
-    <!-- Privacy Policy (important for compliance) -->
-    <url>
-        <loc>https://devtoolsninja.site/privacy</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.3</priority>
-    </url>
-    
-    <!-- Terms of Service -->
-    <url>
-        <loc>https://devtoolsninja.site/terms</loc>
-        <lastmod>2024-01-01</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.3</priority>
-    </url>
-    
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url><loc>https://devtoolsninja.shop/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
+        <url><loc>https://devtoolsninja.shop/image-tools.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/code-tools.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/pdf-tools.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/video-tools.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/background-remover.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/qr-code-generator.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/age-calculator.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/bmi-calculator.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/emi-calculator.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/percentage-calculator.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/image-to-text.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/img-to-pdf.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/tag.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/aieditor.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/videodn.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/amr-unit-converter.html</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+        <url><loc>https://devtoolsninja.shop/about.html</loc><lastmod>2026-12-12</lastmod><priority>0.5</priority></url>
+        <url><loc>https://devtoolsninja.shop/contact.html</loc><lastmod>2026-12-12</lastmod><priority>0.5</priority></url>
+        <url><loc>https://devtoolsninja.shop/blog.html</loc><lastmod>2026-12-12</lastmod><priority>0.5</priority></url>
+        <url><loc>https://devtoolsninja.shop/privacy.html</loc><lastmod>2026-12-12</lastmod><priority>0.3</priority></url>
+        <url><loc>https://devtoolsninja.shop/terms-and-conditions.html</loc><lastmod>2026-12-12</lastmod><priority>0.3</priority></url>
 </urlset>
