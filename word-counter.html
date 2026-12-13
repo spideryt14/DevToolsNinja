@@ -4,59 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Word Counter - Count Words &amp; Characters Online Free | DevTools Ninja</title>
-<meta name="description" content="Count words, characters, sentences and paragraphs free online with the DevTools Ninja word counter. See reading time, speaking time and keyword density as you type.">
+<meta name="description" content="Free online word counter and character counter. Count words, characters, sentences and paragraphs as you type, with reading time, speaking time, keyword density and readability score.">
+<meta name="keywords" content="word counter, character counter, count words, word count, letter count, character count, keyword density, reading time calculator">
 <link rel="canonical" href="https://devtoolsninja.shop/word-counter.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DevTools Ninja">
 <meta property="og:title" content="Word Counter - Count Words &amp; Characters Online Free | DevTools Ninja">
-<meta property="og:description" content="Count words, characters, sentences and paragraphs free online. See reading time, speaking time and keyword density as you type.">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs free online. See reading time, speaking time, keyword density and readability as you type.">
 <meta property="og:url" content="https://devtoolsninja.shop/word-counter.html">
 <meta property="og:image" content="https://devtoolsninja.shop/favicon.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Word Counter - Count Words &amp; Characters Online Free | DevTools Ninja">
-<meta name="twitter:description" content="Count words, characters, sentences and paragraphs free online. See reading time, speaking time and keyword density as you type.">
+<meta name="twitter:description" content="Count words, characters, sentences and paragraphs free online. See reading time, speaking time, keyword density and readability as you type.">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-:root{--primary:#6c5ce7;--secondary:#a29bfe;--dark:#2d3436;--light:#f5f6fa;--success:#00b894;--danger:#d63031}
+:root{--primary:#6c5ce7;--secondary:#a29bfe;--dark:#2d3436;--success:#00b894;--danger:#d63031;--warn:#e17055}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%);background-size:200% 200%;animation:gradientShift 15s ease infinite;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.logo-container{margin-bottom:16px;text-align:center}
-.logo-container img{width:120px;height:auto;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
-nav a{background:rgba(255,255,255,.85);color:var(--dark);text-decoration:none;font-weight:500;font-size:14px;padding:8px 16px;border-radius:50px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
-nav a:hover{background:var(--primary);color:#fff}
-.tool{background:#fff;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.1);width:100%;max-width:820px;padding:30px}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.logo-container{margin-bottom:16px;text-align:center;animation:fadeSlideUp .6s ease both}
+.logo-container img{width:120px;height:auto;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.1);transition:transform .35s ease}
+.logo-container img:hover{transform:scale(1.05) rotate(-2deg)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px;animation:fadeSlideUp .6s .08s ease both}
+nav a{background:rgba(255,255,255,.85);color:var(--dark);text-decoration:none;font-weight:500;font-size:14px;padding:8px 16px;border-radius:50px;box-shadow:0 4px 10px rgba(0,0,0,.08);transition:all .25s ease}
+nav a:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+nav a:active{transform:translateY(0) scale(.97)}
+.tool{background:#fff;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.1);width:100%;max-width:860px;padding:30px;animation:fadeSlideUp .65s .15s ease both}
 h1{color:var(--dark);text-align:center;font-weight:600;position:relative;margin-bottom:24px}
 h1::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80px;height:3px;background:var(--primary);border-radius:3px}
 .intro{text-align:center;color:#555;margin-bottom:20px;line-height:1.6}
 label{display:block;margin-bottom:8px;color:var(--dark);font-weight:500}
-textarea{width:100%;min-height:220px;padding:15px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;line-height:1.6;background:#f9f9f9;resize:vertical}
+textarea{width:100%;min-height:220px;padding:15px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;line-height:1.6;background:#f9f9f9;resize:vertical;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
 textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(108,92,231,.2);outline:none;background:#fff}
-.button-group{display:flex;gap:15px;margin:18px 0}
-button{flex:1;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:500;cursor:pointer;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-button:hover{transform:translateY(-2px)}
+.button-group{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+button{flex:1 1 140px;padding:14px;border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.1);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.16);filter:brightness(1.06)}
+button:active{transform:translateY(0) scale(.97);box-shadow:0 2px 6px rgba(0,0,0,.14)}
 .copy-btn{background:var(--primary)}
+.paste-btn{background:#0984e3}
+.download-btn{background:var(--success)}
 .clear-btn{background:var(--danger)}
-#status{text-align:center;color:var(--success);font-size:14px;min-height:20px;margin-bottom:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0 24px}
-.stat{background:linear-gradient(135deg,#f5f7fa 0%,#e0e5ec 100%);border:1px solid #e0e0e0;border-radius:12px;padding:16px;text-align:center}
-.stat .value{font-size:24px;font-weight:700;color:var(--primary)}
+#status{text-align:center;color:var(--success);font-size:14px;min-height:20px;margin-bottom:8px;transition:opacity .3s ease}
+.limit-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 4px}
+.limit-row label{margin:0}
+select{padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;background:#f9f9f9;cursor:pointer;transition:border-color .25s ease}
+select:focus{border-color:var(--primary);outline:none}
+.progress-track{width:100%;height:14px;background:#ececf5;border-radius:50px;overflow:hidden;margin:10px 0 6px}
+#limitBar{height:100%;width:0%;border-radius:50px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .45s cubic-bezier(.22,1,.36,1),background .3s ease}
+#limitBar.over{background:linear-gradient(90deg,var(--warn),var(--danger))}
+#limitText{font-size:13px;color:#555;margin-bottom:14px}
+h2{color:var(--dark);font-size:19px;margin:22px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{background:linear-gradient(135deg,#f5f7fa 0%,#e0e5ec 100%);border:1px solid #e0e0e0;border-radius:12px;padding:16px;text-align:center;transition:transform .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(108,92,231,.16)}
+.stat .value{font-size:23px;font-weight:700;color:var(--primary);word-break:break-word}
 .stat .name{font-size:13px;color:#555;margin-top:4px}
-h2{color:var(--dark);font-size:20px;margin-bottom:12px}
-#keywordList{list-style:none}
-#keywordList li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid #eee;color:#444}
-#keywordList li span:last-child{font-weight:600;color:var(--primary);white-space:nowrap}
+.stat .sub{font-size:12px;color:#777;margin-top:2px}
+.density-list{list-style:none}
+.density-list li{padding:9px 12px;border-bottom:1px solid #eee;color:#444;animation:fadeSlideUp .4s ease both}
+.density-row{display:flex;justify-content:space-between;gap:12px}
+.density-row span:last-child{font-weight:600;color:var(--primary);white-space:nowrap}
+.bar-track{height:8px;background:#ececf5;border-radius:50px;margin-top:6px;overflow:hidden}
+.bar-fill{height:100%;width:0%;border-radius:50px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .6s cubic-bezier(.22,1,.36,1)}
 .empty{color:#777;font-size:14px}
-section.info{width:100%;max-width:820px;margin:24px auto 0;padding:24px;box-sizing:border-box;background:#fff;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.1);color:#444;line-height:1.7}
+section.info{width:100%;max-width:860px;margin:24px auto 0;padding:24px;background:#fff;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.1);color:#444;line-height:1.7;animation:fadeSlideUp .65s .25s ease both}
 section.info h2{margin:18px 0 10px}
 section.info h2:first-child{margin-top:0}
 section.info h3{color:var(--dark);margin:14px 0 4px;font-size:16px}
 section.info ol,section.info ul{margin-left:22px}
 section.info a{color:var(--primary)}
 footer{margin-top:30px;text-align:center;color:var(--dark);font-size:14px;opacity:.75}
-@media(max-width:600px){body{padding:14px}.tool,section.info{padding:20px}.button-group{flex-direction:column}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){body{padding:14px}.tool,section.info{padding:20px}.stats{grid-template-columns:1fr 1fr}button{flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -70,42 +91,72 @@ footer{margin-top:30px;text-align:center;color:var(--dark);font-size:14px;opacit
 </nav>
 <main class="tool">
 <h1>Word Counter</h1>
-<p class="intro">Type or paste your text below and the counts update as you type. This tool counts words, characters, sentences and paragraphs, estimates reading and speaking time, and shows your most repeated keywords. Everything runs in your browser, so your text is not sent anywhere.</p>
+<p class="intro">Type or paste your text below and every count updates as you type: words, characters, sentences, paragraphs, reading and speaking time, keyword density, top phrases and a readability score. Everything runs in your browser, so your text is not sent anywhere.</p>
 <label for="textInput">Your text</label>
 <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
 <div class="button-group">
+<button type="button" class="paste-btn" id="pasteBtn">Paste from clipboard</button>
 <button type="button" class="copy-btn" id="copyBtn">Copy text</button>
+<button type="button" class="download-btn" id="downloadBtn">Download .txt</button>
 <button type="button" class="clear-btn" id="clearBtn">Clear</button>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
+<div class="limit-row">
+<label for="limitSelect">Character limit</label>
+<select id="limitSelect">
+<option value="280" selected>Twitter / X post (280)</option>
+<option value="160">Meta description (160)</option>
+<option value="160">SMS message (160)</option>
+<option value="2200">Instagram caption (2,200)</option>
+<option value="500">Short paragraph (500)</option>
+</select>
+</div>
+<div class="progress-track" aria-hidden="true"><div id="limitBar"></div></div>
+<p id="limitText">0 / 280 characters (0%)</p>
+<h2>Text counts</h2>
 <div class="stats">
 <div class="stat"><div class="value" id="wordCount">0</div><div class="name">Words</div></div>
 <div class="stat"><div class="value" id="charCount">0</div><div class="name">Characters (with spaces)</div></div>
 <div class="stat"><div class="value" id="charNoSpaceCount">0</div><div class="name">Characters (without spaces)</div></div>
 <div class="stat"><div class="value" id="sentenceCount">0</div><div class="name">Sentences</div></div>
 <div class="stat"><div class="value" id="paragraphCount">0</div><div class="name">Paragraphs</div></div>
+<div class="stat"><div class="value" id="lineCount">0</div><div class="name">Lines</div></div>
+</div>
+<h2>Time and readability</h2>
+<div class="stats">
 <div class="stat"><div class="value" id="readingTime">0 sec</div><div class="name">Reading time (est.)</div></div>
 <div class="stat"><div class="value" id="speakingTime">0 sec</div><div class="name">Speaking time (est.)</div></div>
+<div class="stat"><div class="value" id="pageCount">0</div><div class="name">Estimated pages</div><div class="sub">about 500 words per page</div></div>
+<div class="stat"><div class="value" id="fleschScore">0</div><div class="name">Flesch reading ease</div><div class="sub" id="fleschLabel">Add text to see your score</div></div>
+</div>
+<h2>Word details</h2>
+<div class="stats">
+<div class="stat"><div class="value" id="uniqueCount">0</div><div class="name">Unique words</div></div>
+<div class="stat"><div class="value" id="avgWordLength">0</div><div class="name">Average word length</div><div class="sub">characters</div></div>
+<div class="stat"><div class="value" id="longestWord">-</div><div class="name">Longest word</div></div>
 </div>
 <h2>Keyword density</h2>
-<p class="empty" id="keywordEmpty">Your most repeated words will appear here. Very common words such as &ldquo;the&rdquo;, &ldquo;and&rdquo; and &ldquo;to&rdquo; are ignored.</p>
-<ul id="keywordList"></ul>
+<p class="empty" id="keywordEmpty">Your most repeated words will appear here with density bars. Very common words such as &ldquo;the&rdquo;, &ldquo;and&rdquo; and &ldquo;to&rdquo; are ignored.</p>
+<ul class="density-list" id="keywordList"></ul>
+<h2>Top phrases (2 words)</h2>
+<p class="empty" id="phraseEmpty">Two-word phrases you repeat will appear here.</p>
+<ul class="density-list" id="phraseList"></ul>
 </main>
 <section class="info">
 <h2>How to use the word counter</h2>
 <ol>
-<li>Type or paste your text into the box above.</li>
-<li>Watch the word, character, sentence and paragraph counts update as you type, along with the estimated reading and speaking times.</li>
-<li>Check the keyword density list to see which words you repeat most often.</li>
-<li>Use Copy text to copy everything in the box, or Clear to start again with an empty box.</li>
+<li>Type your text, paste it with the Paste from clipboard button, or press Ctrl+V in the box.</li>
+<li>Watch the counts, reading and speaking times, readability score and keyword density update as you type.</li>
+<li>Pick a character limit, such as a Twitter / X post or a meta description, and watch the progress bar as you write.</li>
+<li>Use Copy text to copy everything in the box, Download .txt to save it as a text file, or Clear to start again.</li>
 </ol>
 <h2>Word counter FAQs</h2>
 <h3>How are words and characters counted?</h3>
-<p>Words are groups of characters separated by spaces or line breaks. Characters are shown both including spaces and with spaces removed, so you can check limits that count either way.</p>
-<h3>How are reading and speaking times estimated?</h3>
-<p>Reading time assumes about 200 words per minute and speaking time about 150 words per minute. They are estimates only, as real speeds vary from person to person.</p>
+<p>Words are groups of characters separated by spaces or line breaks. Characters are shown both including spaces and with spaces removed, so you can check limits that count either way. Paragraphs are blocks of text separated by a blank line.</p>
+<h3>How are reading time, speaking time and readability estimated?</h3>
+<p>Reading time assumes about 200 words per minute and speaking time about 150 words per minute, and the page estimate assumes about 500 words per page. The Flesch reading-ease score is worked out from your average sentence length and syllables per word; higher scores mean easier reading. All of these are estimates.</p>
 <h3>Is my text uploaded or stored?</h3>
-<p>No. The counting happens in your browser as you type. The text you enter is not sent to a server by this tool, and clearing the box or leaving the page removes it.</p>
+<p>No. The counting happens in your browser as you type. The text you enter is not sent to a server by this tool, and clearing the box or leaving the page removes it. Downloading saves the text as a .txt file on your own device.</p>
 <h2>Related tools</h2>
 <ul>
 <li><a href="tag.html">Generate tags for YouTube and social media with the Tag Generator</a></li>
@@ -119,14 +170,78 @@ footer{margin-top:30px;text-align:center;color:var(--dark);font-size:14px;opacit
 <script>
 (function(){
 var input=document.getElementById('textInput');
+var status=document.getElementById('status');
+var limitSelect=document.getElementById('limitSelect');
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var stopWords={the:1,and:1,to:1,of:1,a:1,an:1,in:1,is:1,it:1,you:1,that:1,he:1,was:1,for:1,on:1,are:1,with:1,as:1,i:1,his:1,they:1,be:1,at:1,one:1,have:1,this:1,from:1,or:1,had:1,by:1,but:1,not:1,what:1,all:1,were:1,we:1,when:1,your:1,can:1,said:1,there:1,use:1,each:1,which:1,she:1,do:1,how:1,if:1,will:1,up:1,other:1,about:1,out:1,many:1,then:1,them:1,these:1,so:1,some:1,her:1,would:1,make:1,like:1,him:1,into:1,time:1,has:1,look:1,two:1,more:1,write:1,go:1,see:1,number:1,no:1,way:1,could:1,people:1,my:1,than:1,first:1,been:1,call:1,who:1,its:1,now:1,find:1,long:1,down:1,day:1,did:1,get:1,come:1,made:1,may:1,over:1};
-function formatTime(words,wpm){
-if(!words)return '0 sec';
-var seconds=Math.round(words/wpm*60);
+function formatSeconds(seconds){
+seconds=Math.round(seconds);
 if(seconds<60)return seconds+' sec';
 var minutes=Math.floor(seconds/60);
 var rest=seconds%60;
 return rest?minutes+' min '+rest+' sec':minutes+' min';
+}
+function animateNumber(id,target,decimals,formatter){
+var el=document.getElementById(id);
+var from=parseFloat(el.dataset.value||'0');
+el.dataset.value=target;
+function render(value){el.textContent=formatter?formatter(value):value.toFixed(decimals);}
+if(reduced||from===target){render(target);return;}
+if(el._raf)cancelAnimationFrame(el._raf);
+var start=null;
+function step(timestamp){
+if(!start)start=timestamp;
+var progress=Math.min((timestamp-start)/350,1);
+var eased=1-Math.pow(1-progress,3);
+render(from+(target-from)*eased);
+if(progress<1)el._raf=requestAnimationFrame(step);
+}
+el._raf=requestAnimationFrame(step);
+}
+function syllables(word){
+word=word.toLowerCase().replace(/[^a-z]/g,'');
+if(!word)return 0;
+if(word.length<=3)return 1;
+word=word.replace(/(?:[^laeiouy]e|ed|es)$/,'');
+var groups=word.match(/[aeiouy]+/g);
+return Math.max(groups?groups.length:1,1);
+}
+function fleschLabel(score){
+if(score>=90)return 'Very easy to read';
+if(score>=80)return 'Easy to read';
+if(score>=70)return 'Fairly easy to read';
+if(score>=60)return 'Standard, plain English';
+if(score>=50)return 'Fairly difficult to read';
+if(score>=30)return 'Difficult to read';
+return 'Very confusing to read';
+}
+function renderDensity(listId,emptyId,items,totalWords){
+var list=document.getElementById(listId);
+list.innerHTML='';
+document.getElementById(emptyId).style.display=items.length?'none':'block';
+var max=items.length?items[0][1]:1;
+items.forEach(function(item,index){
+var li=document.createElement('li');
+li.style.animationDelay=(index*40)+'ms';
+var row=document.createElement('div');
+row.className='density-row';
+var name=document.createElement('span');
+name.textContent=item[0];
+var detail=document.createElement('span');
+detail.textContent=item[1]+(item[1]===1?' time':' times')+' ('+(totalWords?(item[1]/totalWords*100).toFixed(1):'0.0')+'%)';
+row.appendChild(name);
+row.appendChild(detail);
+var track=document.createElement('div');
+track.className='bar-track';
+var fill=document.createElement('div');
+fill.className='bar-fill';
+track.appendChild(fill);
+li.appendChild(row);
+li.appendChild(track);
+list.appendChild(li);
+var width=Math.max(item[1]/max*100,4);
+if(reduced){fill.style.width=width+'%';}else{requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width=width+'%';});});}
+});
 }
 function update(){
 var text=input.value;
@@ -135,48 +250,93 @@ var words=trimmed?trimmed.split(/\s+/).length:0;
 var sentences=(text.match(/[.!?]+(?=\s|$)/g)||[]).length;
 if(words>0&&sentences===0)sentences=1;
 var paragraphs=trimmed?trimmed.split(/\n\s*\n/).filter(function(p){return p.trim();}).length:0;
-document.getElementById('wordCount').textContent=words;
-document.getElementById('charCount').textContent=text.length;
-document.getElementById('charNoSpaceCount').textContent=text.replace(/\s/g,'').length;
-document.getElementById('sentenceCount').textContent=sentences;
-document.getElementById('paragraphCount').textContent=paragraphs;
-document.getElementById('readingTime').textContent=formatTime(words,200);
-document.getElementById('speakingTime').textContent=formatTime(words,150);
-var counts={};
+var lines=trimmed?text.replace(/\n+$/,'').split('\n').length:0;
 var tokens=text.toLowerCase().match(/[a-z0-9]+(?:'[a-z0-9]+)?/g)||[];
+var unique={};
+var totalLetters=0;
+var longest='';
+var syllableTotal=0;
+tokens.forEach(function(word){
+unique[word]=1;
+var clean=word.replace(/'/g,'');
+totalLetters+=clean.length;
+if(clean.length>longest.length)longest=clean;
+syllableTotal+=syllables(clean);
+});
+animateNumber('wordCount',words,0);
+animateNumber('charCount',text.length,0);
+animateNumber('charNoSpaceCount',text.replace(/\s/g,'').length,0);
+animateNumber('sentenceCount',sentences,0);
+animateNumber('paragraphCount',paragraphs,0);
+animateNumber('lineCount',lines,0);
+animateNumber('readingTime',words/200*60,0,formatSeconds);
+animateNumber('speakingTime',words/150*60,0,formatSeconds);
+animateNumber('pageCount',words/500,2);
+animateNumber('uniqueCount',Object.keys(unique).length,0);
+animateNumber('avgWordLength',tokens.length?totalLetters/tokens.length:0,1);
+document.getElementById('longestWord').textContent=longest||'-';
+var score=0;
+if(words>0&&sentences>0){score=206.835-1.015*(words/sentences)-84.6*(syllableTotal/Math.max(tokens.length,1));score=Math.max(0,Math.min(100,score));}
+animateNumber('fleschScore',Math.round(score),0);
+document.getElementById('fleschLabel').textContent=words?fleschLabel(score):'Add text to see your score';
+var limit=parseInt(limitSelect.value,10);
+var percent=limit?text.length/limit*100:0;
+var bar=document.getElementById('limitBar');
+bar.style.width=Math.min(percent,100)+'%';
+bar.className=percent>100?'over':'';
+bar.id='limitBar';
+document.getElementById('limitText').textContent=text.length+' / '+limit+' characters ('+Math.round(percent)+'%)'+(percent>100?' - over the limit by '+(text.length-limit)+' characters':'');
+var counts={};
 tokens.forEach(function(word){if(!stopWords[word])counts[word]=(counts[word]||0)+1;});
 var top=Object.keys(counts).map(function(word){return[word,counts[word]];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,10);
-var list=document.getElementById('keywordList');
-list.innerHTML='';
-document.getElementById('keywordEmpty').style.display=top.length?'none':'block';
-top.forEach(function(item){
-var li=document.createElement('li');
-var name=document.createElement('span');
-name.textContent=item[0];
-var detail=document.createElement('span');
-detail.textContent=item[1]+(item[1]===1?' time':' times')+' ('+(words?(item[1]/words*100).toFixed(1):'0.0')+'%)';
-li.appendChild(name);
-li.appendChild(detail);
-list.appendChild(li);
-});
+renderDensity('keywordList','keywordEmpty',top,words);
+var phraseCounts={};
+for(var i=0;i<tokens.length-1;i++){
+if(stopWords[tokens[i]]||stopWords[tokens[i+1]])continue;
+var phrase=tokens[i]+' '+tokens[i+1];
+phraseCounts[phrase]=(phraseCounts[phrase]||0)+1;
+}
+var phrases=Object.keys(phraseCounts).map(function(p){return[p,phraseCounts[p]];}).filter(function(item){return item[1]>=2;}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,5);
+renderDensity('phraseList','phraseEmpty',phrases,words);
 }
 input.addEventListener('input',update);
+limitSelect.addEventListener('change',update);
 document.getElementById('clearBtn').addEventListener('click',function(){
 input.value='';
 update();
-document.getElementById('status').textContent='Text cleared.';
+status.textContent='Text cleared.';
 input.focus();
 });
 document.getElementById('copyBtn').addEventListener('click',function(){
-var status=document.getElementById('status');
 if(!input.value){status.textContent='There is no text to copy yet.';return;}
 function done(){status.textContent='Text copied.';}
 function fallback(){input.select();try{document.execCommand('copy');done();}catch(e){status.textContent='Copy failed. Select the text and copy it manually.';}}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(done,fallback);}else{fallback();}
 });
+document.getElementById('pasteBtn').addEventListener('click',function(){
+if(navigator.clipboard&&navigator.clipboard.readText){
+navigator.clipboard.readText().then(function(clipText){
+if(clipText){input.value=clipText;update();status.textContent='Text pasted from clipboard.';input.focus();}
+else{status.textContent='Your clipboard is empty.';}
+},function(){status.textContent='Paste was blocked by your browser. Click in the box and press Ctrl+V instead.';input.focus();});
+}else{status.textContent='Paste is not supported in this browser. Click in the box and press Ctrl+V instead.';input.focus();}
+});
+document.getElementById('downloadBtn').addEventListener('click',function(){
+if(!input.value){status.textContent='There is no text to download yet.';return;}
+var blob=new Blob([input.value],{type:'text/plain;charset=utf-8'});
+var url=URL.createObjectURL(blob);
+var link=document.createElement('a');
+link.href=url;
+link.download='word-counter-text.txt';
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+setTimeout(function(){URL.revokeObjectURL(url);},1000);
+status.textContent='Your text file has been downloaded.';
+});
 update();
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Word Counter","url":"https://devtoolsninja.shop/word-counter.html","description":"Count words, characters, sentences and paragraphs free online, with reading time, speaking time and keyword density.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Word Counter","url":"https://devtoolsninja.shop/word-counter.html","description":"Count words, characters, sentences and paragraphs free online, with reading time, speaking time, keyword density and readability score.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are words and characters counted?","acceptedAnswer":{"@type":"Answer","text":"Words are groups of characters separated by spaces or line breaks. Characters are shown both including spaces and with spaces removed. Paragraphs are blocks of text separated by a blank line."}},{"@type":"Question","name":"How are reading time, speaking time and readability estimated?","acceptedAnswer":{"@type":"Answer","text":"Reading time assumes about 200 words per minute, speaking time about 150 words per minute, and the page estimate about 500 words per page. The Flesch reading-ease score uses average sentence length and syllables per word."}},{"@type":"Question","name":"Is my text uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"No. The counting happens in your browser as you type and the text is not sent to a server by this tool."}}]}]}</script>
 </body>
 </html>
