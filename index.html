@@ -1536,7 +1536,7 @@ nav a:focus {
   var list = searchBox ? searchBox.querySelector('.suggestion-list') : null;
   if (!list) { list = document.createElement('ul'); list.className = 'suggestion-list'; searchBox.appendChild(list); }
   if (searchBox) { searchBox.style.position = 'relative'; searchBox.style.zIndex = '1002'; }
-  list.style.position = 'absolute'; list.style.top = '100%'; list.style.left = '0'; list.style.width = '100%'; list.style.zIndex = '1003';
+  list.style.position = 'absolute'; list.style.top = '100%'; list.style.left = '0'; list.style.width = '100%'; list.style.zIndex = '1003'; list.style.background = '#ffffff'; list.style.color = '#222222'; list.style.textAlign = 'left';
   function normalise(value) { return value.toLowerCase().trim().replace(/\s+/g, ' '); }
   function findMatches(query) {
     var q = normalise(query); if (!q) return [];
@@ -1554,10 +1554,10 @@ nav a:focus {
     var matches = findMatches(input.value); list.innerHTML = '';
     if (!matches.length) {
       var empty = document.createElement('li'); empty.textContent = 'No tools found';
-      empty.className = 'suggestion-item no-results'; list.appendChild(empty);
+      empty.className = 'suggestion-item no-results'; empty.style.color = '#222222'; empty.style.padding = '10px 14px'; list.appendChild(empty);
     } else {
       matches.forEach(function (tool) {
-        var item = document.createElement('li'); item.textContent = tool.name; item.className = 'suggestion-item';
+        var item = document.createElement('li'); item.textContent = tool.name; item.className = 'suggestion-item'; item.style.color = '#222222'; item.style.padding = '10px 14px'; item.style.cursor = 'pointer';
         item.addEventListener('click', function () { window.location.href = tool.url; });
         list.appendChild(item);
       });
