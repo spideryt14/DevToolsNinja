@@ -558,14 +558,14 @@
         }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
+<style>/* QA fix: hero visible on first paint, no waiting for entrance animation */ .hero .animate__animated{opacity:1!important;animation:none!important;transform:none!important;visibility:visible!important} header nav ul{margin:0;padding:0;list-style:none}</style></head>
 <body>
     <header>
         <div class="container header-content">
             <a href="#" class="logo">DevTools Ninja </a>
             <nav>
- <li><a href="index.html">Home</a></li>
-                <ul><li><a href="blog.html">Blog</a></li>
+ <ul><li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Blog</a></li>
                       <li><a href="#tools">Tools</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -615,7 +615,7 @@
             <div class="footer-content">
                 <div class="footer-logo">DevTools Ninja</div>
                 <div class="footer-links">
-                     <li><a href="index.html">Home</a></li>
+                     <ul><li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
                     <a href="#tools">Tools</a>
                     <li><a href="contact.html">Contact</a></li>
