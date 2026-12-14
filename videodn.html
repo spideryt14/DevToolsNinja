@@ -86,7 +86,7 @@
             100% { transform: rotate(360deg); }
         }
     </style>
-</head>
+<style>/* QA fix: inputs fit their box; download links hidden until a result */ input{box-sizing:border-box;max-width:100%} .qa-hidden{display:none!important} .qa-error{color:#b00020;margin:8px 0;font-weight:600}</style></head>
 <body>
     <div class="container">
         <h1>Social Video Downloader</h1>
@@ -193,5 +193,5 @@
 <p>Browse all <a href="video-tools.html">free video tools</a> or return to the <a href="index.html">DevTools Ninja homepage</a>.</p>
 </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Downloader","url":"https://devtoolsninja.shop/videodn.html","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-</body>
+<script>/* QA fix: hide placeholder download links until href is a real result; validate empty URL */ document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim().indexOf('Download Video')===0){var upd=function(){var h=a.getAttribute('href');a.classList.toggle('qa-hidden',!h||h==='#');};upd();new MutationObserver(upd).observe(a,{attributes:true,attributeFilter:['href']});}});document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!/Download (TikTok|Instagram)/.test(b.textContent))return;var box=b.closest('.downloader-box')||b.parentElement;var inp=box.querySelector('input');if(inp&&!inp.value.trim()){e.preventDefault();e.stopImmediatePropagation();var m=box.querySelector('.qa-error');if(!m){m=document.createElement('p');m.className='qa-error';m.setAttribute('role','alert');inp.after(m);}m.textContent='Please enter a video URL first.';inp.focus();}else{var old=box.querySelector('.qa-error');if(old)old.remove();}},true);document.addEventListener('input',function(e){if(e.target.value&&e.target.value.trim()){var m=e.target.parentElement.querySelector('.qa-error');if(m)m.remove();}});</script></body>
 </html>
