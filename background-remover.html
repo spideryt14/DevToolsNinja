@@ -1063,7 +1063,7 @@
 
             try {
                 const backgroundRemoval = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
-                const removeBackground = backgroundRemoval.default;
+                const removeBackground = backgroundRemoval.removeBackground;
                 loadingMessage.textContent = 'Removing background in your browser...';
 
                 const imageBlob = await removeBackground(uploadedFile, {
