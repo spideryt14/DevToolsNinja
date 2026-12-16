@@ -363,6 +363,9 @@
             font-weight: 500;
         }
         
+        .progress-track { width: 100%; max-width: 320px; height: 8px; margin: 12px auto 0; background: rgba(110, 142, 251, 0.2); border-radius: 999px; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(to right, var(--primary), var(--secondary)); border-radius: 999px; transition: width 0.2s ease; }
+        .error-message { display: none; margin: 15px 0; padding: 12px 16px; border-radius: 10px; background: rgba(255, 107, 107, 0.15); color: #c0392b; font-weight: 500; }
         .particles {
             position: fixed;
             top: 0;
@@ -687,8 +690,10 @@
         <div class="loader-container" id="loaderContainer">
             <div class="loader"></div>
             <p id="loadingMessage">Processing image, please wait...</p>
+            <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
         </div>
         
+        <p id="errorMessage" class="error-message" role="alert"></p>
         <div class="image-display-area">
             <div class="image-container" id="originalContainer" style="display: none;">
                 <h3>Original Image</h3>
@@ -948,6 +953,8 @@
         const processButton = document.getElementById('processButton');
         const loaderContainer = document.getElementById('loaderContainer');
         const loadingMessage = document.getElementById('loadingMessage');
+        const progressBar = document.getElementById('progressBar');
+        const errorMessage = document.getElementById('errorMessage');
         const originalImage = document.getElementById('originalImage');
         const processedImage = document.getElementById('processedImage');
         const originalContainer = document.getElementById('originalContainer');
@@ -956,9 +963,9 @@
         const fileInputContainer = document.querySelector('.file-input-container');
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // API Configuration
-        const apiKey = 'EVCYsvreC3BEjtzDqLwAL6uV'; // Replace with your actual API key
-        const removeBgApiUrl = 'https://api.remove.bg/v1.0/removebg';
+        // Background removal runs entirely in the browser via the @imgly/background-removal
+        // ES module loaded from a CDN on first use, so no API key is needed.
+        let processedObjectUrl = null;
 
         let uploadedFile = null;
         let originalFileName = '';
@@ -1003,6 +1010,8 @@
                 }
 
                 uploadedFile = file;
+            errorMessage.style.display = 'none';
+            progressBar.style.width = '0%';
                 originalFileName = file.name.split('.').slice(0, -1).join('.');
 
                 const reader = new FileReader();
@@ -1034,6 +1043,8 @@
             downloadButton.style.display = 'none';
             processButton.disabled = true;
             loaderContainer.style.display = 'none';
+            errorMessage.style.display = 'none';
+            progressBar.style.width = '0%';
         }
 
         async function processImage() {
@@ -1041,57 +1052,52 @@
                 alert('Please upload an image first.');
                 return;
             }
-            if (!apiKey) {
-                alert('API key is missing. Please check the configuration.');
-                return;
-            }
 
             loaderContainer.style.display = 'block';
-            loadingMessage.textContent = 'Uploading and processing image...';
+            errorMessage.style.display = 'none';
+            progressBar.style.width = '0%';
+            loadingMessage.textContent = 'Loading the background removal model. The first use downloads it, so this may take a while...';
             processButton.disabled = true;
             downloadButton.style.display = 'none';
             processedContainer.style.display = 'none';
 
-            const formData = new FormData();
-            formData.append('image_file', uploadedFile);
-            formData.append('size', 'auto');
-
             try {
-                loadingMessage.textContent = 'Removing background...';
-                const response = await fetch(removeBgApiUrl, {
-                    method: 'POST',
-                    headers: {
-                        'X-Api-Key': apiKey
+                const backgroundRemoval = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+                const removeBackground = backgroundRemoval.default;
+                loadingMessage.textContent = 'Removing background in your browser...';
+
+                const imageBlob = await removeBackground(uploadedFile, {
+                    progress: (key, current, total) => {
+                        if (total > 0) {
+                            const percent = Math.round((current / total) * 100);
+                            progressBar.style.width = percent + '%';
+                            loadingMessage.textContent = key.startsWith('fetch:')
+                                ? 'Downloading model... ' + percent + '%'
+                                : 'Removing background... ' + percent + '%';
+                        }
                     },
-                    body: formData
+                    output: { format: 'image/png' }
                 });
 
-                if (!response.ok) {
-                    let errorData;
-                    try {
-                        errorData = await response.json();
-                    } catch (e) {
-                        throw new Error(`API Error: ${response.status} ${response.statusText}`);
-                    }
-                    const apiErrorMessage = errorData && errorData.errors && errorData.errors.length > 0 ?
-                                          errorData.errors.map(err => err.title || err.detail || 'Unknown API error').join(', ') :
-                                          `API Error: ${response.status} ${response.statusText}`;
-                    throw new Error(apiErrorMessage);
+                if (processedObjectUrl) {
+                    URL.revokeObjectURL(processedObjectUrl);
                 }
-
-                const imageBlob = await response.blob();
-                processedImage.src = URL.createObjectURL(imageBlob);
+                processedObjectUrl = URL.createObjectURL(imageBlob);
+                processedImage.src = processedObjectUrl;
                 processedContainer.style.display = 'block';
                 downloadButton.style.display = 'inline-block';
-
+                progressBar.style.width = '100%';
             } catch (error) {
                 console.error('Error removing background:', error);
-                alert(`Failed to remove background: ${error.message}`);
+                const detail = error && error.message ? ' (' + error.message + ')' : '';
+                errorMessage.textContent = 'Failed to remove the background. Please check your connection and try again with a PNG or JPG image.' + detail;
+                errorMessage.style.display = 'block';
                 processedImage.src = '#';
                 processedContainer.style.display = 'none';
+                downloadButton.style.display = 'none';
             } finally {
                 loaderContainer.style.display = 'none';
-                processButton.disabled = false;
+                processButton.disabled = !uploadedFile;
             }
         }
 
