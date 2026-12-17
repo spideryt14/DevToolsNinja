@@ -1049,7 +1049,7 @@
 
         async function normalizeImageForRemoval(file) {
             /* Mobile JPGs (large dimensions / EXIF orientation) can fail to decode inside the library. Decode with the browser first, downscale, and hand it a clean PNG blob. */
-            const MAX_DIMENSION = 1600;
+            const MAX_DIMENSION = 2048; // Higher cap keeps more subject detail for the model; aspect ratio is preserved, nothing is cropped.
             let source = null;
             let objectUrl = null;
             if (window.createImageBitmap) {
@@ -1074,8 +1074,8 @@
                 const canvas = document.createElement('canvas');
                 canvas.width = Math.max(1, Math.round(width * scale));
                 canvas.height = Math.max(1, Math.round(height * scale));
-                canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
-                const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+                const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 1));
                 if (!blob) throw new Error('The source image could not be decoded. Please try a different JPG or PNG image.');
                 return blob;
             } finally {
@@ -1093,7 +1093,7 @@
             loaderContainer.style.display = 'block';
             errorMessage.style.display = 'none';
             progressBar.style.width = '0%';
-            loadingMessage.textContent = 'Loading the background removal model. The first use downloads it, so this may take a while...';
+            loadingMessage.textContent = 'Loading the high-quality background removal model. The first use downloads it, so this may take a while...';
             processButton.disabled = true;
             downloadButton.style.display = 'none';
             processedContainer.style.display = 'none';
@@ -1116,7 +1116,7 @@
                                 : 'Removing background... ' + percent + '%';
                         }
                     },
-                    output: { format: 'image/png' }
+                    model: 'isnet', /* full-precision model for cleaner subject edges (library default is 'isnet_fp16') */ output: { format: 'image/png', quality: 1, type: 'foreground' }
                 });
 
                 if (processedObjectUrl) {
