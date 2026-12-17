@@ -963,12 +963,33 @@
         const fileInputContainer = document.querySelector('.file-input-container');
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // Background removal runs entirely in the browser via the @imgly/background-removal
-        // ES module loaded from a CDN on first use, so no API key is needed.
+        // Background removal tries Photoroom first, via the Cloudflare Worker proxy
+        // below (the API key stays in the Worker's secret, never in this page).
+        // If the proxy fails, it falls back to the @imgly/background-removal ES
+        // module running entirely in the browser, loaded from a CDN on first use.
         let processedObjectUrl = null;
 
         let uploadedFile = null;
         let originalFileName = '';
+
+        const PHOTOROOM_PROXY_URL = 'https://devtoolsninja-photoroom-proxy.akibmahmud870.workers.dev/';
+
+        async function removeBackgroundWithPhotoroom(imageBlob) {
+            const formData = new FormData();
+            formData.append('image', imageBlob, 'image.png');
+            const response = await fetch(PHOTOROOM_PROXY_URL, {
+                method: 'POST',
+                body: formData,
+            });
+            if (!response.ok) {
+                throw new Error('Photoroom proxy returned HTTP ' + response.status);
+            }
+            const resultBlob = await response.blob();
+            if (!resultBlob || resultBlob.size === 0 || !resultBlob.type.startsWith('image/')) {
+                throw new Error('Photoroom proxy did not return an image');
+            }
+            return resultBlob;
+        }
 
         // Event Listeners
         imageUpload.addEventListener('change', handleFileSelect);
@@ -1093,31 +1114,36 @@
             loaderContainer.style.display = 'block';
             errorMessage.style.display = 'none';
             progressBar.style.width = '0%';
-            loadingMessage.textContent = 'Loading the high-quality background removal model. The first use downloads it, so this may take a while...';
+            loadingMessage.textContent = 'Removing your image background...';
             processButton.disabled = true;
             downloadButton.style.display = 'none';
             processedContainer.style.display = 'none';
 
             try {
-                const backgroundRemoval = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
-                const removeBackground = backgroundRemoval.removeBackground;
-                loadingMessage.textContent = 'Removing background in your browser...';
-
                 loadingMessage.textContent = 'Preparing your image...';
                 const normalizedBlob = await normalizeImageForRemoval(uploadedFile);
-                loadingMessage.textContent = 'Removing background in your browser...';
-                const imageBlob = await removeBackground(normalizedBlob, {
-                    progress: (key, current, total) => {
-                        if (total > 0) {
-                            const percent = Math.round((current / total) * 100);
-                            progressBar.style.width = percent + '%';
-                            loadingMessage.textContent = key.startsWith('fetch:')
-                                ? 'Downloading model... ' + percent + '%'
-                                : 'Removing background... ' + percent + '%';
-                        }
-                    },
-                    model: 'isnet', /* full-precision model for cleaner subject edges (library default is 'isnet_fp16') */ output: { format: 'image/png', quality: 1, type: 'foreground' }
-                });
+                let imageBlob = null;
+                try {
+                    loadingMessage.textContent = 'Removing background with Photoroom...';
+                    imageBlob = await removeBackgroundWithPhotoroom(normalizedBlob);
+                } catch (photoroomError) {
+                    console.warn('Photoroom proxy failed; falling back to in-browser removal.', photoroomError);
+                    loadingMessage.textContent = 'Removing background in your browser...';
+                    const backgroundRemoval = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+                    const removeBackground = backgroundRemoval.removeBackground;
+                    imageBlob = await removeBackground(normalizedBlob, {
+                        progress: (key, current, total) => {
+                            if (total > 0) {
+                                const percent = Math.round((current / total) * 100);
+                                progressBar.style.width = percent + '%';
+                                loadingMessage.textContent = key.startsWith('fetch:')
+                                    ? 'Downloading model... ' + percent + '%'
+                                    : 'Removing background... ' + percent + '%';
+                            }
+                        },
+                        model: 'isnet', /* full-precision model for cleaner subject edges (library default is 'isnet_fp16') */ output: { format: 'image/png', quality: 1, type: 'foreground' }
+                    });
+                }
 
                 if (processedObjectUrl) {
                     URL.revokeObjectURL(processedObjectUrl);
