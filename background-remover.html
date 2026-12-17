@@ -1047,6 +1047,43 @@
             progressBar.style.width = '0%';
         }
 
+        async function normalizeImageForRemoval(file) {
+            /* Mobile JPGs (large dimensions / EXIF orientation) can fail to decode inside the library. Decode with the browser first, downscale, and hand it a clean PNG blob. */
+            const MAX_DIMENSION = 1600;
+            let source = null;
+            let objectUrl = null;
+            if (window.createImageBitmap) {
+                try { source = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+                catch (e) { try { source = await createImageBitmap(file); } catch (e2) { source = null; } }
+            }
+            if (!source) {
+                objectUrl = URL.createObjectURL(file);
+                source = await new Promise((resolve, reject) => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => reject(new Error('The source image could not be decoded. Please try a different JPG or PNG image.'));
+                    img.src = objectUrl;
+                });
+                if (source.decode) { try { await source.decode(); } catch (e) { /* onload already succeeded */ } }
+            }
+            try {
+                const width = source.naturalWidth || source.width;
+                const height = source.naturalHeight || source.height;
+                if (!width || !height) throw new Error('The source image could not be decoded. Please try a different JPG or PNG image.');
+                const scale = Math.min(1, MAX_DIMENSION / Math.max(width, height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(width * scale));
+                canvas.height = Math.max(1, Math.round(height * scale));
+                canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+                if (!blob) throw new Error('The source image could not be decoded. Please try a different JPG or PNG image.');
+                return blob;
+            } finally {
+                if (source && typeof source.close === 'function') source.close();
+                if (objectUrl) URL.revokeObjectURL(objectUrl);
+            }
+        }
+
         async function processImage() {
             if (!uploadedFile) {
                 alert('Please upload an image first.');
@@ -1066,7 +1103,10 @@
                 const removeBackground = backgroundRemoval.removeBackground;
                 loadingMessage.textContent = 'Removing background in your browser...';
 
-                const imageBlob = await removeBackground(uploadedFile, {
+                loadingMessage.textContent = 'Preparing your image...';
+                const normalizedBlob = await normalizeImageForRemoval(uploadedFile);
+                loadingMessage.textContent = 'Removing background in your browser...';
+                const imageBlob = await removeBackground(normalizedBlob, {
                     progress: (key, current, total) => {
                         if (total > 0) {
                             const percent = Math.round((current / total) * 100);
