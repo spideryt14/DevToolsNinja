@@ -457,7 +457,7 @@ return btn;
 }
 function loadBitmap(file){
 if(window.createImageBitmap&&file.type!=='image/gif'){
-return createImageBitmap(file).catch(function(){return loadViaImage(file);});
+return createImageBitmap(file).then(function(b){return{bitmap:b,width:b.width,height:b.height};}).catch(function(){return loadViaImage(file);});
 }
 return loadViaImage(file);
 }
@@ -580,3 +580,4 @@ updateTotals();
 </script>
 </body>
 </html>
+<style>@media(max-width:768px){html,body{overflow-x:hidden!important;max-width:100%}header,nav,.header,.navbar{max-width:100vw;box-sizing:border-box;flex-wrap:wrap!important}nav ul,.nav-links{flex-wrap:wrap!important;max-width:100%}header img,.logo img{transform:none!important;max-width:150px;height:auto}h1{padding-top:24px;scroll-margin-top:96px}main,section,.container{max-width:100%!important;box-sizing:border-box}img,canvas,table{max-width:100%}input,select,textarea{max-width:100%;box-sizing:border-box}}</style>
