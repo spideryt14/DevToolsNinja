@@ -147,12 +147,12 @@
       const posts = await res.json();
       const container = document.getElementById('blog-container');
       container.innerHTML = '';
-      posts.reverse().forEach(post => {
+      const slugs={'How to Create a QR Code for Your Business':'how-to-create-qr-code-for-your-business'}; posts.reverse().forEach(post => { const slug=slugs[post.title]||post.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); const url='blog/'+slug+'.html';
         container.innerHTML += `
           <div class="blog-card">
             <div class="blog-content">
-              <h3 class="blog-title">${post.title}</h3>
-              <p class="blog-excerpt">${post.content}</p>
+              <h3 class="blog-title"><a href="${url}">${post.title}</a></h3>
+              <p class="blog-excerpt">${post.content}</p><p><a href="${url}">Read more</a></p>
               <div class="author-info">
                 <div>
                   <div class="author-name">${post.author}</div>
