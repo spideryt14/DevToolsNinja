@@ -147,7 +147,7 @@
       const posts = await res.json();
       const container = document.getElementById('blog-container');
       container.innerHTML = '';
-      const slugs={'How to Create a QR Code for Your Business':'how-to-create-qr-code-for-your-business'}; posts.reverse().forEach(post => { const slug=slugs[post.title]||post.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); const url='blog/'+slug+'.html';
+      const slugs={'How to Create a QR Code for Your Business':'how-to-create-qr-code-for-your-business','BMI Calculator: What Your Result Really Means':'what-is-bmi-and-how-to-calculate-it','EMI Calculator: Plan Your Loan Before You Borrow':'how-to-calculate-emi-for-a-loan','Word Counter: Count Words, Characters and Reading Time Online':'word-counter-why-counting-words-matters','Image Compressor: Shrink JPG, PNG and WebP Photos Without Uploading Them':'how-to-compress-images-without-losing-quality','How to Resize Images Online for Free (Exact Pixels or Percentage)':'how-to-resize-images-for-social-media','How to Convert JPG to PNG (and PNG to JPG) Free in Your Browser':'jpg-vs-png-when-to-use-each-format','How to Convert PDF Pages to JPG Images Free in Your Browser':'how-to-convert-pdf-to-jpg-images','Password Generator: Create Strong Random Passwords Free in Your Browser':'how-to-create-a-strong-password'}; posts.reverse().forEach(post => { const slug=slugs[post.title]||post.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); const url='blog/'+slug+'.html';
         container.innerHTML += `
           <div class="blog-card">
             <div class="blog-content">
