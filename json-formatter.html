@@ -277,8 +277,7 @@ b.addEventListener('click',function(){input.value=h;updateCounts();run('format')
 box.appendChild(b);
 });
 }
-function findErrorPosition(text){var stack=[],inString=false,escaped=false;for(var i=0;i<text.length;i++){var c=text.charAt(i),code=text.charCodeAt(i);if(inString){if(escaped)escaped=false;else if(code===92)escaped=true;else if(c==='"')inString=false;else if(code<32)return i;continue;}if(c==='"'){inString=true;continue;}if(code===39)return i;if(c==='{'||c==='['){stack.push(c);continue;}if(c==='}'||c===']'){var open=stack.pop();if((c==='}'&&open!=='{')||(c===']'&&open!=='['))return i;continue;}if(c===','){var j=i+1;while(j<text.length&&text.charAt(j)<=' ')j++;if(text.charAt(j)==='}'||text.charAt(j)===']')return j;}}if(inString||stack.length)return text.length;return null;} function parseInput(){
-function parseInput(){var text=input.value;
+function findErrorPosition(text){var stack=[],inString=false,escaped=false;for(var i=0;i<text.length;i++){var c=text.charAt(i),code=text.charCodeAt(i);if(inString){if(escaped)escaped=false;else if(code===92)escaped=true;else if(c==='"')inString=false;else if(code<32)return i;continue;}if(c==='"'){inString=true;continue;}if(code===39)return i;if(c==='{'||c==='['){stack.push(c);continue;}if(c==='}'||c===']'){var open=stack.pop();if((c==='}'&&open!=='{')||(c===']'&&open!=='['))return i;continue;}if(c===','){var j=i+1;while(j<text.length&&text.charAt(j)<=' ')j++;if(text.charAt(j)==='}'||text.charAt(j)===']')return j;}}if(inString||stack.length)return text.length;return null;} function parseInput(){var text=input.value;
 if(!text.trim()){setStatus('⚠ Please paste some JSON first, load the sample, or open a .json file.','invalid');return null;}
 try{return{value:JSON.parse(text)};}
 catch(e){
