@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Formatter &amp; Validator Online Free — Beautify, Minify &amp; Validate JSON | DevTools Ninja</title>
+<meta name="description" content="Format, beautify, minify and validate JSON online free. Sort keys, choose indentation, view statistics and a tree view, then copy or download. JSON is processed locally in your browser and never uploaded.">
+<meta name="keywords" content="json formatter, json validator, json beautifier, json minifier, pretty print json, format json online, validate json">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://devtoolsninja.shop/json-formatter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTools Ninja">
+<meta property="og:title" content="JSON Formatter &amp; Validator Online Free | DevTools Ninja">
+<meta property="og:description" content="Beautify, minify and validate JSON in your browser, with sorted keys, statistics, syntax highlighting and a tree view. Nothing is uploaded.">
+<meta property="og:url" content="https://devtoolsninja.shop/json-formatter.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JSON Formatter &amp; Validator Online Free | DevTools Ninja">
+<meta name="twitter:description" content="Format, minify and validate JSON locally in your browser. Sort keys, copy or download the result.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Formatter & Validator","url":"https://devtoolsninja.shop/json-formatter.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Format, beautify, minify and validate JSON locally in your browser, with sorted keys, indentation options, statistics, syntax highlighting and a tree view."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my JSON uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. This tool processes JSON locally in your browser with JavaScript. Your JSON is never uploaded to DevTools Ninja or any other server."}},{"@type":"Question","name":"How do I find where my JSON is invalid?","acceptedAnswer":{"@type":"Answer","text":"Paste your JSON and choose Validate. If it is invalid, the tool shows the error message from the browser parser and, when the parser reports a position, the line and column where the problem was found."}},{"@type":"Question","name":"Can I sort keys and change the indentation?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick Sort keys A to Z to sort object keys alphabetically at every level, and choose 2 spaces, 4 spaces or a tab for indentation before formatting."}}]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#f4f6fb;color:#222;line-height:1.6}
+header{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:700;color:#fff;text-decoration:none}
+.logo span{color:#facc15}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-size:15px;transition:opacity .2s}
+nav a:hover{opacity:.8;text-decoration:underline}
+.hero{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;text-align:center;padding:50px 20px 60px}
+.hero h1{font-size:38px;margin-bottom:12px;animation:fadeUp .7s ease both}
+.hero p{font-size:17px;opacity:.92;max-width:760px;margin:0 auto;animation:fadeUp .7s .12s ease both}
+.container{max-width:1080px;margin:-30px auto 40px;padding:0 20px}
+.card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:30px;margin-bottom:25px;animation:fadeUp .7s .2s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{font-weight:600;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:300px;padding:14px;border:2px solid #e5e7eb;border-radius:12px;font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.5;resize:vertical;transition:border-color .2s,box-shadow .2s;background:#fbfcfe}
+textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button,.filebtn{background:#2563eb;color:#fff;border:none;padding:11px 18px;border-radius:10px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;display:inline-block}
+button:hover,.filebtn:hover{background:#1e40af;transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.3)}
+button:active,.filebtn:active{transform:translateY(0) scale(.97)}
+button.secondary{background:#eef2ff;color:#1e40af}
+button.secondary:hover{background:#dbeafe}
+button.danger{background:#fee2e2;color:#b91c1c}
+select{padding:10px;border:2px solid #e5e7eb;border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+.check{display:inline-flex;align-items:center;gap:7px;font-weight:600;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:#2563eb}
+#status{padding:14px 18px;border-radius:12px;font-weight:600;margin:14px 0;background:#f1f5f9;color:#475569;transition:background .3s,color .3s}
+#status.valid{background:#dcfce7;color:#166534;animation:pop .4s ease}
+#status.invalid{background:#fee2e2;color:#991b1b;animation:pop .4s ease}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px;margin:18px 0}
+.stat{background:#eef2ff;border-radius:12px;padding:14px;text-align:center;transition:transform .2s}
+.stat:hover{transform:translateY(-3px)}
+.stat b{display:block;font-size:22px;color:#1e40af}
+.stat span{font-size:12px;color:#475569;text-transform:uppercase;letter-spacing:.04em}
+pre.highlight{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:18px;overflow:auto;max-height:420px;font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.tok-key{color:#7dd3fc}.tok-string{color:#86efac}.tok-num{color:#fbbf24}.tok-bool{color:#f472b6}.tok-null{color:#c084fc}
+.tree{font-family:Consolas,Menlo,monospace;font-size:14px;background:#fbfcfe;border:2px solid #e5e7eb;border-radius:12px;padding:16px;overflow:auto;max-height:420px}
+.tree details{margin-left:16px}.tree summary{cursor:pointer;font-weight:600;color:#1e40af}.tree .leaf{margin-left:16px;word-break:break-word}
+.history{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.history button{padding:7px 12px;font-size:13px}
+h2{font-size:26px;margin-bottom:14px;color:#1e3a8a}
+h3{font-size:19px;margin:16px 0 6px;color:#1e3a8a}
+.card p,.card li{color:#444}
+.card ol,.card ul{margin-left:22px}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.related a{display:block;background:#eef2ff;border-radius:12px;padding:18px;text-decoration:none;color:#1e40af;font-weight:600;transition:transform .2s,background .2s}
+.related a:hover{transform:translateY(-3px);background:#dbeafe}
+.related a span{display:block;font-weight:400;color:#475569;font-size:14px;margin-top:5px}
+.privacy{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px 18px;color:#9a3412;margin-top:16px}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:30px 20px;margin-top:20px}
+footer a{color:#93c5fd;text-decoration:none;margin:0 10px}
+footer a:hover{text-decoration:underline}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero h1{font-size:29px}nav a{margin-left:12px}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="https://devtoolsninja.shop/">DevTools<span>Ninja</span></a>
+<nav>
+<a href="https://devtoolsninja.shop/">Home</a>
+<a href="https://devtoolsninja.shop/code-tools.html">Code Tools</a>
+<a href="https://devtoolsninja.shop/blog.html">Blog</a>
+<a href="https://devtoolsninja.shop/about.html">About</a>
+<a href="https://devtoolsninja.shop/contact.html">Contact</a>
+</nav>
+</header>
+<section class="hero">
+<h1>JSON Formatter &amp; Validator</h1>
+<p>Beautify, minify and validate JSON in seconds — with sorted keys, indentation options, statistics, syntax highlighting and a collapsible tree view.</p>
+</section>
+<main class="container">
+<section class="card" aria-label="JSON formatter tool">
+<div class="grid">
+<div>
+<label for="input">Your JSON</label>
+<textarea id="input" placeholder="Paste your JSON here, for example {&quot;name&quot;:&quot;DevTools Ninja&quot;,&quot;tools&quot;:[1,2,3]}" spellcheck="false"></textarea>
+</div>
+<div>
+<label for="output">Result</label>
+<textarea id="output" placeholder="Formatted or minified JSON will appear here" readonly spellcheck="false"></textarea>
+</div>
+</div>
+<div class="controls">
+<button type="button" id="formatBtn">Format / Beautify</button>
+<button type="button" id="minifyBtn">Minify / Compact</button>
+<button type="button" id="validateBtn">Validate</button>
+<label for="indent" style="margin:0">Indent</label>
+<select id="indent">
+<option value="2" selected>2 spaces</option>
+<option value="4">4 spaces</option>
+<option value="tab">Tab</option>
+</select>
+<label class="check"><input type="checkbox" id="sortKeys"> Sort keys A–Z</label>
+</div>
+<div class="controls">
+<button type="button" class="secondary" id="sampleBtn">Load sample</button>
+<label class="filebtn" for="fileInput">Open .json file</label>
+<input type="file" id="fileInput" accept=".json,application/json,text/plain" hidden>
+<button type="button" class="secondary" id="copyBtn">Copy result</button>
+<button type="button" class="secondary" id="downloadBtn">Download .json</button>
+<button type="button" class="secondary" id="escapeBtn">Escape string</button>
+<button type="button" class="secondary" id="unescapeBtn">Unescape string</button>
+<button type="button" class="danger" id="clearBtn">Clear</button>
+</div>
+<div id="status" role="status" aria-live="polite">Paste JSON above, load the sample, or open a .json file to begin.</div>
+<div class="stats" aria-label="JSON statistics">
+<div class="stat"><b id="stChars">0</b><span>Characters</span></div>
+<div class="stat"><b id="stLines">0</b><span>Lines</span></div>
+<div class="stat"><b id="stKeys">–</b><span>Keys</span></div>
+<div class="stat"><b id="stDepth">–</b><span>Max depth</span></div>
+<div class="stat"><b id="stObjects">–</b><span>Objects</span></div>
+<div class="stat"><b id="stArrays">–</b><span>Arrays</span></div>
+<div class="stat"><b id="stStrings">–</b><span>Strings</span></div>
+<div class="stat"><b id="stNumbers">–</b><span>Numbers</span></div>
+<div class="stat"><b id="stBooleans">–</b><span>Booleans</span></div>
+<div class="stat"><b id="stNulls">–</b><span>Nulls</span></div>
+</div>
+<h2>Highlighted view</h2>
+<pre class="highlight" id="highlight">Your formatted JSON will be highlighted here.</pre>
+<h2 style="margin-top:24px">Tree view</h2>
+<div class="tree" id="tree">Format or validate valid JSON to explore it as a collapsible tree.</div>
+<div id="historyWrap" hidden>
+<h3>Recent inputs (this session only)</h3>
+<div class="history" id="history"></div>
+</div>
+<p class="privacy">🔒 Private by design: your JSON is processed locally in your browser and is never uploaded to a server. Files you open are read on your device only.</p>
+</section>
+<section class="card">
+<h2>What this JSON formatter does</h2>
+<p>JSON from an API or a log file often arrives as one long, unreadable line — or with a small syntax error that breaks your code. This free tool pretty-prints it with your choice of indentation, compacts it back to a single line for production, and validates it so you can see whether it parses and, when it does not, where the parser stopped. You can also sort object keys alphabetically at every level, inspect counts and nesting depth, explore the structure in a tree view, escape or unescape a string, and copy or download the result as a .json file.</p>
+<p>Browse more utilities in our <a href="https://devtoolsninja.shop/code-tools.html">free code tools</a> collection, or return to the <a href="https://devtoolsninja.shop/">DevTools Ninja homepage</a>.</p>
+<h2 style="margin-top:24px">How to use</h2>
+<ol>
+<li>Paste your JSON into the box, load the sample, or open a .json file from your device.</li>
+<li>Choose an indentation style and tick Sort keys A–Z if you want keys ordered alphabetically.</li>
+<li>Choose Format / Beautify to pretty-print, Minify / Compact to remove whitespace, or Validate to check the syntax.</li>
+<li>Read the statistics, highlighted view and tree view, then copy the result or download it as a .json file.</li>
+</ol>
+<h2 style="margin-top:24px">Frequently asked questions</h2>
+<h3>Is my JSON uploaded to a server?</h3>
+<p>No. This tool processes JSON locally in your browser with JavaScript. Your JSON is never uploaded to DevTools Ninja or any other server, and files you open are read on your device only.</p>
+<h3>How do I find where my JSON is invalid?</h3>
+<p>Paste your JSON and choose Validate. If it is invalid, the tool shows the error message from the browser parser and, when the parser reports a position, the line and column where the problem was found.</p>
+<h3>Can I sort keys and change the indentation?</h3>
+<p>Yes. Tick Sort keys A–Z to sort object keys alphabetically at every level, and choose 2 spaces, 4 spaces or a tab for indentation before formatting.</p>
+</section>
+<section class="card">
+<h2>Related tools</h2>
+<div class="related">
+<a href="https://devtoolsninja.shop/password-generator.html">Password Generator<span>Create strong random passwords and PINs locally in your browser.</span></a>
+<a href="https://devtoolsninja.shop/word-counter.html">Word Counter<span>Count words, characters, sentences and reading time.</span></a>
+<a href="https://devtoolsninja.shop/qr-code-generator.html">QR Code Generator<span>Create a QR code for a link or text and download it.</span></a>
+<a href="https://devtoolsninja.shop/unit-converter.html">Unit Converter<span>Convert length, weight, temperature and more.</span></a>
+</div>
+</section>
+</main>
+<footer>
+<p>© 2026 DevTools Ninja. Free online tools that run in your browser.</p>
+<p style="margin-top:10px"><a href="https://devtoolsninja.shop/">Home</a><a href="https://devtoolsninja.shop/code-tools.html">Code Tools</a><a href="https://devtoolsninja.shop/blog.html">Blog</a><a href="https://devtoolsninja.shop/privacy-policy.html">Privacy Policy</a><a href="https://devtoolsninja.shop/contact.html">Contact</a></p>
+</footer>
+<script>
+(function(){
+'use strict';
+var input=document.getElementById('input'),output=document.getElementById('output'),status=document.getElementById('status'),highlight=document.getElementById('highlight'),tree=document.getElementById('tree'),indentSel=document.getElementById('indent'),sortBox=document.getElementById('sortKeys');
+var history=[];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function setStatus(msg,kind){status.textContent=msg;status.className=kind||'';}
+function indentValue(){return indentSel.value==='tab'?'\t':parseInt(indentSel.value,10);}
+function sortValue(v){
+if(Array.isArray(v))return v.map(sortValue);
+if(v&&typeof v==='object'){var o={};Object.keys(v).sort().forEach(function(k){o[k]=sortValue(v[k]);});return o;}
+return v;
+}
+function prepare(v){return sortBox.checked?sortValue(v):v;}
+function updateCounts(){
+var t=input.value;
+document.getElementById('stChars').textContent=t.length;
+document.getElementById('stLines').textContent=t?t.split(/\r\n|\r|\n/).length:0;
+}
+function resetStats(){
+['stKeys','stDepth','stObjects','stArrays','stStrings','stNumbers','stBooleans','stNulls'].forEach(function(id){document.getElementById(id).textContent='–';});
+}
+function showStats(v){
+var s={keys:0,depth:0,objects:0,arrays:0,strings:0,numbers:0,booleans:0,nulls:0};
+function walk(val,d){
+if(val===null){s.nulls++;return;}
+if(Array.isArray(val)){s.arrays++;s.depth=Math.max(s.depth,d);val.forEach(function(x){walk(x,d+1);});return;}
+if(typeof val==='object'){s.objects++;s.depth=Math.max(s.depth,d);Object.keys(val).forEach(function(k){s.keys++;walk(val[k],d+1);});return;}
+if(typeof val==='string')s.strings++;
+else if(typeof val==='number')s.numbers++;
+else if(typeof val==='boolean')s.booleans++;
+}
+walk(v,1);
+document.getElementById('stKeys').textContent=s.keys;
+document.getElementById('stDepth').textContent=s.depth;
+document.getElementById('stObjects').textContent=s.objects;
+document.getElementById('stArrays').textContent=s.arrays;
+document.getElementById('stStrings').textContent=s.strings;
+document.getElementById('stNumbers').textContent=s.numbers;
+document.getElementById('stBooleans').textContent=s.booleans;
+document.getElementById('stNulls').textContent=s.nulls;
+}
+function highlightJson(text){
+var safe=esc(text);
+return safe.replace(/("(?:\\u[a-fA-F0-9]{4}|\\.|[^"\\])*")(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,function(m,str,colon,bool){
+if(str)return '<span class="'+(colon?'tok-key':'tok-string')+'">'+str+'</span>'+(colon||'');
+if(bool)return '<span class="tok-bool">'+m+'</span>';
+if(m==='null')return '<span class="tok-null">'+m+'</span>';
+return '<span class="tok-num">'+m+'</span>';
+});
+}
+function renderTree(v){
+tree.textContent='';
+var budget={n:600};
+function node(label,val){
+if(budget.n--<=0){var p=document.createElement('div');p.className='leaf';p.textContent='… (tree truncated for very large JSON)';return p;}
+if(val&&typeof val==='object'){
+var d=document.createElement('details');d.open=true;
+var sum=document.createElement('summary');
+var isArr=Array.isArray(val);
+sum.textContent=label+(label?': ':'')+(isArr?'[ '+val.length+' items ]':'{ '+Object.keys(val).length+' keys }');
+d.appendChild(sum);
+if(isArr)val.forEach(function(x,i){d.appendChild(node(String(i),x));});
+else Object.keys(val).forEach(function(k){d.appendChild(node(k,val[k]));});
+return d;
+}
+var leaf=document.createElement('div');leaf.className='leaf';
+leaf.textContent=(label?label+': ':'')+JSON.stringify(val);
+return leaf;
+}
+tree.appendChild(node('',v));
+}
+function showResult(text,parsed){
+output.value=text;
+highlight.innerHTML=highlightJson(text);
+if(parsed!==undefined){showStats(parsed);renderTree(parsed);}
+}
+function addHistory(text){
+if(!text||history.indexOf(text)>-1)return;
+history.unshift(text);history=history.slice(0,5);
+var wrap=document.getElementById('historyWrap'),box=document.getElementById('history');
+box.textContent='';wrap.hidden=false;
+history.forEach(function(h,i){
+var b=document.createElement('button');b.type='button';b.className='secondary';
+b.textContent='Input '+(i+1)+': '+h.replace(/\s+/g,' ').slice(0,42)+(h.length>42?'…':'');
+b.addEventListener('click',function(){input.value=h;updateCounts();run('format');});
+box.appendChild(b);
+});
+}
+function parseInput(){
+var text=input.value;
+if(!text.trim()){setStatus('⚠ Please paste some JSON first, load the sample, or open a .json file.','invalid');return null;}
+try{return{value:JSON.parse(text)};}
+catch(e){
+var msg=e.message||'Invalid JSON';
+var m=/position\s+(\d+)/i.exec(msg);
+var where='';
+if(m){var pos=Math.min(parseInt(m[1],10),text.length);var before=text.slice(0,pos);var line=before.split(/\r\n|\r|\n/).length;var col=pos-before.lastIndexOf('\n');where=' (line '+line+', column '+col+')';}
+setStatus('✖ Invalid JSON'+where+': '+msg,'invalid');
+resetStats();
+return null;
+}
+}
+function run(mode){
+updateCounts();
+var parsed=parseInput();
+if(!parsed)return;
+var value=prepare(parsed.value);
+var text=mode==='minify'?JSON.stringify(value):JSON.stringify(value,null,indentValue());
+showResult(text,value);
+addHistory(input.value);
+if(mode==='minify')setStatus('✔ Valid JSON — minified to '+text.length+' characters.','valid');
+else if(mode==='validate')setStatus('✔ Valid JSON — it parses correctly. Statistics, highlighted view and tree view are below.','valid');
+else setStatus('✔ Valid JSON — formatted with '+(indentSel.value==='tab'?'tab':indentSel.value+'-space')+' indentation'+(sortBox.checked?' and keys sorted A–Z':'')+'.','valid');
+}
+document.getElementById('formatBtn').addEventListener('click',function(){run('format');});
+document.getElementById('minifyBtn').addEventListener('click',function(){run('minify');});
+document.getElementById('validateBtn').addEventListener('click',function(){run('validate');});
+indentSel.addEventListener('change',function(){if(input.value.trim())run('format');});
+sortBox.addEventListener('change',function(){if(input.value.trim())run('format');});
+input.addEventListener('input',function(){
+updateCounts();
+if(!input.value.trim()){setStatus('Paste JSON above, load the sample, or open a .json file to begin.','');resetStats();}
+});
+document.getElementById('sampleBtn').addEventListener('click',function(){
+var sample={name:'DevTools Ninja',active:true,tools:['JSON Formatter','Password Generator','Word Counter'],stats:{dailyTools:1,rating:null},address:{city:'Riyadh',country:'Saudi Arabia'},version:2};
+input.value=JSON.stringify(sample);
+run('format');
+});
+document.getElementById('clearBtn').addEventListener('click',function(){
+input.value='';output.value='';updateCounts();resetStats();
+highlight.textContent='Your formatted JSON will be highlighted here.';
+tree.textContent='Format or validate valid JSON to explore it as a collapsible tree.';
+setStatus('Cleared. Paste JSON above, load the sample, or open a .json file to begin.','');
+input.focus();
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+if(!output.value){setStatus('⚠ Nothing to copy yet — format or minify some JSON first.','invalid');return;}
+function done(){setStatus('✔ Copied the result to your clipboard.','valid');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).then(done,function(){fallback();});}
+else fallback();
+function fallback(){output.select();try{document.execCommand('copy');done();}catch(e){setStatus('⚠ Copy was blocked by the browser — select the result and copy it manually.','invalid');}}
+});
+document.getElementById('downloadBtn').addEventListener('click',function(){
+if(!output.value){setStatus('⚠ Nothing to download yet — format or minify some JSON first.','invalid');return;}
+var blob=new Blob([output.value],{type:'application/json'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='formatted.json';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+setStatus('✔ Downloaded formatted.json.','valid');
+});
+document.getElementById('fileInput').addEventListener('change',function(e){
+var file=e.target.files&&e.target.files[0];
+if(!file)return;
+var reader=new FileReader();
+reader.onload=function(){input.value=String(reader.result||'');run('format');};
+reader.onerror=function(){setStatus('✖ That file could not be read on this device.','invalid');};
+reader.readAsText(file);
+e.target.value='';
+});
+document.getElementById('escapeBtn').addEventListener('click',function(){
+if(!input.value){setStatus('⚠ Paste some text or JSON first, then choose Escape string.','invalid');return;}
+var text=JSON.stringify(input.value).slice(1,-1);
+output.value=text;highlight.textContent=text;
+setStatus('✔ Escaped the input as a JSON string (without the surrounding quotes).','valid');
+});
+document.getElementById('unescapeBtn').addEventListener('click',function(){
+var raw=input.value.trim();
+if(!raw){setStatus('⚠ Paste an escaped string first, then choose Unescape string.','invalid');return;}
+try{
+var text=JSON.parse(raw.charAt(0)==='"'?raw:'"'+raw+'"');
+output.value=String(text);highlight.textContent=String(text);
+setStatus('✔ Unescaped the string.','valid');
+}catch(e){setStatus('✖ That does not look like a valid escaped JSON string: '+e.message,'invalid');}
+});
+updateCounts();
+})();
+</script>
+</body>
+</html>
