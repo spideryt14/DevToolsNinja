@@ -277,15 +277,15 @@ b.addEventListener('click',function(){input.value=h;updateCounts();run('format')
 box.appendChild(b);
 });
 }
-function parseInput(){
-var text=input.value;
+function findErrorPosition(text){var stack=[],inString=false,escaped=false;for(var i=0;i<text.length;i++){var c=text.charAt(i),code=text.charCodeAt(i);if(inString){if(escaped)escaped=false;else if(code===92)escaped=true;else if(c==='"')inString=false;else if(code<32)return i;continue;}if(c==='"'){inString=true;continue;}if(code===39)return i;if(c==='{'||c==='['){stack.push(c);continue;}if(c==='}'||c===']'){var open=stack.pop();if((c==='}'&&open!=='{')||(c===']'&&open!=='['))return i;continue;}if(c===','){var j=i+1;while(j<text.length&&text.charAt(j)<=' ')j++;if(text.charAt(j)==='}'||text.charAt(j)===']')return j;}}if(inString||stack.length)return text.length;return null;} function parseInput(){ function parseInput(){
+function parseInput(){var text=input.value;
 if(!text.trim()){setStatus('⚠ Please paste some JSON first, load the sample, or open a .json file.','invalid');return null;}
 try{return{value:JSON.parse(text)};}
 catch(e){
 var msg=e.message||'Invalid JSON';
 var m=/position\s+(\d+)/i.exec(msg);
 var where='';
-if(m){var pos=Math.min(parseInt(m[1],10),text.length);var before=text.slice(0,pos);var line=before.split(/\r\n|\r|\n/).length;var col=pos-before.lastIndexOf('\n');where=' (line '+line+', column '+col+')';}
+var pos=m?Math.min(parseInt(m[1],10),text.length):findErrorPosition(text);if(pos!==null&&pos!==undefined){pos=Math.min(pos,text.length);var before=text.slice(0,pos);var line=before.split(/\r\n|\r|\n/).length;var col=pos-before.lastIndexOf('\n');where=' (line '+line+', column '+col+')';}
 setStatus('✖ Invalid JSON'+where+': '+msg,'invalid');
 resetStats();
 return null;
