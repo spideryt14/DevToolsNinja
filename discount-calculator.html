@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none!important}:focus-visible{outline:2px solid #4361ee;outline-offset:2px}</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Calculator – Calculate Sale Price &amp; Savings Online Free | DevTools Ninja</title>
+<meta name="description" content="Free discount calculator: work out sale price, amount saved, stacked discounts, tax or VAT after discount, quantity totals and reverse discount percentage in your browser.">
+<link rel="canonical" href="https://devtoolsninja.shop/discount-calculator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Discount Calculator – Calculate Sale Price &amp; Savings Online Free"><meta property="og:description" content="Calculate final sale price, savings, stacked discounts, tax after discount and reverse discount percentage free in your browser."><meta property="og:url" content="https://devtoolsninja.shop/discount-calculator.html"><meta property="og:site_name" content="DevTools Ninja"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Discount Calculator – Sale Price &amp; Savings"><meta name="twitter:description" content="Free browser-based discount calculator with tax, stacked discounts, quantity and reverse mode.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥷</text></svg>">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3LTD5WQ0DH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3LTD5WQ0DH');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Discount Calculator","url":"https://devtoolsninja.shop/discount-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate sale price, savings, stacked discounts, tax after discount, quantity totals and reverse discount percentage in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a discount?","acceptedAnswer":{"@type":"Answer","text":"Enter the original price and discount percentage. The calculator multiplies the price by the percentage to find the amount saved, then subtracts it to show the final price."}},{"@type":"Question","name":"Can I add tax or VAT after the discount?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch on Add tax / VAT, enter the rate, and the tax amount and total with tax are calculated on the discounted price."}},{"@type":"Question","name":"How does reverse mode work?","acceptedAnswer":{"@type":"Answer","text":"Enter the original price and the final sale price. Reverse mode divides the amount saved by the original price to show the discount percentage."}}]}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f6fb;color:#1a1a2e;line-height:1.6}
+.site-header{background:#fff;border-bottom:1px solid #e8eaf0;position:sticky;top:0;z-index:100}.header-inner{max-width:1100px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:1.35rem;font-weight:800;color:#1a1a2e;text-decoration:none;white-space:nowrap}.logo span{color:#4361ee}.main-nav{display:flex;gap:22px}.main-nav a{color:#444;text-decoration:none;font-weight:600;font-size:.95rem}.main-nav a:hover{color:#4361ee}.menu-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:#1a1a2e;padding:6px}
+@media(max-width:760px){.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:10px 20px 16px;border-bottom:1px solid #e8eaf0;box-shadow:0 12px 24px rgba(0,0,0,.08)}.main-nav.open{display:flex}.main-nav a{padding:11px 2px;border-bottom:1px solid #f0f1f6}}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px;animation:rise .55s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.back-home{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#4361ee;border:1.5px solid #c9d4fb;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;margin-bottom:22px;box-shadow:0 2px 10px rgba(67,97,238,.10);transition:background .25s,color .25s,transform .15s,box-shadow .25s}.back-home .arrow{display:inline-block;transition:transform .25s ease}.back-home:hover{background:#4361ee;color:#fff;box-shadow:0 6px 18px rgba(67,97,238,.30)}.back-home:hover .arrow{transform:translateX(-4px)}.back-home:active{transform:scale(.96)}
+.hero{text-align:center;margin-bottom:26px}.hero h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin-bottom:10px}.hero p{color:#555;max-width:680px;margin:0 auto}
+.card{background:#fff;border:1px solid #e8eaf0;border-radius:16px;padding:26px;box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:24px;animation:rise .55s ease both}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}.tab{flex:1;min-width:150px;padding:12px;border:1.5px solid #dfe4f5;background:#f7f9ff;border-radius:12px;font-weight:700;cursor:pointer;font-size:.98rem;transition:all .2s}.tab.active{background:#4361ee;color:#fff;border-color:#4361ee}.tab:active{transform:scale(.97)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+label{display:block;font-weight:700;margin-bottom:7px;font-size:.95rem}input,select{width:100%;padding:13px 14px;border:1.5px solid #dfe4f5;border-radius:12px;font-size:1.05rem;background:#fff;color:#1a1a2e}input:focus,select:focus{border-color:#4361ee;outline:none;box-shadow:0 0 0 3px rgba(67,97,238,.15)}input:disabled{background:#f1f3f9;color:#999}
+input[type=range]{padding:0;border:none;box-shadow:none;accent-color:#4361ee;height:34px;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{border:1.5px solid #c9d4fb;background:#fff;color:#4361ee;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer;transition:all .2s}.chip:hover{background:#4361ee;color:#fff}.chip:active{transform:scale(.93)}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;padding-top:30px}.check input{width:20px;height:20px;accent-color:#4361ee;cursor:pointer}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:none;border-radius:12px;padding:13px 22px;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}.btn:active{transform:scale(.95)}.btn-primary{background:#4361ee;color:#fff;flex:1;min-width:160px}.btn-primary:hover{background:#3451d1;box-shadow:0 8px 20px rgba(67,97,238,.3)}.btn-ghost{background:#eef1fd;color:#4361ee}.btn-ghost:hover{background:#dfe6fd}
+.error{display:none;background:#fdecec;color:#b3261e;border:1px solid #f5c6c2;border-radius:12px;padding:12px 16px;margin-top:18px;font-weight:600}.error.show{display:block;animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}@media(max-width:640px){.results{grid-template-columns:1fr 1fr}}
+.stat{background:#f7f9ff;border:1px solid #e3e9fd;border-radius:14px;padding:16px;text-align:center}.stat .k{font-size:.82rem;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.04em}.stat .v{font-size:1.45rem;font-weight:800;color:#4361ee;word-break:break-word}.stat.big{background:#4361ee}.stat.big .k{color:#cdd8ff}.stat.big .v{color:#fff}
+.barwrap{margin-top:22px}.barlabels{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;margin-bottom:7px}.bar{height:20px;background:#dfe6fd;border-radius:999px;overflow:hidden;display:flex}.bar .saved{background:linear-gradient(90deg,#2ec4b6,#20a39a);width:0;transition:width .7s cubic-bezier(.22,1,.36,1)}.bar .paid{background:#4361ee;flex:1}
+.msg{min-height:24px;margin-top:14px;font-weight:700;color:#1a7f64;text-align:center}
+.history{list-style:none}.history li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid #eef0f7;flex-wrap:wrap}.history button{border:1.5px solid #c9d4fb;background:#fff;color:#4361ee;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}.muted{color:#666}
+h2{font-size:1.45rem;margin-bottom:14px}h3{margin:18px 0 8px}.card p,.card li{color:#444}.card ol,.card ul{padding-left:22px}.card li{margin-bottom:7px}
+.related{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.related{grid-template-columns:1fr}}.related a{display:block;background:#f7f9ff;border:1px solid #e3e9fd;border-radius:12px;padding:15px 17px;color:#1a1a2e;text-decoration:none;font-weight:700;transition:all .2s}.related a:hover{border-color:#4361ee;transform:translateY(-2px)}.related a span{display:block;font-weight:400;color:#666;font-size:.92rem;margin-top:3px}
+footer{background:#fff;border-top:1px solid #e8eaf0;padding:30px 20px;text-align:center;color:#666;font-size:.92rem}footer a{color:#4361ee;text-decoration:none;font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="logo" href="/">🥷 DevTools <span>Ninja</span></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button><nav class="main-nav" id="mainNav"><a href="/">Home</a><a href="/code-tools.html">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header>
+<main class="wrap">
+<a class="back-home" href="/"><span class="arrow">←</span> Back to Home</a>
+<div class="hero"><h1>🏷️ Discount Calculator</h1><p>Work out the sale price and how much you save from any percentage off — with stacked discounts, tax or VAT after discount, quantity totals and a reverse mode that finds the discount percentage. Everything runs in your browser; nothing you type is uploaded.</p></div>
+<section class="card" aria-label="Discount calculator">
+<div class="tabs" role="tablist"><button class="tab active" id="tabSale" type="button">🏷️ Sale price</button><button class="tab" id="tabReverse" type="button">↩️ Find discount %</button></div>
+<div id="salePanel">
+<div class="grid">
+<div><label for="price">Original price</label><input id="price" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 200"></div>
+<div><label for="currency">Currency (symbol only)</label><select id="currency"><option value="$">$ — US dollar</option><option value="€">€ — Euro</option><option value="£">£ — British pound</option><option value="ر.س ">ر.س — Saudi riyal (SAR)</option><option value="৳">৳ — Bangladeshi taka</option><option value="₹">₹ — Indian rupee</option></select></div>
+<div><label for="disc">Discount (%)</label><input id="disc" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 25"><input id="slider" type="range" min="0" max="100" step="1" value="0" aria-label="Discount percentage slider"><div class="chips"><button class="chip" type="button" data-d="10">10% off</button><button class="chip" type="button" data-d="25">25% off</button><button class="chip" type="button" data-d="50">50% off</button><button class="chip" type="button" data-d="75">75% off</button><button class="chip" type="button" data-d="90">90% off</button></div></div>
+<div><label for="extra">Extra discount (%) — stacked</label><input id="extra" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Optional, e.g. 10"><p class="muted" style="font-size:.9rem;margin-top:6px">Applied after the first discount, like an extra coupon code.</p></div>
+<div><label class="check" for="taxOn"><input id="taxOn" type="checkbox"> Add tax / VAT after discount</label></div>
+<div><label for="tax">Tax / VAT rate (%)</label><input id="tax" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 15" disabled></div>
+<div><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="1" inputmode="numeric" value="1"></div>
+</div>
+<div class="error" id="error" role="alert"></div>
+<div class="results">
+<div class="stat big"><div class="k">Final price (each)</div><div class="v" id="rFinal">—</div></div>
+<div class="stat"><div class="k">You save (each)</div><div class="v" id="rSaved">—</div></div>
+<div class="stat"><div class="k">Effective discount</div><div class="v" id="rEff">—</div></div>
+<div class="stat"><div class="k">Total final price</div><div class="v" id="rTotal">—</div></div>
+<div class="stat"><div class="k">Total saved</div><div class="v" id="rTotalSaved">—</div></div>
+<div class="stat"><div class="k">Tax amount (total)</div><div class="v" id="rTax">—</div></div>
+<div class="stat big"><div class="k">Total with tax</div><div class="v" id="rWithTax">—</div></div>
+</div>
+<div class="barwrap"><div class="barlabels"><span id="barSavedLabel">Saved 0%</span><span id="barPaidLabel">You pay 100%</span></div><div class="bar" aria-hidden="true"><div class="saved" id="barSaved"></div><div class="paid"></div></div></div>
+<div class="btns"><button class="btn btn-primary" id="calcBtn" type="button">Calculate &amp; save to history</button><button class="btn btn-ghost" id="sampleBtn" type="button">Sample</button><button class="btn btn-ghost" id="clearBtn" type="button">Clear</button><button class="btn btn-ghost" id="copyBtn" type="button">Copy result</button><button class="btn btn-ghost" id="dlBtn" type="button">Download .txt</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div>
+<div id="reversePanel" hidden>
+<div class="grid"><div><label for="revOrig">Original price</label><input id="revOrig" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 200"></div><div><label for="revFinal">Final sale price</label><input id="revFinal" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 150"></div></div>
+<div class="error" id="revError" role="alert"></div>
+<div class="results"><div class="stat big"><div class="k">Discount</div><div class="v" id="revPct">—</div></div><div class="stat"><div class="k">Amount saved</div><div class="v" id="revSaved">—</div></div></div>
+<div class="btns"><button class="btn btn-primary" id="revBtn" type="button">Find discount %</button><button class="btn btn-ghost" id="revSample" type="button">Sample</button><button class="btn btn-ghost" id="revClear" type="button">Clear</button></div>
+</div>
+</section>
+<section class="card"><h2>🕘 Session history</h2><p class="muted">Calculations you save are kept only for this browser session.</p><ul class="history" id="history"></ul><p class="muted" id="historyEmpty">No saved calculations yet.</p><div class="btns"><button class="btn btn-ghost" id="clearHistory" type="button">Clear history</button></div></section>
+<section class="card"><h2>How to use this discount calculator</h2><ol><li>Enter the original price and choose your currency symbol.</li><li>Type the discount percentage, drag the slider, or tap a preset such as 25% off. The final price, amount saved and savings bar update live.</li><li>Optionally add a second stacked discount, switch on tax or VAT to see the total with tax, and set a quantity for per-item and total figures.</li><li>Use the “Find discount %” tab when you know the original and sale prices and want the percentage saved.</li><li>Copy or download a text summary, or press Calculate to keep the result in your session history.</li></ol>
+<h3>Worked example</h3><p>An item priced at 200 with 25% off saves 50, so the final price is 150. Adding an extra 10% stacked discount applies to 150, giving 135 — an effective discount of 32.5%, not 35%, because the second percentage is taken from the already reduced price.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><h3>How do I calculate a discount?</h3><p>Enter the original price and discount percentage. The calculator multiplies the price by the percentage to find the amount saved, then subtracts it to show the final price.</p><h3>Can I add tax or VAT after the discount?</h3><p>Yes. Switch on “Add tax / VAT”, enter the rate, and the tax amount and total with tax are calculated on the discounted price.</p><h3>How does reverse mode work?</h3><p>Enter the original price and the final sale price in the “Find discount %” tab. It divides the amount saved by the original price to show the discount percentage.</p></section>
+<section class="card"><h2>Related tools</h2><div class="related"><a href="/percentage-calculator.html">Percentage Calculator<span>Percentages, increases and decreases</span></a><a href="/age-in-days-calculator.html">Age in Days Calculator<span>Find exactly how many days old you are</span></a><a href="/emi-calculator.html">EMI Calculator<span>Plan monthly loan repayments</span></a><a href="/bmi-calculator.html">BMI Calculator<span>Check body mass index instantly</span></a></div><p style="margin-top:16px">Browse more in <a href="/code-tools.html">Code Tools</a> or return to the <a href="/">DevTools Ninja homepage</a>.</p></section>
+</main>
+<footer><p>🥷 <strong>DevTools Ninja</strong> — free browser-based tools.</p><p style="margin-top:8px"><a href="/">Home</a> · <a href="/code-tools.html">All Tools</a> · <a href="/blog.html">Blog</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a></p><p style="margin-top:8px">© 2026 DevTools Ninja</p></footer>
+<script>
+var $=function(id){return document.getElementById(id)};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('menuToggle').addEventListener('click',function(){var n=$('mainNav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+var shown={},lastSummary='',lastData=null;
+function sym(){return $('currency').value}
+function fmt(n){return sym()+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pct(n){return (Math.round(n*100)/100).toLocaleString('en-GB')+'%'}
+function animate(id,val,formatter){var el=$(id);if(reduced||shown[id]===undefined){shown[id]=val;el.textContent=formatter(val);return}var from=shown[id],start=null;shown[id]=val;function step(t){if(!start)start=t;var p=Math.min((t-start)/450,1);el.textContent=formatter(from+(val-from)*(1-Math.pow(1-p,3)));if(p<1&&shown[id]===val)requestAnimationFrame(step)}requestAnimationFrame(step)}
+function num(id){var v=$(id).value.trim();return v===''?NaN:parseFloat(v)}
+function calc(save){
+ var price=num('price'),disc=num('disc'),extra=$('extra').value.trim()===''?0:num('extra'),qty=num('qty'),taxOn=$('taxOn').checked,tax=taxOn?num('tax'):0,err='';
+ if(isNaN(price))err='Please enter the original price.';else if(price<0)err='Original price cannot be negative.';
+ else if(isNaN(disc))err='Please enter a discount percentage (0–100).';else if(disc<0||disc>100)err='Discount must be between 0% and 100%.';
+ else if(isNaN(extra)||extra<0||extra>100)err='Extra discount must be between 0% and 100%.';
+ else if(isNaN(qty)||qty<1||Math.floor(qty)!==qty)err='Quantity must be a whole number of at least 1.';
+ else if(taxOn&&(isNaN(tax)||tax<0))err='Please enter a tax / VAT rate of 0% or more.';
+ var e=$('error');
+ if(err){if(save||price===price||disc===disc){e.textContent='⚠️ '+err;e.classList.add('show')}return null}
+ e.classList.remove('show');
+ var eff=(1-(1-disc/100)*(1-extra/100))*100,final=price*(1-eff/100),saved=price-final,total=final*qty,totalSaved=saved*qty,taxAmt=total*tax/100,withTax=total+taxAmt;
+ animate('rFinal',final,fmt);animate('rSaved',saved,fmt);animate('rEff',eff,pct);animate('rTotal',total,fmt);animate('rTotalSaved',totalSaved,fmt);animate('rTax',taxAmt,fmt);animate('rWithTax',withTax,fmt);
+ $('barSaved').style.width=eff+'%';$('barSavedLabel').textContent='Saved '+pct(eff);$('barPaidLabel').textContent='You pay '+pct(100-eff);
+ lastData={price:price,disc:disc,extra:extra,qty:qty,taxOn:taxOn,tax:tax,currency:sym()};
+ lastSummary='Discount Calculator result\nOriginal price: '+fmt(price)+'\nDiscount: '+pct(disc)+(extra?' + extra '+pct(extra)+' (effective '+pct(eff)+')':'')+'\nFinal price (each): '+fmt(final)+'\nYou save (each): '+fmt(saved)+'\nQuantity: '+qty+'\nTotal final price: '+fmt(total)+'\nTotal saved: '+fmt(totalSaved)+(taxOn?'\nTax / VAT ('+pct(tax)+'): '+fmt(taxAmt)+'\nTotal with tax: '+fmt(withTax):'')+'\nCalculated at https://devtoolsninja.shop/discount-calculator.html';
+ if(save){addHistory(lastData,lastSummary);$('msg').textContent='✅ Calculated and saved to session history.'}
+ return lastData;
+}
+function getHistory(){try{return JSON.parse(sessionStorage.getItem('discountHistory')||'[]')}catch(e){return[]}}
+function renderHistory(){var h=getHistory(),ul=$('history');ul.innerHTML='';$('historyEmpty').style.display=h.length?'none':'block';h.forEach(function(item,i){var li=document.createElement('li');var s=document.createElement('span');s.textContent=item.label;var b=document.createElement('button');b.type='button';b.textContent='Restore';b.addEventListener('click',function(){restore(item.data)});li.appendChild(s);li.appendChild(b);ul.appendChild(li)})}
+function addHistory(data,summary){var h=getHistory();h.unshift({label:fmt(data.price)+' − '+pct(data.disc)+(data.extra?' − extra '+pct(data.extra):'')+' × '+data.qty,data:data});h=h.slice(0,10);try{sessionStorage.setItem('discountHistory',JSON.stringify(h))}catch(e){}renderHistory()}
+function restore(d){$('price').value=d.price;$('disc').value=d.disc;$('slider').value=d.disc;$('extra').value=d.extra||'';$('qty').value=d.qty;$('taxOn').checked=!!d.taxOn;$('tax').disabled=!d.taxOn;$('tax').value=d.taxOn?d.tax:'';$('currency').value=d.currency;switchTab(false);calc(false);$('msg').textContent='↩️ Restored from history.'}
+['price','disc','extra','qty','tax'].forEach(function(id){$(id).addEventListener('input',function(){if(id==='disc'&&!isNaN(num('disc')))$('slider').value=Math.max(0,Math.min(100,num('disc')));calc(false)})});
+$('slider').addEventListener('input',function(){$('disc').value=this.value;calc(false)});
+$('currency').addEventListener('change',function(){shown={};calc(false)});
+$('taxOn').addEventListener('change',function(){$('tax').disabled=!this.checked;if(this.checked&&$('tax').value==='')$('tax').value=15;calc(false)});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){$('disc').value=c.dataset.d;$('slider').value=c.dataset.d;calc(false)})});
+$('calcBtn').addEventListener('click',function(){calc(true)});
+$('sampleBtn').addEventListener('click',function(){$('price').value=200;$('disc').value=25;$('slider').value=25;$('extra').value='';$('qty').value=1;$('taxOn').checked=false;$('tax').disabled=true;$('tax').value='';calc(false);$('msg').textContent='🧪 Sample loaded: 200 with 25% off.'});
+$('clearBtn').addEventListener('click',function(){['price','disc','extra','tax'].forEach(function(id){$(id).value=''});$('slider').value=0;$('qty').value=1;$('taxOn').checked=false;$('tax').disabled=true;$('error').classList.remove('show');['rFinal','rSaved','rEff','rTotal','rTotalSaved','rTax','rWithTax'].forEach(function(id){$(id).textContent='—'});shown={};lastSummary='';$('barSaved').style.width='0';$('barSavedLabel').textContent='Saved 0%';$('barPaidLabel').textContent='You pay 100%';$('msg').textContent='🧹 Cleared.'});
+$('copyBtn').addEventListener('click',function(){if(!calc(false)){$('msg').textContent='⚠️ Enter valid values first.';return}function done(){$('msg').textContent='📋 Result copied to clipboard.'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastSummary).then(done,function(){$('msg').textContent='⚠️ Copy was blocked by the browser.'})}else{$('msg').textContent='⚠️ Copy is not available in this browser.'}});
+$('dlBtn').addEventListener('click',function(){if(!calc(false)){$('msg').textContent='⚠️ Enter valid values first.';return}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastSummary],{type:'text/plain'}));a.download='discount-result.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);$('msg').textContent='⬇️ Downloaded discount-result.txt.'});
+$('clearHistory').addEventListener('click',function(){try{sessionStorage.removeItem('discountHistory')}catch(e){}renderHistory();$('msg').textContent='🧹 History cleared.'});
+function switchTab(rev){$('salePanel').hidden=rev;$('reversePanel').hidden=!rev;$('tabSale').classList.toggle('active',!rev);$('tabReverse').classList.toggle('active',rev)}
+$('tabSale').addEventListener('click',function(){switchTab(false)});$('tabReverse').addEventListener('click',function(){switchTab(true)});
+function reverse(){var o=num('revOrig'),f=num('revFinal'),err='';if(isNaN(o)||isNaN(f))err='Please enter both the original and final prices.';else if(o<=0)err='Original price must be more than 0.';else if(f<0)err='Final price cannot be negative.';else if(f>o)err='Final price is higher than the original — that is a price increase, not a discount.';var e=$('revError');if(err){e.textContent='⚠️ '+err;e.classList.add('show');return false}e.classList.remove('show');animate('revPct',(o-f)/o*100,pct);animate('revSaved',o-f,fmt);return true}
+['revOrig','revFinal'].forEach(function(id){$(id).addEventListener('input',function(){if($('revOrig').value&&$('revFinal').value)reverse()})});
+$('revBtn').addEventListener('click',reverse);
+$('revSample').addEventListener('click',function(){$('revOrig').value=200;$('revFinal').value=150;reverse()});
+$('revClear').addEventListener('click',function(){$('revOrig').value='';$('revFinal').value='';$('revPct').textContent='—';$('revSaved').textContent='—';$('revError').classList.remove('show')});
+renderHistory();
+</script>
+</body>
+</html>
