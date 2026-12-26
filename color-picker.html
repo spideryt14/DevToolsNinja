@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none!important}:focus-visible{outline:2px solid #4361ee;outline-offset:2px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Picker – HEX to RGB, HSL, CMYK Converter Online Free | DevTools Ninja</title>
+<meta name="description" content="Free colour picker and HEX to RGB converter. Pick a colour, convert HEX, RGB, HSL, HSV and CMYK, build palettes and harmonies, check WCAG contrast and copy CSS. Runs in your browser.">
+<meta name="keywords" content="color picker, colour picker, hex to rgb, rgb to hex, hsl converter, cmyk converter, color palette, contrast checker">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://devtoolsninja.shop/color-picker.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Color Picker – HEX to RGB, HSL, CMYK Converter Online Free">
+<meta property="og:description" content="Pick a colour and convert HEX, RGB, HSL, HSV and CMYK, with palettes, harmonies, gradient CSS and a WCAG contrast checker.">
+<meta property="og:url" content="https://devtoolsninja.shop/color-picker.html">
+<meta property="og:site_name" content="DevTools Ninja">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Color Picker – HEX to RGB Converter | DevTools Ninja">
+<meta name="twitter:description" content="Free in-browser colour picker with palettes, harmonies, alpha, gradient CSS and contrast checking.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥷</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Color Picker – HEX to RGB Converter","url":"https://devtoolsninja.shop/color-picker.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free in-browser colour picker converting HEX, RGB, HSL, HSV and CMYK with palettes, harmonies and WCAG contrast checking."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert HEX to RGB?","acceptedAnswer":{"@type":"Answer","text":"Type a HEX value such as #4361EE or the shorthand #F00 into the HEX box. The RGB, HSL, HSV and CMYK values update straight away and each format has its own Copy button."}},{"@type":"Question","name":"Can I build a colour palette from one colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool generates shades, tints and tones plus complementary, analogous, triadic, split-complementary and square harmonies. Click any swatch to make it the current colour and copy its HEX value."}},{"@type":"Question","name":"Does my colour data get uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser with no upload, account or API key. Your recent colours are kept only for this session on this page."}}]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#1e293b;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#fff;border-bottom:1px solid #e5e9f2;position:sticky;top:0;z-index:100}
+.nav{max-width:1200px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-size:1.4rem;font-weight:800;color:#4361ee;white-space:nowrap}.logo span{color:#1e293b}
+.nav-links{display:flex;gap:22px;font-weight:600}.nav-links a:hover{color:#4361ee}
+.hamburger{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:#1e293b}
+.mobile-menu{display:none;background:#fff;border-bottom:1px solid #e5e9f2;padding:10px 20px}.mobile-menu.open{display:block}.mobile-menu a{display:block;padding:10px 0;font-weight:600;border-bottom:1px solid #eef1f8}
+@media(max-width:760px){.nav-links{display:none}.hamburger{display:block}}
+.wrap{max-width:1050px;margin:auto;padding:28px 20px 10px;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.back{display:inline-flex;align-items:center;gap:8px;background:#4361ee;color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;margin-bottom:20px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 16px rgba(67,97,238,.3)}
+.back .arr{display:inline-block;transition:transform .2s}.back:hover{transform:translateY(-2px)}.back:hover .arr{transform:translateX(-4px)}.back:active{transform:scale(.97)}
+h1{font-size:2.1rem;line-height:1.2;margin-bottom:10px}.sub{color:#475569;max-width:760px;margin-bottom:24px}
+.card{background:#fff;border:1px solid #e5e9f2;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+h2{font-size:1.3rem;margin-bottom:14px}h3{font-size:1.05rem;margin:18px 0 10px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.top{grid-template-columns:1fr}h1{font-size:1.7rem}}
+.checker{background-image:linear-gradient(45deg,#cbd5e1 25%,transparent 25%),linear-gradient(-45deg,#cbd5e1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#cbd5e1 75%),linear-gradient(-45deg,transparent 75%,#cbd5e1 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;border-radius:16px;overflow:hidden;border:1px solid #e5e9f2}
+#preview{height:210px;display:flex;align-items:flex-end;padding:16px;transition:background-color .35s ease}
+#previewHex{background:rgba(255,255,255,.9);font-weight:800;padding:6px 14px;border-radius:999px;font-size:1.05rem}
+label{font-weight:700;font-size:.9rem;display:block;margin-bottom:6px}
+input[type=text]{width:100%;padding:12px 14px;border:2px solid #dbe2f0;border-radius:12px;font-size:1rem;font-family:inherit;transition:border-color .2s}input[type=text]:focus{border-color:#4361ee}
+.field{margin-bottom:14px}.err{color:#dc2626;font-size:.88rem;min-height:1.2em;margin-top:4px;font-weight:600}
+input[type=color]{width:64px;height:48px;border:2px solid #dbe2f0;border-radius:12px;background:#fff;padding:4px;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.btn{background:#4361ee;color:#fff;border:none;font-weight:700;padding:11px 18px;border-radius:12px;cursor:pointer;font-size:.95rem;transition:transform .15s,background .2s}.btn:hover{background:#3553d6;transform:translateY(-1px)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#eef2ff;color:#4361ee}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.slider{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:12px;margin-bottom:10px}.slider b{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#4361ee;height:28px;cursor:pointer}
+.formats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fmt{border:1px solid #e5e9f2;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fbfcff;transition:transform .15s,border-color .2s}.fmt:hover{transform:translateY(-2px);border-color:#4361ee}
+.fmt small{display:block;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.68rem}.fmt code{font-size:.95rem;font-weight:700;word-break:break-all}
+.copy{background:#eef2ff;color:#4361ee;border:none;font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;flex:none;transition:transform .15s,background .2s}.copy:hover{background:#dbe4ff}.copy:active{transform:scale(.93)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.sw{border:1px solid #e5e9f2;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;padding:0;font-family:inherit;transition:transform .18s,box-shadow .18s}.sw:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 20px rgba(15,23,42,.14)}.sw:active{transform:scale(.96)}
+.sw i{display:block;height:56px;transition:background-color .3s}.sw span{display:block;padding:6px 4px;font-size:.8rem;font-weight:700}
+#gradient{height:120px;border-radius:16px;border:1px solid #e5e9f2;transition:background .35s;margin-bottom:12px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.contrast{grid-template-columns:1fr}}
+.con{border-radius:16px;padding:18px;border:1px solid #e5e9f2}.con .ratio{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800;margin:3px 4px 0 0}.pass{background:#dcfce7;color:#166534}.fail{background:#fee2e2;color:#991b1b}
+.hist{display:flex;flex-wrap:wrap;gap:8px}.hist button{width:44px;height:44px;border-radius:12px;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.2);cursor:pointer;transition:transform .15s}.hist button:hover{transform:scale(1.12)}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.related a{border:1px solid #e5e9f2;border-radius:14px;padding:16px;background:#fff;transition:transform .18s,border-color .18s}.related a:hover{transform:translateY(-3px);border-color:#4361ee}.related b{color:#4361ee}
+ol,ul{padding-left:22px;margin-bottom:12px}.note{color:#64748b;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#1e293b;color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;opacity:0;transition:all .3s;z-index:200;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+footer{background:#fff;border-top:1px solid #e5e9f2;margin-top:40px;padding:30px 20px;text-align:center;color:#64748b}footer a{color:#4361ee;font-weight:600;margin:0 8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="/">DevTools<span>Ninja</span> 🥷</a><nav class="nav-links"><a href="/">Home</a><a href="/all-tools.html">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav><button class="hamburger" id="hamburger" aria-label="Open menu">☰</button></div><div class="mobile-menu" id="mobileMenu"><a href="/">Home</a><a href="/all-tools.html">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></header>
+<main class="wrap">
+<a class="back" href="https://devtoolsninja.shop/"><span class="arr">←</span> Back to Home</a>
+<h1>🎨 Color Picker – HEX to RGB Converter</h1>
+<p class="sub">Pick any colour and instantly convert it between HEX, RGB, HSL, HSV and CMYK. Build shades, tints, tones and harmonies, check WCAG contrast against black and white, and copy ready-to-use CSS. Everything runs in your browser — no upload, no account and no API key needed. Browse more in our <a href="/code-tools.html" style="color:#4361ee;font-weight:700">code tools</a>.</p>
+<section class="card"><div class="top"><div><div class="checker"><div id="preview"><span id="previewHex">#4361EE</span></div></div><p class="note" id="basicName" style="margin-top:10px"></p><div class="btnrow"><input type="color" id="nativePicker" value="#4361ee" aria-label="Pick a colour"><button class="btn" id="randomBtn" type="button">🎲 Random colour</button><button class="btn ghost" id="eyeBtn" type="button">💧 Pick from screen</button><button class="btn ghost" id="resetBtn" type="button">Reset</button></div><p class="note" id="eyeNote"></p></div><div>
+<div class="field"><label for="hexInput">HEX</label><input type="text" id="hexInput" value="#4361EE" spellcheck="false" placeholder="#4361EE or #F00"><div class="err" id="hexErr"></div></div>
+<div class="field"><label for="rgbInput">RGB (red, green, blue)</label><input type="text" id="rgbInput" spellcheck="false" placeholder="67, 97, 238"><div class="err" id="rgbErr"></div></div>
+<div class="field"><label for="hslInput">HSL (hue, saturation %, lightness %)</label><input type="text" id="hslInput" spellcheck="false" placeholder="229, 84%, 60%"><div class="err" id="hslErr"></div></div>
+</div></div></section>
+<section class="card"><h2>🎚️ Fine-tune with sliders</h2><div id="sliders"></div></section>
+<section class="card"><h2>📋 Copy a format</h2><div class="formats" id="formats"></div></section>
+<section class="card"><h2>🌈 Palettes from this colour</h2><p class="note">Click any swatch to make it the current colour and copy its HEX value.</p><div id="palettes"></div></section>
+<section class="card"><h2>🎵 Colour harmonies</h2><div id="harmonies"></div></section>
+<section class="card"><h2>🌅 Gradient</h2><div id="gradient"></div><div class="btnrow"><label for="gradPicker" style="margin:0">Second colour</label><input type="color" id="gradPicker" aria-label="Gradient second colour"><button class="btn ghost" id="gradComplement" type="button">Use complementary</button></div><div class="fmt" style="margin-top:12px"><div><small>CSS</small><code id="gradCss"></code></div><button class="copy" id="gradCopy" type="button">Copy</button></div></section>
+<section class="card"><h2>♿ Contrast checker (WCAG)</h2><div class="contrast"><div class="con" id="conWhite"><div>Text on white</div><div class="ratio" id="ratioWhite">–</div><div id="badgesWhite"></div></div><div class="con" id="conBlack" style="background:#111827;color:#fff"><div>Text on black</div><div class="ratio" id="ratioBlack">–</div><div id="badgesBlack"></div></div></div><p class="note" style="margin-top:10px">AA for normal text needs 4.5:1 and AAA needs 7:1. Ratios use the standard relative-luminance formula.</p></section>
+<section class="card"><h2>🕘 Recent colours (this session)</h2><div class="hist" id="history"></div><p class="note" id="histEmpty">Colours you pick will appear here. Click one to restore it.</p><div class="btnrow" style="margin-top:14px"><button class="btn ghost" id="clearHist" type="button">Clear history</button><button class="btn" id="dlTxt" type="button">⬇ Download palette (.txt)</button><button class="btn" id="dlCss" type="button">⬇ Download palette (.css)</button></div></section>
+<section class="card"><h2>How to use this colour picker</h2><ol><li>Pick a colour with the colour box, type a HEX, RGB or HSL value, or press <strong>Random colour</strong> for inspiration.</li><li>Fine-tune it with the RGB, HSL and opacity sliders — every format, palette and harmony updates live.</li><li>Copy HEX, RGB, HSL, HSV, CMYK or a CSS variable with one click, or click any palette swatch to explore that colour.</li><li>Check the contrast ratios before using the colour for text, then download the palette as a .txt or .css file.</li></ol>
+<h2>Frequently asked questions</h2><h3>How do I convert HEX to RGB?</h3><p>Type a HEX value such as #4361EE, or the shorthand #F00, into the HEX box. The RGB, HSL, HSV and CMYK values update straight away and each format has its own Copy button.</p><h3>Can I build a colour palette from one colour?</h3><p>Yes. The tool generates shades, tints and tones plus complementary, analogous, triadic, split-complementary and square harmonies. Click any swatch to make it the current colour and copy its HEX value.</p><h3>Does my colour data get uploaded?</h3><p>No. Everything runs in your browser with no upload, account or API key. Your recent colours are kept only for this session on this page.</p></section>
+<section><h2 style="margin-bottom:14px">Related tools</h2><div class="related"><a href="/lorem-ipsum-generator.html"><b>Lorem Ipsum Generator</b><br>Generate placeholder text for layouts and mock-ups.</a><a href="/case-converter.html"><b>Case Converter</b><br>Convert text between upper, lower, title and camel case.</a><a href="/base64-encoder-decoder.html"><b>Base64 Encoder / Decoder</b><br>Encode and decode Base64 text in your browser.</a><a href="/password-generator.html"><b>Password Generator</b><br>Create strong random passwords and PINs.</a></div><p class="note" style="margin-top:16px">More in <a href="/code-tools.html" style="color:#4361ee;font-weight:700">Code Tools</a> or back to the <a href="/" style="color:#4361ee;font-weight:700">DevTools Ninja homepage</a>.</p></section>
+</main>
+<footer><p>© 2026 DevTools Ninja. Free online tools that run in your browser.</p><p><a href="/">Home</a><a href="/all-tools.html">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></p></footer>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+let cur={r:67,g:97,b:238,a:100},gradManual=false,gradHex='#EEC943',history=[];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),pad=n=>n.toString(16).padStart(2,'0').toUpperCase();
+const hexOf=c=>'#'+pad(c.r)+pad(c.g)+pad(c.b);
+function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);if(mx===r)h=(g-b)/d+(g<b?6:0);else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}return{h:Math.round(h)%360,s:Math.round(s*100),l:Math.round(l*100)}}
+function hslToRgb(h,s,l){h=((h%360)+360)%360/360;s/=100;l/=100;const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return{r:f(0),g:f(8),b:f(4)}}
+function rgbToHsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}return{h:Math.round(h),s:Math.round(mx?d/mx*100:0),v:Math.round(mx*100)}}
+function rgbToCmyk(r,g,b){const k=1-Math.max(r,g,b)/255;if(k===1)return[0,0,0,100];return[Math.round((1-r/255-k)/(1-k)*100),Math.round((1-g/255-k)/(1-k)*100),Math.round((1-b/255-k)/(1-k)*100),Math.round(k*100)]}
+function parseHex(v){v=v.trim().replace(/^#/,'');if(/^[0-9a-fA-F]{3}$/.test(v))v=v.split('').map(c=>c+c).join('');if(!/^[0-9a-fA-F]{6}$/.test(v))return null;return{r:parseInt(v.slice(0,2),16),g:parseInt(v.slice(2,4),16),b:parseInt(v.slice(4,6),16)}}
+const basics=[['black',0,0,0],['white',255,255,255],['grey',128,128,128],['red',255,0,0],['orange',255,165,0],['yellow',255,255,0],['green',0,128,0],['teal',0,128,128],['blue',0,0,255],['purple',128,0,128],['pink',255,192,203],['brown',165,42,42]];
+function basicName(c){let best='blue',bd=1e12;basics.forEach(n=>{const d=(c.r-n[1])**2+(c.g-n[2])**2+(c.b-n[3])**2;if(d<bd){bd=d;best=n[0]}});return best}
+function lum(c){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),1800)}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast('Copied '+t);if(btn){const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1400)}}
+const sliderDefs=[['r','Red',0,255],['g','Green',0,255],['b','Blue',0,255],['h','Hue',0,360],['s','Saturation',0,100],['l','Lightness',0,100],['a','Opacity %',0,100]];
+$('sliders').innerHTML=sliderDefs.map(d=>'<div class="slider"><label for="sl-'+d[0]+'">'+d[1]+'</label><input type="range" id="sl-'+d[0]+'" min="'+d[2]+'" max="'+d[3]+'"><b id="sv-'+d[0]+'"></b></div>').join('');
+sliderDefs.forEach(d=>{const el=$('sl-'+d[0]);el.addEventListener('input',()=>{const v=+el.value,hsl=rgbToHsl(cur.r,cur.g,cur.b);if(d[0]==='a')cur.a=v;else if('rgb'.includes(d[0]))cur[d[0]]=v;else{hsl[d[0]]=v;Object.assign(cur,hslToRgb(hsl.h,hsl.s,hsl.l))}render()});el.addEventListener('change',()=>pushHistory())});
+function swatch(c){const hx=hexOf(c);return '<button type="button" class="sw" data-hex="'+hx+'" title="Use '+hx+'"><i style="background:'+hx+'"></i><span>'+hx+'</span></button>'}
+function group(title,list){return '<h3>'+title+'</h3><div class="swatches">'+list.map(swatch).join('')+'</div>'}
+function mix(c,t,f){return{r:Math.round(c.r+(t.r-c.r)*f),g:Math.round(c.g+(t.g-c.g)*f),b:Math.round(c.b+(t.b-c.b)*f)}}
+function paletteData(){const hsl=rgbToHsl(cur.r,cur.g,cur.b),at=(dh,s,l)=>hslToRgb(hsl.h+dh,s===undefined?hsl.s:s,l===undefined?hsl.l:l);return{
+Shades:[0.15,0.3,0.45,0.6,0.75].map(f=>mix(cur,{r:0,g:0,b:0},f)),
+Tints:[0.2,0.4,0.6,0.8,0.92].map(f=>mix(cur,{r:255,g:255,b:255},f)),
+Tones:[0.2,0.4,0.6,0.8].map(f=>mix(cur,{r:128,g:128,b:128},f)),
+Complementary:[cur,at(180)],Analogous:[at(-30),cur,at(30)],Triadic:[cur,at(120),at(240)],'Split-complementary':[cur,at(150),at(210)],'Tetradic / Square':[cur,at(90),at(180),at(270)]}}
+function formats(){const hsl=rgbToHsl(cur.r,cur.g,cur.b),hsv=rgbToHsv(cur.r,cur.g,cur.b),cm=rgbToCmyk(cur.r,cur.g,cur.b),hx=hexOf(cur),al=(cur.a/100).toFixed(2).replace(/0$/,'');return[['HEX',hx],['HEX8',hx+pad(Math.round(cur.a/100*255))],['RGB','rgb('+cur.r+', '+cur.g+', '+cur.b+')'],['RGBA','rgba('+cur.r+', '+cur.g+', '+cur.b+', '+al+')'],['HSL','hsl('+hsl.h+', '+hsl.s+'%, '+hsl.l+'%)'],['HSLA','hsla('+hsl.h+', '+hsl.s+'%, '+hsl.l+'%, '+al+')'],['HSV','hsv('+hsv.h+', '+hsv.s+'%, '+hsv.v+'%)'],['CMYK','cmyk('+cm.join('%, ')+'%)'],['CSS variable','--color: '+hx+';'],['Closest basic colour',basicName(cur)]]}
+function badges(ratio){const b=(label,ok)=>'<span class="badge '+(ok?'pass':'fail')+'">'+label+' '+(ok?'Pass ✓':'Fail ✗')+'</span>';return b('AA',ratio>=4.5)+b('AAA',ratio>=7)}
+function render(skip){const hsl=rgbToHsl(cur.r,cur.g,cur.b),hx=hexOf(cur);
+$('preview').style.background='rgba('+cur.r+','+cur.g+','+cur.b+','+(cur.a/100)+')';$('previewHex').textContent=hx;
+$('basicName').textContent='Closest basic colour: '+basicName(cur)+' · Opacity '+cur.a+'%';
+$('nativePicker').value=hx.toLowerCase();
+if(skip!=='hex')$('hexInput').value=hx;
+if(skip!=='rgb')$('rgbInput').value=cur.r+', '+cur.g+', '+cur.b;
+if(skip!=='hsl')$('hslInput').value=hsl.h+', '+hsl.s+'%, '+hsl.l+'%';
+const vals={r:cur.r,g:cur.g,b:cur.b,h:hsl.h,s:hsl.s,l:hsl.l,a:cur.a};sliderDefs.forEach(d=>{$('sl-'+d[0]).value=vals[d[0]];$('sv-'+d[0]).textContent=vals[d[0]]+(d[0]==='s'||d[0]==='l'||d[0]==='a'?'%':d[0]==='h'?'°':'')});
+$('formats').innerHTML=formats().map(f=>'<div class="fmt"><div><small>'+f[0]+'</small><code>'+f[1]+'</code></div><button type="button" class="copy" data-copy="'+f[1]+'">Copy</button></div>').join('');
+const p=paletteData();$('palettes').innerHTML=group('Shades',p.Shades)+group('Tints',p.Tints)+group('Tones',p.Tones);
+$('harmonies').innerHTML=group('Complementary',p.Complementary)+group('Analogous',p.Analogous)+group('Triadic',p.Triadic)+group('Split-complementary',p['Split-complementary'])+group('Tetradic / Square',p['Tetradic / Square']);
+if(!gradManual){gradHex=hexOf(hslToRgb(hsl.h+180,hsl.s,hsl.l));$('gradPicker').value=gradHex.toLowerCase()}
+const css='background: linear-gradient(90deg, '+hx+', '+gradHex+');';$('gradient').style.background='linear-gradient(90deg,'+hx+','+gradHex+')';$('gradCss').textContent=css;
+const L=lum(cur),rw=(1.05)/(L+0.05),rb=(L+0.05)/0.05;
+$('ratioWhite').textContent=rw.toFixed(2)+':1';$('ratioBlack').textContent=rb.toFixed(2)+':1';
+$('badgesWhite').innerHTML=badges(rw);$('badgesBlack').innerHTML=badges(rb);
+$('conWhite').style.color=hx;document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(b.dataset.copy,b));
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{const c=parseHex(b.dataset.hex);if(c){Object.assign(cur,c);render();pushHistory();copyText(b.dataset.hex)}})}
+function pushHistory(){const hx=hexOf(cur);history=[hx,...history.filter(x=>x!==hx)].slice(0,18);$('histEmpty').style.display=history.length?'none':'block';$('history').innerHTML=history.map(h=>'<button type="button" data-h="'+h+'" title="'+h+'" style="background:'+h+'" aria-label="Restore '+h+'"></button>').join('');document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{Object.assign(cur,parseHex(b.dataset.h));render();toast('Restored '+b.dataset.h)})}
+$('hexInput').addEventListener('input',e=>{const c=parseHex(e.target.value);if(c){$('hexErr').textContent='';Object.assign(cur,c);render('hex')}else $('hexErr').textContent='Please enter a valid HEX colour, e.g. #4361EE or #F00.'});
+$('hexInput').addEventListener('change',pushHistory);
+$('rgbInput').addEventListener('input',e=>{const m=e.target.value.match(/^\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*$/);if(m&&m.slice(1).every(v=>+v<=255)){$('rgbErr').textContent='';cur.r=+m[1];cur.g=+m[2];cur.b=+m[3];render('rgb')}else $('rgbErr').textContent='Use three numbers from 0 to 255, e.g. 67, 97, 238.'});
+$('rgbInput').addEventListener('change',pushHistory);
+$('hslInput').addEventListener('input',e=>{const m=e.target.value.match(/^\s*(\d{1,3})\s*,\s*(\d{1,3})%?\s*,\s*(\d{1,3})%?\s*$/);if(m&&+m[1]<=360&&+m[2]<=100&&+m[3]<=100){$('hslErr').textContent='';Object.assign(cur,hslToRgb(+m[1],+m[2],+m[3]));render('hsl')}else $('hslErr').textContent='Use hue 0–360 and saturation/lightness 0–100%, e.g. 229, 84%, 60%.'});
+$('hslInput').addEventListener('change',pushHistory);
+$('nativePicker').addEventListener('input',e=>{Object.assign(cur,parseHex(e.target.value));render()});
+$('nativePicker').addEventListener('change',pushHistory);
+$('randomBtn').onclick=()=>{cur={r:Math.floor(Math.random()*256),g:Math.floor(Math.random()*256),b:Math.floor(Math.random()*256),a:cur.a};render();pushHistory()};
+$('resetBtn').onclick=()=>{cur={r:67,g:97,b:238,a:100};gradManual=false;render();pushHistory();toast('Reset to #4361EE')};
+$('gradPicker').addEventListener('input',e=>{gradManual=true;gradHex=e.target.value.toUpperCase();render()});
+$('gradComplement').onclick=()=>{gradManual=false;render()};
+$('gradCopy').onclick=e=>copyText($('gradCss').textContent,e.target);
+$('clearHist').onclick=()=>{history=[];pushHistoryClear()};
+function pushHistoryClear(){$('history').innerHTML='';$('histEmpty').style.display='block';toast('History cleared')}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast('Download started')}
+function paletteText(){const p=paletteData();return formats().map(f=>f[0]+': '+f[1]).join('\n')+'\n\n'+Object.keys(p).map(k=>k+': '+p[k].map(hexOf).join(', ')).join('\n')+'\n'}
+$('dlTxt').onclick=()=>download('colour-palette.txt',paletteText(),'text/plain');
+$('dlCss').onclick=()=>{const p=paletteData();let css=':root{\n  --color: '+hexOf(cur)+';\n';Object.keys(p).forEach(k=>p[k].forEach((c,i)=>{css+='  --'+k.toLowerCase().replace(/[^a-z]+/g,'-')+'-'+(i+1)+': '+hexOf(c)+';\n'}));download('colour-palette.css',css+'}\n','text/css')};
+if(window.EyeDropper){$('eyeBtn').onclick=async()=>{try{const r=await new EyeDropper().open();const c=parseHex(r.sRGBHex);if(c){Object.assign(cur,c);render();pushHistory()}}catch(e){}}}else{$('eyeBtn').disabled=true;$('eyeNote').textContent='Pick from screen needs the EyeDropper feature, which this browser does not support.'}
+$('hamburger').onclick=()=>$('mobileMenu').classList.toggle('open');
+render();pushHistory();
+</script>
+</body>
+</html>
