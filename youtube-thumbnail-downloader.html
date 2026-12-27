@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none!important}:focus-visible{outline:2px solid #4361ee;outline-offset:2px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Thumbnail Downloader – Download HD Video Thumbnails Free | DevTools Ninja</title>
+<meta name="description" content="Download YouTube video thumbnails in max resolution, SD, HQ, MQ and default sizes. Paste a watch, Shorts, live, embed or youtu.be link, or a video ID, preview every size and save the image you need.">
+<meta name="keywords" content="youtube thumbnail downloader, yt thumbnail, hd thumbnail, video thumbnail, thumbnail grabber">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://devtoolsninja.shop/youtube-thumbnail-downloader.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Thumbnail Downloader – Download HD Video Thumbnails Free">
+<meta property="og:description" content="Paste a YouTube link or video ID to preview and download thumbnails in every available size, plus YouTube auto-generated frames.">
+<meta property="og:url" content="https://devtoolsninja.shop/youtube-thumbnail-downloader.html">
+<meta property="og:site_name" content="DevTools Ninja">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="YouTube Thumbnail Downloader – Download HD Video Thumbnails Free">
+<meta name="twitter:description" content="Preview and download YouTube thumbnails in max resolution, SD, HQ, MQ and default sizes.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Thumbnail Downloader","url":"https://devtoolsninja.shop/youtube-thumbnail-downloader.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Preview and download YouTube video thumbnails in multiple sizes from a video link or ID."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which YouTube links does this tool accept?","acceptedAnswer":{"@type":"Answer","text":"Watch links, youtu.be links, Shorts, live, embed and /v/ links, YouTube Music watch links, and a bare 11-character video ID."}},{"@type":"Question","name":"Why is the max resolution thumbnail sometimes unavailable?","acceptedAnswer":{"@type":"Answer","text":"Not every video has a max resolution or SD thumbnail. When YouTube returns only a small placeholder, this tool labels that size as not available instead of claiming it is HD."}},{"@type":"Question","name":"Is my link uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The video ID is read in your browser and the thumbnail images load directly from YouTube image server, i.ytimg.com. Nothing is uploaded to DevTools Ninja."}}]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f9ff;color:#0f172a;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:24px;font-weight:800;color:#0f172a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo img{width:38px;height:38px;border-radius:8px;object-fit:cover}
+.logo span{color:#4361ee}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:#334155;text-decoration:none;font-weight:500;transition:color .2s}
+nav a:hover{color:#4361ee}
+.hamburger{display:none;background:none;border:none;font-size:28px;cursor:pointer;color:#0f172a;padding:4px 8px}
+@media(max-width:768px){nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #e2e8f0;padding:16px 20px}nav.open{display:block}nav ul{flex-direction:column;gap:16px}.hamburger{display:block}}
+.back-home{display:inline-flex;align-items:center;gap:8px;margin:28px auto 0;padding:10px 18px;background:#fff;color:#4361ee;border:1.5px solid #4361ee;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 2px 10px rgba(67,97,238,.12);transition:background .25s,color .25s,transform .25s,box-shadow .25s;animation:fadeSlideIn .5s ease both}
+.back-home .arrow{display:inline-block;transition:transform .25s ease}
+.back-home:hover{background:#4361ee;color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(67,97,238,.3)}
+.back-home:hover .arrow{transform:translateX(-4px)}
+.back-home:active{transform:translateY(0) scale(.97)}
+.back-wrap{max-width:900px;margin:auto;padding:0 20px}
+.hero{max-width:900px;margin:auto;padding:34px 20px 8px;text-align:center;animation:fadeSlideIn .6s ease both}
+.hero h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin-bottom:12px}
+.hero h1 span{color:#4361ee}
+.hero p{color:#64748b;font-size:17px;max-width:700px;margin:auto}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.tool-box{max-width:900px;margin:28px auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(15,23,42,.05);animation:fadeSlideIn .7s .1s ease both}
+.tool-box label{font-weight:700;display:block;margin-bottom:8px}
+.input-row{display:flex;gap:10px;flex-wrap:wrap}
+#urlInput{flex:1 1 320px;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:16px;min-width:0;transition:border-color .2s,box-shadow .2s}
+#urlInput:focus{border-color:#4361ee;box-shadow:0 0 0 3px rgba(67,97,238,.15);outline:none}
+.btn{padding:13px 20px;border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:#4361ee;color:#fff}
+.btn-primary:hover{box-shadow:0 8px 20px rgba(67,97,238,.35)}
+.btn-light{background:#eef2ff;color:#334155}
+.btn-light:hover{background:#e0e7ff}
+.btn-small{padding:9px 13px;font-size:13px;border-radius:8px}
+.quick-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#errorMsg{display:none;margin-top:14px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:12px 16px;border-radius:10px;font-weight:600}
+#statusMsg{margin-top:14px;color:#475569;font-weight:600;min-height:24px}
+.notice{margin-top:18px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:12px 16px;border-radius:10px;font-size:14px}
+#results{display:none;margin-top:28px}
+#results.show{display:block;animation:fadeSlideIn .5s ease both}
+.meta-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.meta-line code{background:#eef2ff;padding:6px 12px;border-radius:8px;font-size:15px;font-weight:700}
+.main-preview{border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;background:#0f172a}
+.main-preview img{width:100%;display:block;transition:opacity .45s ease,transform .45s ease}
+.main-preview img.swap{opacity:0;transform:scale(1.03)}
+.main-caption{padding:12px 16px;background:#fff;font-weight:700;color:#334155}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:16px}
+.card{border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s;animation:fadeSlideIn .5s ease both}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,23,42,.1)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e2e8f0}
+.card-body{padding:14px}
+.card-body h3{font-size:16px}
+.dims{color:#64748b;font-size:14px}
+.actual{font-size:13px;font-weight:700;color:#4361ee}
+.warn{font-size:13px;font-weight:700;color:#b45309;background:#fffbeb;border-radius:8px;padding:7px 9px;margin-top:8px}
+.card-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.section{max-width:900px;margin:34px auto;padding:0 20px;animation:fadeSlideIn .6s ease both}
+.section h2{font-size:26px;margin-bottom:14px}
+.section p,.section li{color:#475569}
+.section ol,.section ul{padding-left:22px;display:grid;gap:8px}
+.faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.faq-item h3{font-size:17px;margin-bottom:6px}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.related a{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;text-decoration:none;color:#0f172a;transition:transform .25s,box-shadow .25s,border-color .25s}
+.related a:hover{transform:translateY(-4px);border-color:#4361ee;box-shadow:0 12px 24px rgba(67,97,238,.15)}
+.related b{display:block;margin-bottom:5px}
+.related span{color:#64748b;font-size:14px}
+.history-item{display:inline-flex;margin:0 8px 8px 0}
+footer{background:#0f172a;color:#cbd5e1;margin-top:60px;padding:44px 20px 26px}
+.footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px}
+footer h4{color:#fff;margin-bottom:12px}
+footer a{color:#cbd5e1;text-decoration:none;display:block;margin-bottom:8px}
+footer a:hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:28px auto 0;padding-top:18px;border-top:1px solid #1e293b;font-size:14px;color:#94a3b8}
+@media(max-width:640px){.tool-box{margin:22px 14px;padding:20px}.input-row .btn{flex:1}.back-home{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<a class="logo" href="https://devtoolsninja.shop/"><img src="/favicon.png" alt="DevTools Ninja logo">DevTools<span>Ninja</span></a>
+<button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+<nav id="mainNav"><ul>
+<li><a href="https://devtoolsninja.shop/">Home</a></li>
+<li><a href="https://devtoolsninja.shop/all-tools.html">All Tools</a></li>
+<li><a href="https://devtoolsninja.shop/blog.html">Blog</a></li>
+<li><a href="https://devtoolsninja.shop/about.html">About</a></li>
+<li><a href="https://devtoolsninja.shop/contact.html">Contact</a></li>
+</ul></nav>
+</div>
+</header>
+<div class="back-wrap"><a class="back-home" href="https://devtoolsninja.shop/"><span class="arrow">←</span> Back to Home</a></div>
+<section class="hero">
+<h1>YouTube Thumbnail <span>Downloader</span></h1>
+<p>Paste a YouTube video link or video ID to preview its thumbnail in every available size — max resolution, SD, HQ, MQ and default — then copy the image URL or download the JPG.</p>
+</section>
+<main class="tool-box">
+<label for="urlInput">YouTube video link or video ID</label>
+<div class="input-row">
+<input id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=… or youtu.be/… or a video ID">
+<button class="btn btn-primary" id="getBtn" type="button">Get Thumbnails</button>
+</div>
+<div class="quick-row">
+<button class="btn btn-light btn-small" id="pasteBtn" type="button">📋 Paste from clipboard</button>
+<button class="btn btn-light btn-small" id="sampleBtn" type="button">▶ Try a sample video</button>
+<button class="btn btn-light btn-small" id="clearBtn" type="button">✕ Clear</button>
+</div>
+<div id="errorMsg" role="alert"></div>
+<p id="statusMsg" aria-live="polite"></p>
+<div id="results">
+<div class="meta-line"><span>Video ID:</span><code id="videoIdText"></code>
+<button class="btn btn-light btn-small" id="copyIdBtn" type="button">Copy ID</button>
+<a class="btn btn-light btn-small" id="watchLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+<div class="main-preview"><img id="mainImg" alt="Largest available YouTube thumbnail preview"><div class="main-caption" id="mainCaption">Loading preview…</div></div>
+<div class="action-row">
+<button class="btn btn-primary" id="downloadBestBtn" type="button">⬇ Download best available</button>
+<button class="btn btn-light" id="copyAllBtn" type="button">Copy all URLs</button>
+</div>
+<h2 style="font-size:22px">Thumbnail sizes</h2>
+<div class="grid" id="sizeGrid"></div>
+<h2 style="font-size:22px;margin-top:30px">Extra frames</h2>
+<p style="color:#64748b">These are frames YouTube generates automatically from the video (hq1, hq2 and hq3). They are not the creator's custom thumbnail.</p>
+<div class="grid" id="frameGrid"></div>
+</div>
+<div id="historyBox" style="margin-top:26px;display:none">
+<h2 style="font-size:19px;margin-bottom:10px">Recent videos (this session only)</h2>
+<div id="historyList"></div>
+<button class="btn btn-light btn-small" id="clearHistoryBtn" type="button">Clear history</button>
+</div>
+<div class="notice"><strong>Please respect creators' rights:</strong> only download or reuse thumbnails you own or have permission to use. Thumbnails load directly from YouTube's image server (i.ytimg.com); your link is read in your browser and nothing is uploaded to DevTools Ninja. Recent history is kept for this browser session only.</div>
+</main>
+<section class="section">
+<h2>How to download a YouTube thumbnail</h2>
+<ol>
+<li>Copy the link of the YouTube video — watch, Shorts, live, embed, youtu.be and YouTube Music links all work, as does the bare 11-character video ID.</li>
+<li>Paste it above and choose <strong>Get Thumbnails</strong> (or press Enter).</li>
+<li>Preview the largest available size, then download that size or any other size card. You can also copy an image URL or open it full size.</li>
+</ol>
+<p style="margin-top:12px">Browse more in our <a href="video-tools.html">Video Tools</a> category, or return to the <a href="https://devtoolsninja.shop/">DevTools Ninja homepage</a>.</p>
+</section>
+<section class="section">
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Which YouTube links does this tool accept?</h3><p>Watch links (including extra parameters), youtu.be links, Shorts, live, embed and /v/ links, YouTube Music watch links, and a bare 11-character video ID.</p></div>
+<div class="faq-item"><h3>Why is max resolution sometimes unavailable?</h3><p>Not every video has a max resolution (1280×720) or SD thumbnail. When YouTube returns only a small placeholder image, the card is labelled “Not available for this video — showing placeholder” and its download is disabled, so you are never told a small image is HD.</p></div>
+<div class="faq-item"><h3>Is my link uploaded anywhere?</h3><p>No. The video ID is read in your browser and the images load directly from YouTube's image server, i.ytimg.com. Nothing is uploaded to DevTools Ninja, and recent history lasts only for this browser session.</p></div>
+</section>
+<section class="section">
+<h2>Related tools</h2>
+<div class="related">
+<a href="videodn.html"><b>📥 Video Downloader</b><span>Download videos from a link in your browser.</span></a>
+<a href="image-resizer.html"><b>🖼️ Image Resizer</b><span>Resize a downloaded thumbnail to exact dimensions.</span></a>
+<a href="image-compressor.html"><b>🗜️ Image Compressor</b><span>Reduce thumbnail file size before uploading.</span></a>
+<a href="jpg-png-converter.html"><b>🔄 JPG ↔ PNG Converter</b><span>Convert thumbnail images between JPG and PNG.</span></a>
+</div>
+</section>
+<footer>
+<div class="footer-inner">
+<div><h4>DevTools Ninja</h4><p>Free browser-based tools. No sign-up, nothing uploaded.</p></div>
+<div><h4>Tools</h4><a href="https://devtoolsninja.shop/all-tools.html">All Tools</a><a href="video-tools.html">Video Tools</a><a href="image-tools.html">Image Tools</a></div>
+<div><h4>Site</h4><a href="https://devtoolsninja.shop/blog.html">Blog</a><a href="https://devtoolsninja.shop/about.html">About</a><a href="https://devtoolsninja.shop/contact.html">Contact</a></div>
+</div>
+<div class="footer-bottom">© 2026 DevTools Ninja. YouTube is a trademark of Google LLC; this tool is not affiliated with YouTube.</div>
+</footer>
+<script>
+var hamburger=document.getElementById('hamburger'),mainNav=document.getElementById('mainNav');
+hamburger.addEventListener('click',function(){var open=mainNav.classList.toggle('open');hamburger.setAttribute('aria-expanded',open?'true':'false');hamburger.textContent=open?'✕':'☰';});
+var SIZES=[{name:'maxresdefault',label:'Max Resolution',w:1280,h:720},{name:'sddefault',label:'SD',w:640,h:480},{name:'hqdefault',label:'HQ',w:480,h:360},{name:'mqdefault',label:'MQ',w:320,h:180},{name:'default',label:'Default',w:120,h:90}];
+var FRAMES=[{name:'hq1',label:'Auto-generated frame 1',w:480,h:360},{name:'hq2',label:'Auto-generated frame 2',w:480,h:360},{name:'hq3',label:'Auto-generated frame 3',w:480,h:360}];
+var currentId='',best=null,availability={};
+function el(id){return document.getElementById(id);}
+function imgUrl(id,name){return 'https://i.ytimg.com/vi/'+id+'/'+name+'.jpg';}
+function parseId(raw){
+var s=(raw||'').trim();if(!s)return null;
+if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;
+var candidate=/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)?s:'https://'+s;
+var u;try{u=new URL(candidate);}catch(e){return null;}
+var host=u.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');
+var parts=u.pathname.split('/').filter(function(p){return p;});
+var id=null;
+if(host==='youtu.be'){id=parts[0]||null;}
+else if(host==='youtube.com'||host==='music.youtube.com'||host==='youtube-nocookie.com'){
+if(parts[0]==='watch'){id=u.searchParams.get('v');}
+else if(['shorts','live','embed','v'].indexOf(parts[0])>-1){id=parts[1]||null;}
+}
+if(id&&/^[A-Za-z0-9_-]{11}$/.test(id))return id;
+return null;
+}
+function setStatus(t){el('statusMsg').textContent=t;}
+function showError(t){var e=el('errorMsg');e.textContent=t;e.style.display='block';}
+function hideError(){el('errorMsg').style.display='none';}
+function copyText(text,btn,doneLabel){
+function done(){if(btn){var old=btn.textContent;btn.textContent=doneLabel||'✓ Copied';setTimeout(function(){btn.textContent=old;},1600);}setStatus('Copied to clipboard.');}
+function fail(){setStatus('Copy failed — your browser blocked clipboard access. You can copy the URL from the opened image instead.');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){fail();}document.body.removeChild(ta);}
+}
+function downloadImage(id,item){
+var url=imgUrl(id,item.name),filename='youtube-thumbnail-'+id+'-'+item.name+'.jpg';
+setStatus('Downloading '+item.label+' thumbnail…');
+fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(function(blob){
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+setStatus('Download started: '+filename);
+}).catch(function(){
+window.open(url,'_blank','noopener');
+setStatus('Direct download was blocked, so the image opened in a new tab instead — right-click or long-press it there to save it manually.');
+});
+}
+function makeCard(id,item,isFrame){
+var url=imgUrl(id,item.name);
+var card=document.createElement('div');card.className='card';
+var img=document.createElement('img');img.src=url;img.alt=item.label+' YouTube thumbnail ('+item.w+'×'+item.h+')';img.loading='lazy';
+var body=document.createElement('div');body.className='card-body';
+var h=document.createElement('h3');h.textContent=item.label;
+var dims=document.createElement('p');dims.className='dims';dims.textContent='Stated size: '+item.w+'×'+item.h;
+var actual=document.createElement('p');actual.className='actual';actual.textContent='Loading…';
+var warn=document.createElement('p');warn.className='warn';warn.style.display='none';
+var btns=document.createElement('div');btns.className='card-btns';
+var copyBtn=document.createElement('button');copyBtn.className='btn btn-light btn-small';copyBtn.type='button';copyBtn.textContent='Copy image URL';
+copyBtn.addEventListener('click',function(){copyText(url,copyBtn);});
+var dlBtn=document.createElement('button');dlBtn.className='btn btn-primary btn-small';dlBtn.type='button';dlBtn.textContent='⬇ Download';
+dlBtn.addEventListener('click',function(){downloadImage(id,item);});
+var open=document.createElement('a');open.className='btn btn-light btn-small';open.href=url;open.target='_blank';open.rel='noopener';open.textContent='Open full size ↗';
+btns.appendChild(copyBtn);btns.appendChild(dlBtn);btns.appendChild(open);
+body.appendChild(h);body.appendChild(dims);body.appendChild(actual);body.appendChild(warn);body.appendChild(btns);
+card.appendChild(img);card.appendChild(body);
+img.addEventListener('load',function(){
+var nw=img.naturalWidth,nh=img.naturalHeight;
+actual.textContent='Actual loaded size: '+nw+'×'+nh;
+var placeholder=(item.name==='maxresdefault'||item.name==='sddefault')&&nw<=120&&nh<=90;
+if(!isFrame){availability[item.name]=!placeholder;updateBest(id);}
+if(placeholder){warn.textContent='Not available for this video — showing placeholder';warn.style.display='block';dlBtn.disabled=true;dlBtn.textContent='Not available';}
+});
+img.addEventListener('error',function(){actual.textContent='Could not load this image.';if(!isFrame){availability[item.name]=false;updateBest(id);}dlBtn.disabled=true;});
+return card;
+}
+function updateBest(id){
+if(id!==currentId)return;
+var chosen=null;
+for(var i=0;i<SIZES.length;i++){if(availability[SIZES[i].name]){chosen=SIZES[i];break;}}
+if(!chosen)return;
+if(best&&best.name===chosen.name)return;
+best=chosen;
+var main=el('mainImg');main.classList.add('swap');
+setTimeout(function(){main.src=imgUrl(id,chosen.name);main.onload=function(){main.classList.remove('swap');};},180);
+el('mainCaption').textContent='Largest available: '+chosen.label+' ('+chosen.w+'×'+chosen.h+')';
+el('downloadBestBtn').disabled=false;
+}
+function loadHistory(){try{return JSON.parse(sessionStorage.getItem('ytThumbHistory')||'[]');}catch(e){return[];}}
+function saveHistory(id){
+var list=loadHistory().filter(function(x){return x.id!==id;});
+list.unshift({id:id,time:new Date().toLocaleTimeString()});list=list.slice(0,8);
+try{sessionStorage.setItem('ytThumbHistory',JSON.stringify(list));}catch(e){}
+renderHistory();
+}
+function renderHistory(){
+var list=loadHistory(),box=el('historyBox'),wrap=el('historyList');wrap.innerHTML='';
+box.style.display=list.length?'block':'none';
+list.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn btn-light btn-small history-item';b.textContent=x.id+' · '+x.time;b.addEventListener('click',function(){el('urlInput').value=x.id;submit();});wrap.appendChild(b);});
+}
+function submit(){
+var raw=el('urlInput').value;
+if(!raw.trim()){showError('Please paste a YouTube link or video ID first.');setStatus('');el('urlInput').focus();return;}
+var id=parseId(raw);
+if(!id){showError('That does not look like a valid YouTube link or 11-character video ID. Check the link and try again — your previous result is still shown below.');return;}
+hideError();currentId=id;best=null;availability={};
+el('videoIdText').textContent=id;
+el('watchLink').href='https://www.youtube.com/watch?v='+id;
+el('downloadBestBtn').disabled=true;
+el('mainCaption').textContent='Loading preview…';
+var main=el('mainImg');main.classList.add('swap');main.src=imgUrl(id,'hqdefault');main.onload=function(){main.classList.remove('swap');};
+var sg=el('sizeGrid');sg.innerHTML='';SIZES.forEach(function(s){sg.appendChild(makeCard(id,s,false));});
+var fg=el('frameGrid');fg.innerHTML='';FRAMES.forEach(function(f){fg.appendChild(makeCard(id,f,true));});
+el('results').classList.add('show');
+setStatus('Thumbnails loaded for video '+id+'. Checking which sizes are really available…');
+saveHistory(id);
+}
+el('getBtn').addEventListener('click',submit);
+el('urlInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit();}});
+el('copyIdBtn').addEventListener('click',function(){if(currentId)copyText(currentId,el('copyIdBtn'));});
+el('copyAllBtn').addEventListener('click',function(){
+if(!currentId)return;
+var lines=SIZES.concat(FRAMES).map(function(s){return s.label+' ('+s.w+'×'+s.h+'): '+imgUrl(currentId,s.name);});
+copyText(lines.join('\n'),el('copyAllBtn'),'✓ Copied all URLs');
+});
+el('downloadBestBtn').addEventListener('click',function(){if(currentId&&best)downloadImage(currentId,best);});
+el('pasteBtn').addEventListener('click',function(){
+if(!(navigator.clipboard&&navigator.clipboard.readText)){setStatus('Clipboard paste is not available in this browser — paste the link into the box manually.');return;}
+navigator.clipboard.readText().then(function(t){if(t&&t.trim()){el('urlInput').value=t.trim();submit();}else{setStatus('Your clipboard is empty — copy a YouTube link first.');}}).catch(function(){setStatus('Clipboard access was denied — paste the link into the box manually.');});
+});
+el('sampleBtn').addEventListener('click',function(){el('urlInput').value='dQw4w9WgXcQ';submit();});
+el('clearBtn').addEventListener('click',function(){el('urlInput').value='';hideError();setStatus('');currentId='';best=null;el('results').classList.remove('show');el('urlInput').focus();});
+el('clearHistoryBtn').addEventListener('click',function(){try{sessionStorage.removeItem('ytThumbHistory');}catch(e){}renderHistory();setStatus('Session history cleared.');});
+renderHistory();
+</script>
+</body>
+</html>
