@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none!important}:focus-visible{outline:2px solid #4361ee;outline-offset:2px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Link Generator – Create wa.me Click-to-Chat Links Free | DevTools Ninja</title>
+<meta name="description" content="Free WhatsApp link generator. Create wa.me click-to-chat links with a pre-filled message, templates, bulk links, HTML and Markdown snippets — generated in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://devtoolsninja.shop/whatsapp-link-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WhatsApp Link Generator – Create wa.me Click-to-Chat Links Free">
+<meta property="og:description" content="Create a WhatsApp chat link with an optional pre-filled message, templates and bulk mode, directly in your browser.">
+<meta property="og:url" content="https://devtoolsninja.shop/whatsapp-link-generator.html">
+<meta property="og:site_name" content="DevTools Ninja">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WhatsApp Link Generator – Create wa.me Click-to-Chat Links Free">
+<meta name="twitter:description" content="Create a WhatsApp chat link with an optional pre-filled message, templates and bulk mode, directly in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥷</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WhatsApp Link Generator","url":"https://devtoolsninja.shop/whatsapp-link-generator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create wa.me click-to-chat links with an optional pre-filled message in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does a WhatsApp click-to-chat link work?","acceptedAnswer":{"@type":"Answer","text":"The link contains the phone number in international format, for example https://wa.me/8801XXXXXXXXX. Adding ?text= followed by a URL-encoded message pre-fills that message when the chat opens."}},{"@type":"Question","name":"Is my phone number or message sent to this website?","acceptedAnswer":{"@type":"Answer","text":"No. Links are generated in your browser and your phone number and message are not sent to this site's server. Opening a generated link takes you to WhatsApp."}},{"@type":"Question","name":"Can I create WhatsApp links in bulk?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bulk mode accepts one entry per line as a number, name,number, or name,number,message, then generates links you can copy individually, copy all, or download as CSV."}}]}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9ff;color:#1a1a2e;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #e8eaf6;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(67,97,238,.07)}
+.logo{font-size:1.35rem;font-weight:800;color:#4361ee;text-decoration:none}.logo span{color:#f72585}
+nav a{margin-left:22px;text-decoration:none;color:#444;font-weight:600;font-size:.93rem;transition:color .2s}nav a:hover{color:#4361ee}
+.hamburger{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:#4361ee;padding:4px 8px;line-height:1}
+@media(max-width:640px){.hamburger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:10px 20px 16px;border-bottom:1px solid #e8eaf6;box-shadow:0 8px 20px rgba(0,0,0,.08)}nav.open{display:flex}nav a{margin:0;padding:11px 0;border-bottom:1px solid #f0f0f8}}
+.back-wrap{max-width:880px;margin:18px auto 0;padding:0 16px}
+.back-home{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#4361ee;border:1.5px solid #c7d2fe;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 2px 10px rgba(67,97,238,.10);transition:transform .18s,box-shadow .18s,background .18s,color .18s}
+.back-home .arrow{display:inline-block;transition:transform .18s}
+.back-home:hover{background:#4361ee;color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(67,97,238,.28)}
+.back-home:hover .arrow{transform:translateX(-3px)}
+.back-home:active{transform:scale(.97)}
+.hero{text-align:center;padding:34px 20px 8px;animation:fadeUp .55s ease both}
+.hero h1{font-size:2.05rem;font-weight:800;margin-bottom:10px}.hero h1 span{color:#25a244}
+.hero p{color:#555;max-width:660px;margin:0 auto}
+.wrap{max-width:880px;margin:24px auto 50px;padding:0 16px}
+.card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 4px 24px rgba(67,97,238,.09);margin-bottom:22px;animation:fadeUp .55s ease both}
+.card h2{font-size:1.25rem;margin-bottom:14px}.card p{color:#444;margin-bottom:10px}
+label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #d9def5;border-radius:10px;font-size:1rem;font-family:inherit;background:#fbfcff;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#4361ee;box-shadow:0 0 0 3px rgba(67,97,238,.15);outline:none}
+.row{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row,.row2{grid-template-columns:1fr}.hero h1{font-size:1.65rem}.card{padding:20px}}
+.hint{font-size:.85rem;color:#666;margin-top:6px}.count{font-size:.82rem;color:#777;text-align:right;margin-top:4px}
+.templates{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#eef1ff;color:#3346b8;border:1px solid #c7d2fe;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.85rem;cursor:pointer;transition:transform .15s,background .15s}.chip:hover{background:#dfe6ff;transform:translateY(-1px)}.chip:active{transform:scale(.96)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{background:#4361ee;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(67,97,238,.3)}.btn:active{transform:scale(.97)}
+.btn.green{background:#25a244}.btn.ghost{background:#fff;color:#4361ee;border:1.5px solid #c7d2fe}.btn.small{padding:8px 14px;font-size:.87rem}
+.btn.disabled{opacity:.45;pointer-events:none}
+.msg{display:none;border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:600}.msg.err{display:block;background:#ffeef3;color:#b3003b;border:1px solid #ffc2d4}.msg.ok{display:block;background:#e8f8ee;color:#14713a;border:1px solid #b6e7c6}.msg.info{display:block;background:#eef1ff;color:#3346b8;border:1px solid #c7d2fe}
+.linkbox{background:#f4f6ff;border:1.5px dashed #aebcf5;border-radius:12px;padding:14px 16px;word-break:break-all;font-size:.95rem;margin-top:8px;animation:fadeUp .35s ease both}
+.linkbox a{color:#1d7a38;font-weight:700}
+.preview{background:#e7dfd3;border-radius:16px;padding:20px 16px;margin-top:10px;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:14px 14px}
+.bubble{background:#dcf8c6;border-radius:12px;border-top-right-radius:2px;padding:12px 14px;max-width:85%;margin-left:auto;box-shadow:0 1px 2px rgba(0,0,0,.18);white-space:pre-wrap;word-break:break-word;transition:transform .2s}.bubble.pop{animation:pop .25s ease}
+.bubble .meta{display:block;text-align:right;font-size:.72rem;color:#5b7a5b;margin-top:4px}
+details{border:1px solid #e3e7fb;border-radius:12px;padding:14px 16px;margin-top:16px}summary{font-weight:800;cursor:pointer;color:#3346b8}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}th,td{border-bottom:1px solid #e8eaf6;padding:9px 8px;text-align:left;word-break:break-all;vertical-align:top}tr.invalid td{color:#b3003b;background:#fff5f8}
+.hist-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid #e8eaf6;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.9rem;word-break:break-all}
+ol,ul{margin:8px 0 8px 22px;color:#444}li{margin-bottom:6px}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:10px}
+.related a{background:#f4f6ff;border:1px solid #dfe4ff;border-radius:12px;padding:14px;text-decoration:none;color:#1a1a2e;font-weight:700;transition:transform .15s,box-shadow .15s}.related a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(67,97,238,.15)}.related a span{display:block;font-weight:400;color:#555;font-size:.88rem;margin-top:4px}
+footer{background:#1a1a2e;color:#c9cbe0;text-align:center;padding:34px 20px;margin-top:40px}footer a{color:#fff;text-decoration:none;margin:0 10px;font-weight:600}footer p{margin-top:12px;font-size:.88rem;color:#9a9cb5}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="https://devtoolsninja.shop/">DevTools<span>Ninja</span></a>
+<button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+<nav id="mainNav">
+<a href="https://devtoolsninja.shop/">Home</a>
+<a href="https://devtoolsninja.shop/all-tools.html">All Tools</a>
+<a href="https://devtoolsninja.shop/blog.html">Blog</a>
+<a href="https://devtoolsninja.shop/about.html">About</a>
+<a href="https://devtoolsninja.shop/contact.html">Contact</a>
+</nav>
+</header>
+<div class="back-wrap"><a class="back-home" href="https://devtoolsninja.shop/"><span class="arrow">←</span> Back to Home</a></div>
+<section class="hero">
+<h1>WhatsApp <span>Link Generator</span></h1>
+<p>Create a WhatsApp click-to-chat (wa.me) link with an optional pre-filled message — for your shop, website, social bio or support page. Links are generated in your browser; your phone number and message are not sent to this site's server. Opening a generated link takes you to WhatsApp.</p>
+</section>
+<main class="wrap">
+<section class="card">
+<h2>Create your chat link</h2>
+<div class="row">
+<div><label for="country">Country calling code</label>
+<select id="country">
+<option value="880" selected>Bangladesh (+880)</option>
+<option value="966">Saudi Arabia (+966)</option>
+<option value="91">India (+91)</option>
+<option value="92">Pakistan (+92)</option>
+<option value="971">UAE (+971)</option>
+<option value="44">United Kingdom (+44)</option>
+<option value="1">USA / Canada (+1)</option>
+<option value="61">Australia (+61)</option>
+<option value="49">Germany (+49)</option>
+<option value="33">France (+33)</option>
+<option value="34">Spain (+34)</option>
+<option value="39">Italy (+39)</option>
+<option value="31">Netherlands (+31)</option>
+<option value="65">Singapore (+65)</option>
+<option value="60">Malaysia (+60)</option>
+<option value="62">Indonesia (+62)</option>
+<option value="63">Philippines (+63)</option>
+<option value="94">Sri Lanka (+94)</option>
+<option value="977">Nepal (+977)</option>
+<option value="974">Qatar (+974)</option>
+<option value="965">Kuwait (+965)</option>
+<option value="968">Oman (+968)</option>
+<option value="973">Bahrain (+973)</option>
+<option value="20">Egypt (+20)</option>
+<option value="27">South Africa (+27)</option>
+<option value="234">Nigeria (+234)</option>
+<option value="254">Kenya (+254)</option>
+<option value="55">Brazil (+55)</option>
+<option value="52">Mexico (+52)</option>
+<option value="81">Japan (+81)</option>
+<option value="82">South Korea (+82)</option>
+<option value="86">China (+86)</option>
+<option value="90">Türkiye (+90)</option>
+<option value="custom">Custom code…</option>
+</select></div>
+<div><label for="customCode">Custom country code</label><input id="customCode" inputmode="numeric" placeholder="e.g. 353" disabled><p class="hint">Choose “Custom code…” to type any calling code (digits only).</p></div>
+</div>
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" autocomplete="off" placeholder="e.g. 01712-345 678 or +880 1712-345678">
+<p class="hint">Spaces, dashes and brackets are removed. A leading trunk 0 is removed and replaced by the country code. If you paste a full international number starting with + or 00, it is used as-is without adding the code twice.</p>
+<div class="row2">
+<div><label for="nameField">Name (optional, fills {name})</label><input id="nameField" placeholder="e.g. Rahim"></div>
+<div><label for="productField">Product (optional, fills {product})</label><input id="productField" placeholder="e.g. Wireless Headphones"></div>
+</div>
+<label for="message">Pre-filled message (optional)</label>
+<textarea id="message" rows="3" placeholder="Hello! I would like to know more."></textarea>
+<div class="count"><span id="charCount">0</span> characters</div>
+<div class="templates" aria-label="Message templates">
+<button type="button" class="chip" data-template="Hello {name}! I would like to chat with you.">👋 General hello</button>
+<button type="button" class="chip" data-template="Hello {name}, what is the price of {product}?">💰 Price enquiry</button>
+<button type="button" class="chip" data-template="Hello {name}, I would like to order {product}. Please share the details.">🛒 Order</button>
+<button type="button" class="chip" data-template="Hello {name}, I need help with {product}. Could you please assist me?">🛟 Support</button>
+<button type="button" class="chip" data-template="Hello {name}, I would like to book an appointment. What times are available?">📅 Appointment</button>
+</div>
+<p class="hint">Templates fill the message box — you can edit the text freely afterwards.</p>
+<div class="btns">
+<button type="button" class="btn ghost small" id="sampleBtn">Try a sample</button>
+<button type="button" class="btn ghost small" id="clearBtn">Clear</button>
+<button type="button" class="btn ghost small" id="saveHistBtn">Save to history</button>
+</div>
+<div class="msg" id="status" role="status" aria-live="polite"></div>
+<label>Your wa.me link</label>
+<div class="linkbox" id="mainLinkBox">Enter a phone number to generate your link.</div>
+<label>Alternative api.whatsapp.com link</label>
+<div class="linkbox" id="altLinkBox">—</div>
+<p class="hint" id="formatted"></p>
+<div class="btns">
+<button type="button" class="btn green" id="copyMain">Copy link</button>
+<button type="button" class="btn" id="copyAlt">Copy alternative link</button>
+<a class="btn green disabled" id="openChat" href="#" target="_blank" rel="noopener">Open chat</a>
+<button type="button" class="btn ghost" id="shareBtn">Share</button>
+<button type="button" class="btn ghost" id="downloadTxt">Download .txt</button>
+<button type="button" class="btn ghost" id="copyHtml">Copy HTML button code</button>
+<button type="button" class="btn ghost" id="copyMd">Copy Markdown link</button>
+</div>
+<label>Message preview</label>
+<div class="preview"><div class="bubble" id="bubble"><span id="bubbleText">Your message preview will appear here.</span><span class="meta">preview only — not WhatsApp</span></div></div>
+<details id="bulkBox">
+<summary>Bulk mode — generate many links at once</summary>
+<p class="hint">One entry per line: <strong>number</strong>, or <strong>name,number</strong>, or <strong>name,number,message</strong>. The selected country code above is used for numbers without one. {name} in a message is replaced with that row's name.</p>
+<textarea id="bulkInput" rows="5" placeholder="01712345678&#10;Rahim,01812345678&#10;Karim,01912345678,Hello {name}, your order is ready"></textarea>
+<div class="btns"><button type="button" class="btn small" id="bulkGen">Generate bulk links</button>
+<button type="button" class="btn ghost small" id="bulkCopyAll">Copy all</button>
+<button type="button" class="btn ghost small" id="bulkCsv">Download CSV</button></div>
+<div id="bulkOut"></div>
+</details>
+<details id="historyBox">
+<summary>History (this session only)</summary>
+<p class="hint">Saved only for this browser session — phone numbers are not stored permanently on this device or sent to a server.</p>
+<div id="historyList"><p class="hint">No saved links yet. Use “Save to history” or copy a link.</p></div>
+<div class="btns"><button type="button" class="btn ghost small" id="clearHist">Clear history</button></div>
+</details>
+</section>
+<section class="card">
+<h2>How to use</h2>
+<ol>
+<li>Select your country calling code, or choose “Custom code…” and type your own.</li>
+<li>Enter the phone number. Spaces, dashes, brackets and a leading trunk 0 are handled for you.</li>
+<li>Add an optional pre-filled message, or pick a template and fill in the name/product fields.</li>
+<li>Copy the wa.me link, share it, or copy the ready-made HTML button code for your website.</li>
+<li>For many customers at once, open Bulk mode and paste one entry per line.</li>
+</ol>
+<p>Browse more utilities in <a href="https://devtoolsninja.shop/code-tools.html">Code Tools</a> or return to the <a href="https://devtoolsninja.shop/">DevTools Ninja homepage</a>.</p>
+</section>
+<section class="card">
+<h2>Frequently asked questions</h2>
+<h3>How does a WhatsApp click-to-chat link work?</h3>
+<p>The link contains the phone number in international format, for example https://wa.me/8801XXXXXXXXX. Adding ?text= followed by a URL-encoded message pre-fills that message when the chat opens.</p>
+<h3>Is my phone number or message sent to this website?</h3>
+<p>No. Links are generated in your browser and your phone number and message are not sent to this site's server. Opening a generated link takes you to WhatsApp.</p>
+<h3>Can I create WhatsApp links in bulk?</h3>
+<p>Yes. Bulk mode accepts one entry per line as a number, name,number, or name,number,message, then generates links you can copy individually, copy all, or download as CSV.</p>
+</section>
+<section class="card">
+<h2>Related tools</h2>
+<div class="related">
+<a href="https://devtoolsninja.shop/qr-code-generator.html">QR Code Generator<span>Turn your chat link into a scannable QR code</span></a>
+<a href="https://devtoolsninja.shop/word-counter.html">Word Counter<span>Count words and characters in any text</span></a>
+<a href="https://devtoolsninja.shop/case-converter.html">Case Converter<span>Convert text between upper, lower and title case</span></a>
+<a href="https://devtoolsninja.shop/password-generator.html">Password Generator<span>Create strong random passwords in your browser</span></a>
+</div>
+</section>
+</main>
+<footer>
+<a href="https://devtoolsninja.shop/">Home</a>
+<a href="https://devtoolsninja.shop/all-tools.html">All Tools</a>
+<a href="https://devtoolsninja.shop/blog.html">Blog</a>
+<a href="https://devtoolsninja.shop/about.html">About</a>
+<a href="https://devtoolsninja.shop/contact.html">Contact</a>
+<p>© 2026 DevTools Ninja — free online tools that run in your browser.</p>
+</footer>
+<script>
+var $=function(id){return document.getElementById(id)};
+var els={country:$('country'),custom:$('customCode'),phone:$('phone'),name:$('nameField'),product:$('productField'),msg:$('message'),status:$('status'),main:$('mainLinkBox'),alt:$('altLinkBox'),formatted:$('formatted'),open:$('openChat'),bubble:$('bubble'),bubbleText:$('bubbleText'),count:$('charCount')};
+var current=null,bulkRows=[];
+$('hamburger').addEventListener('click',function(){$('mainNav').classList.toggle('open')});
+function codeDigits(){return els.country.value==='custom'?els.custom.value.replace(/\D/g,''):els.country.value}
+function finalMessage(){
+ var t=els.msg.value;
+ if(els.name.value.trim())t=t.split('{name}').join(els.name.value.trim());
+ if(els.product.value.trim())t=t.split('{product}').join(els.product.value.trim());
+ return t;
+}
+function parseNumber(raw,code){
+ var trimmed=(raw||'').trim();
+ if(!trimmed)return{error:'Please enter a phone number.'};
+ if(/[A-Za-z]/.test(trimmed))return{error:'That number contains letters. Please enter digits only (spaces, dashes and brackets are fine).'};
+ var digits=trimmed.replace(/\D/g,'');
+ if(!digits)return{error:'Please enter a phone number with digits.'};
+ var note='',intl='';
+ if(trimmed.charAt(0)==='+'||digits.indexOf('00')===0){
+   intl=digits.indexOf('00')===0&&trimmed.charAt(0)!=='+'?digits.slice(2):digits;
+   note='Detected a full international number, so no extra country code was added.';
+ }else if(code&&digits.indexOf(code)===0&&digits.length>=code.length+7&&digits.length<=15){
+   intl=digits;note='This number already starts with +'+code+', so the country code was not added twice.';
+ }else{
+   if(!code)return{error:'Please enter a custom country code (digits only).'};
+   var local=digits;
+   if(local.charAt(0)==='0'){local=local.slice(1);note='Removed the leading trunk 0 and added +'+code+'.';}
+   intl=code+local;
+ }
+ if(intl.length<7)return{error:'That number looks too short — an international number needs at least 7 digits including the country code.'};
+ if(intl.length>15)return{error:'That number looks too long — an international number can have at most 15 digits including the country code.'};
+ return{digits:intl,note:note};
+}
+function buildLinks(digits,message){
+ var q=message?'?text='+encodeURIComponent(message):'';
+ var q2=message?'&text='+encodeURIComponent(message):'';
+ return{main:'https://wa.me/'+digits+q,alt:'https://api.whatsapp.com/send?phone='+digits+q2};
+}
+function formatNum(digits,code){
+ var rest=code&&digits.indexOf(code)===0?digits.slice(code.length):digits;
+ var cc=code&&digits.indexOf(code)===0?code:'';
+ var grouped=rest.replace(/(\d{4})(?=\d)/g,'$1 ');
+ return '+'+(cc?cc+' ':'')+grouped;
+}
+function setStatus(text,type){els.status.textContent=text||'';els.status.className='msg'+(text?' '+type:'')}
+function update(){
+ els.custom.disabled=els.country.value!=='custom';
+ var message=finalMessage();
+ els.count.textContent=els.msg.value.length;
+ els.bubbleText.textContent=message||'Your message preview will appear here.';
+ els.bubble.classList.remove('pop');void els.bubble.offsetWidth;els.bubble.classList.add('pop');
+ if(!els.phone.value.trim()){current=null;els.main.textContent='Enter a phone number to generate your link.';els.alt.textContent='—';els.formatted.textContent='';els.open.href='#';els.open.classList.add('disabled');setStatus('','');return}
+ var code=codeDigits();
+ var parsed=parseNumber(els.phone.value,code);
+ if(parsed.error){current=null;els.main.textContent='No link yet — please fix the number above.';els.alt.textContent='—';els.formatted.textContent='';els.open.href='#';els.open.classList.add('disabled');setStatus(parsed.error,'err');return}
+ var links=buildLinks(parsed.digits,message);
+ current={digits:parsed.digits,main:links.main,alt:links.alt,message:message};
+ els.main.innerHTML='';var a=document.createElement('a');a.href=links.main;a.target='_blank';a.rel='noopener';a.textContent=links.main;els.main.appendChild(a);
+ els.alt.textContent=links.alt;
+ els.formatted.textContent='Formatted number: '+formatNum(parsed.digits,code)+' ('+parsed.digits.length+' digits)';
+ els.open.href=links.main;els.open.classList.remove('disabled');
+ setStatus(parsed.note||'Your link is ready.','info');
+}
+['input','change'].forEach(function(ev){[els.country,els.custom,els.phone,els.name,els.product,els.msg].forEach(function(el){el.addEventListener(ev,update)})});
+document.querySelectorAll('[data-template]').forEach(function(btn){btn.addEventListener('click',function(){els.msg.value=btn.getAttribute('data-template');update();els.msg.focus()})});
+function copyText(text,label){
+ function done(){setStatus(label+' copied to clipboard.','ok');saveHistory()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){setStatus('Copy failed — please copy the link manually.','err')}document.body.removeChild(ta)}
+}
+function needLink(){if(!current){setStatus('Enter a valid phone number first.','err');return false}return true}
+$('copyMain').addEventListener('click',function(){if(needLink())copyText(current.main,'wa.me link')});
+$('copyAlt').addEventListener('click',function(){if(needLink())copyText(current.alt,'Alternative link')});
+$('copyHtml').addEventListener('click',function(){if(needLink())copyText('<a href="'+current.main+'" target="_blank" rel="noopener">Chat on WhatsApp</a>','HTML button code')});
+$('copyMd').addEventListener('click',function(){if(needLink())copyText('[Chat on WhatsApp]('+current.main+')','Markdown link')});
+els.open.addEventListener('click',function(e){if(!current){e.preventDefault();setStatus('Enter a valid phone number first.','err')}else saveHistory()});
+$('shareBtn').addEventListener('click',function(){
+ if(!needLink())return;
+ if(navigator.share){navigator.share({title:'Chat on WhatsApp',url:current.main}).then(function(){setStatus('Shared.','ok');saveHistory()},function(){})}else copyText(current.main,'Link (share not supported here, so it was copied)');
+});
+function download(name,text,type){var blob=new Blob([text],{type:type});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url)},500)}
+$('downloadTxt').addEventListener('click',function(){if(!needLink())return;download('whatsapp-link.txt','WhatsApp link: '+current.main+'\nAlternative link: '+current.alt+'\nNumber: +'+current.digits+(current.message?'\nMessage: '+current.message:'')+'\n','text/plain');setStatus('Downloaded whatsapp-link.txt.','ok');saveHistory()});
+$('sampleBtn').addEventListener('click',function(){els.country.value='1';els.phone.value='555 010 1234';els.name.value='Alex';els.product.value='Wireless Headphones';els.msg.value='Hello {name}, what is the price of {product}?';update();setStatus('Sample filled in — this is an example number, replace it with your own.','info')});
+$('clearBtn').addEventListener('click',function(){els.phone.value='';els.name.value='';els.product.value='';els.msg.value='';els.custom.value='';update();setStatus('Cleared.','info')});
+function getHistory(){try{return JSON.parse(sessionStorage.getItem('waLinkHistory')||'[]')}catch(e){return[]}}
+function renderHistory(){
+ var list=getHistory(),box=$('historyList');box.innerHTML='';
+ if(!list.length){box.innerHTML='<p class="hint">No saved links yet. Use “Save to history” or copy a link.</p>';return}
+ list.forEach(function(item,i){
+  var div=document.createElement('div');div.className='hist-item';
+  var span=document.createElement('span');span.textContent='+'+item.digits+(item.message?' — '+item.message:'');
+  var btn=document.createElement('button');btn.type='button';btn.className='btn ghost small';btn.textContent='Restore';
+  btn.addEventListener('click',function(){els.country.value=item.country;els.custom.value=item.custom||'';els.phone.value=item.phone;els.name.value=item.name||'';els.product.value=item.product||'';els.msg.value=item.rawMessage||'';update();setStatus('Restored from history.','ok');window.scrollTo({top:0,behavior:'smooth'})});
+  div.appendChild(span);div.appendChild(btn);box.appendChild(div);
+ });
+}
+function saveHistory(){
+ if(!current)return;
+ var list=getHistory();
+ var item={country:els.country.value,custom:els.custom.value,phone:els.phone.value,name:els.name.value,product:els.product.value,rawMessage:els.msg.value,digits:current.digits,message:current.message,main:current.main};
+ list=list.filter(function(x){return x.main!==item.main});
+ list.unshift(item);list=list.slice(0,10);
+ try{sessionStorage.setItem('waLinkHistory',JSON.stringify(list))}catch(e){}
+ renderHistory();
+}
+$('saveHistBtn').addEventListener('click',function(){if(needLink()){saveHistory();setStatus('Saved to session history.','ok')}});
+$('clearHist').addEventListener('click',function(){try{sessionStorage.removeItem('waLinkHistory')}catch(e){}renderHistory();setStatus('History cleared.','info')});
+$('bulkGen').addEventListener('click',function(){
+ var lines=$('bulkInput').value.split(/\n/).filter(function(l){return l.trim()});
+ bulkRows=[];var out=$('bulkOut');out.innerHTML='';
+ if(!lines.length){out.innerHTML='<p class="hint">Paste at least one entry first.</p>';return}
+ var table=document.createElement('table');
+ table.innerHTML='<thead><tr><th>Name</th><th>Number</th><th>Link / problem</th><th></th></tr></thead>';
+ var tbody=document.createElement('tbody');
+ lines.forEach(function(line){
+  var parts=line.split(',').map(function(p){return p.trim()});
+  var name='',number='',message='';
+  if(parts.length===1){number=parts[0]}
+  else if(parts.length===2){name=parts[0];number=parts[1]}
+  else{name=parts[0];number=parts[1];message=parts.slice(2).join(', ')}
+  if(name)message=message.split('{name}').join(name);
+  var parsed=parseNumber(number,codeDigits());
+  var tr=document.createElement('tr');
+  if(parsed.error){tr.className='invalid';tr.innerHTML='<td></td><td></td><td></td><td></td>';tr.children[0].textContent=name||'—';tr.children[1].textContent=number;tr.children[2].textContent='Invalid: '+parsed.error;bulkRows.push({name:name,number:number,link:'',error:parsed.error})}
+  else{var links=buildLinks(parsed.digits,message);bulkRows.push({name:name,number:'+'+parsed.digits,link:links.main,error:''});tr.innerHTML='<td></td><td></td><td></td><td></td>';tr.children[0].textContent=name||'—';tr.children[1].textContent='+'+parsed.digits;var a=document.createElement('a');a.href=links.main;a.target='_blank';a.rel='noopener';a.textContent=links.main;tr.children[2].appendChild(a);var btn=document.createElement('button');btn.type='button';btn.className='btn ghost small';btn.textContent='Copy';(function(link){btn.addEventListener('click',function(){copyText(link,'Bulk link')})})(links.main);tr.children[3].appendChild(btn)}
+  tbody.appendChild(tr);
+ });
+ table.appendChild(tbody);out.appendChild(table);
+ var valid=bulkRows.filter(function(r){return r.link}).length;
+ setStatus('Bulk mode: '+valid+' link(s) generated, '+(bulkRows.length-valid)+' invalid line(s) flagged.','info');
+});
+$('bulkCopyAll').addEventListener('click',function(){var links=bulkRows.filter(function(r){return r.link}).map(function(r){return r.link});if(!links.length){setStatus('Generate bulk links first.','err');return}copyText(links.join('\n'),'All bulk links')});
+$('bulkCsv').addEventListener('click',function(){
+ if(!bulkRows.length){setStatus('Generate bulk links first.','err');return}
+ function esc(v){return '"'+String(v).split('"').join('""')+'"'}
+ var csv='name,number,link,error\n'+bulkRows.map(function(r){return[esc(r.name),esc(r.number),esc(r.link),esc(r.error)].join(',')}).join('\n')+'\n';
+ download('whatsapp-links.csv',csv,'text/csv');setStatus('Downloaded whatsapp-links.csv.','ok');
+});
+update();renderHistory();
+</script>
+</body>
+</html>
