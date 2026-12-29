@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none!important}:focus-visible{outline:2px solid #4361ee;outline-offset:2px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST / VAT Calculator — Add or Remove Tax Online Free | DevTools Ninja</title>
+<meta name="description" content="Free GST and VAT calculator to add tax to a price or remove tax from a tax-inclusive price, with quantity, discount, rate presets, CGST and SGST split, breakdown, copy and downloads. Calculations happen in your browser.">
+<link rel="canonical" href="https://devtoolsninja.shop/gst-vat-calculator.html">
+<meta property="og:title" content="GST / VAT Calculator — Add or Remove Tax Online Free | DevTools Ninja">
+<meta property="og:description" content="Add GST or VAT to a price, or remove it from a tax-inclusive price, with presets, discount, quantity and a clear breakdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devtoolsninja.shop/gst-vat-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GST / VAT Calculator — Add or Remove Tax Online Free | DevTools Ninja">
+<meta name="twitter:description" content="Add or remove GST/VAT with quantity, discount, presets and CGST/SGST split, calculated in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥷</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GST / VAT Calculator","url":"https://devtoolsninja.shop/gst-vat-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Add or remove GST or VAT with quantity, discount, rate presets, CGST and SGST split, copy and downloads. Calculations happen in the browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between adding and removing GST or VAT?","acceptedAnswer":{"@type":"Answer","text":"Adding tax starts from a tax-exclusive net price and calculates tax and the gross total. Removing tax starts from a tax-inclusive gross price and works backwards to the net price and tax contained in it."}},{"@type":"Question","name":"How does the CGST and SGST split work?","acceptedAnswer":{"@type":"Answer","text":"The split shows CGST and SGST as equal halves of the total tax. CGST is rounded first and SGST is the remaining tax, so the two parts always add up exactly to the total tax."}},{"@type":"Question","name":"Can I use a custom rate, and is my data sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"Yes. Preset chips set common rates, but you can always type or slide to a custom rate from 0 to 100 percent. Calculations happen in your browser; no amounts are sent to a server."}}]}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8f9ff;color:#1a1a2e;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #e5e7eb;padding:16px 24px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:1.4rem;font-weight:800;color:#4361ee;text-decoration:none}.logo span{color:#1a1a2e}
+nav a{margin-left:20px;text-decoration:none;color:#4b5563;font-weight:500}nav a:hover{color:#4361ee}
+.hamburger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#1a1a2e}
+main{max-width:920px;margin:0 auto;padding:32px 20px 60px}
+.back-home{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:9px 18px;background:linear-gradient(135deg,#4361ee,#3a0ca3);color:#fff;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;box-shadow:0 4px 14px rgba(67,97,238,.3);transition:transform .18s ease,box-shadow .18s ease,background .18s ease;animation:backIn .45s ease both}
+.back-home .arrow{display:inline-block;transition:transform .18s ease}
+.back-home:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(67,97,238,.4)}
+.back-home:hover .arrow{transform:translateX(-4px)}
+.back-home:active{transform:translateY(0) scale(.97)}
+@keyframes backIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+h1{font-size:2rem;margin-bottom:10px}.intro{color:#4b5563;margin-bottom:24px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;margin-bottom:22px;box-shadow:0 4px 18px rgba(0,0,0,.04);animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.mode button,.chip,.btn{border:1px solid #dbe2f5;background:#eef2ff;color:#243b8f;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.mode button.active,.btn.primary{background:linear-gradient(135deg,#4361ee,#3a0ca3);color:#fff;border-color:transparent}
+.mode button:hover,.chip:hover,.btn:hover{transform:translateY(-1px)}.mode button:active,.chip:active,.btn:active{transform:scale(.97)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-weight:700;display:block;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:1rem;background:#fff}
+input[type=range]{padding:0;accent-color:#4361ee}.hint{font-size:.86rem;color:#6b7280;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border-radius:999px;padding:8px 12px;font-size:.88rem}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:16px}.toggle input{width:auto;accent-color:#4361ee}
+.error{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:12px;border-radius:10px;margin-top:16px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.result{background:#eef2ff;border-radius:14px;padding:16px;text-align:center}.result small{color:#4b5563;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.result strong{display:block;font-size:1.55rem;color:#243b8f;word-break:break-word}
+.bar{display:flex;height:22px;border-radius:999px;overflow:hidden;background:#e5e7eb;margin:10px 0}.bar .net{background:#4361ee;transition:width .5s ease}.bar .tax{background:#f59e0b;transition:width .5s ease}
+.legend{display:flex;gap:18px;font-size:.9rem;color:#4b5563;flex-wrap:wrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;margin-top:14px}td{padding:9px 4px;border-bottom:1px solid #eef0f6}td:last-child{text-align:right;font-weight:700}
+.formula{background:#f8f9ff;border:1px dashed #c7d2fe;border-radius:10px;padding:12px;margin-top:14px;word-break:break-word}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.feedback{color:#047857;font-weight:700;margin-top:10px;min-height:1.4em}
+.history-item{width:100%;text-align:left;margin-top:8px}.related{display:grid;grid-template-columns:1fr 1fr;gap:12px}.related a{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1a1a2e;transition:transform .15s}.related a:hover{transform:translateY(-2px)}.related b{color:#4361ee}
+h2{margin:28px 0 10px}ol,ul{padding-left:22px}.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:10px}
+footer{background:#1a1a2e;color:#cbd5e1;text-align:center;padding:28px 20px}footer a{color:#fff;margin:0 8px}
+@media(max-width:700px){nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;padding:16px;border-bottom:1px solid #e5e7eb}nav.open{display:block}nav a{display:block;margin:10px 0}.hamburger{display:block}.grid,.mode,.results,.related{grid-template-columns:1fr}h1{font-size:1.65rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><a class="logo" href="https://devtoolsninja.shop/">🥷 DevTools <span>Ninja</span></a><button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button><nav id="mainNav"><a href="https://devtoolsninja.shop/">Home</a><a href="/#tools">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></div></header>
+<main>
+<a class="back-home" href="https://devtoolsninja.shop/"><span class="arrow">←</span> Back to Home</a>
+<h1>GST / VAT Calculator</h1>
+<p class="intro">Add GST or VAT to a tax-exclusive price, or remove it from a tax-inclusive price. Set quantity, an optional discount before tax, a preset or custom rate, and see the net, tax and gross amounts with a clear breakdown. All calculations happen in your browser — nothing is sent to a server.</p>
+<section class="card" aria-label="Calculator">
+<div class="mode"><button type="button" id="modeAdd" class="active">Add GST/VAT (tax-exclusive price)</button><button type="button" id="modeRemove">Remove GST/VAT (tax-inclusive price)</button></div>
+<div class="grid">
+<div><label for="amount">Amount / price</label><input id="amount" type="number" min="0" step="any" value="200"></div>
+<div><label for="currency">Currency symbol</label><select id="currency"><option value="$" selected>$ — dollar</option><option value="€">€ — euro</option><option value="£">£ — pound</option><option value="SAR ">SAR — Saudi riyal</option><option value="৳">৳ — taka</option><option value="₹">₹ — rupee</option><option value="د.إ ">د.إ — UAE dirham</option><option value="AED ">AED — UAE dirham</option></select><p class="hint">Symbol only — no currency conversion is performed.</p></div>
+<div><label for="rate">Tax rate (%)</label><input id="rate" type="number" min="0" max="100" step="any" value="15"><input id="rateSlider" type="range" min="0" max="100" step="0.5" value="15" aria-label="Tax rate slider"></div>
+<div><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="10000" step="1" value="1"></div>
+<div><label for="discount">Discount before tax (%)</label><input id="discount" type="number" min="0" max="100" step="any" value="0"></div>
+<div><label for="decimals">Round tax to</label><select id="decimals"><option value="2" selected>2 decimals</option><option value="0">0 decimals</option><option value="3">3 decimals</option></select></div>
+</div>
+<p style="margin-top:16px;font-weight:700">Rate presets</p>
+<div class="chips">
+<button type="button" class="chip" data-rate="15">Saudi Arabia VAT 15%</button><button type="button" class="chip" data-rate="5">UAE VAT 5%</button><button type="button" class="chip" data-rate="20">UK VAT 20%</button><button type="button" class="chip" data-rate="5">India GST 5%</button><button type="button" class="chip" data-rate="12">India GST 12%</button><button type="button" class="chip" data-rate="18">India GST 18%</button><button type="button" class="chip" data-rate="28">India GST 28%</button><button type="button" class="chip" data-rate="15">Bangladesh VAT 15%</button><button type="button" class="chip" id="customChip">Custom</button>
+</div>
+<p class="hint">Preset rates can change and may not apply to every product or service. Please check your local rate; a custom rate is always available above.</p>
+<label class="toggle"><input type="checkbox" id="split"> Split tax into CGST + SGST (India GST)</label>
+<div class="error" id="error" role="alert"></div>
+<div class="actions"><button type="button" class="btn primary" id="sampleBtn">Sample</button><button type="button" class="btn" id="clearBtn">Clear / reset</button><button type="button" class="btn" id="historyBtn">Add to history</button></div>
+</section>
+<section class="card" aria-label="Results" aria-live="polite">
+<div class="results"><div class="result"><small>Net (excl. tax)</small><strong id="netOut">—</strong></div><div class="result"><small>Tax amount</small><strong id="taxOut">—</strong></div><div class="result"><small>Gross (incl. tax)</small><strong id="grossOut">—</strong></div></div>
+<div class="bar"><div class="net" id="barNet" style="width:87%"></div><div class="tax" id="barTax" style="width:13%"></div></div>
+<div class="legend"><span><span class="dot" style="background:#4361ee"></span>Net</span><span><span class="dot" style="background:#f59e0b"></span>Tax</span><span id="effective"></span></div>
+<table id="breakdown"></table>
+<p class="formula" id="formula"></p>
+<div class="actions"><button type="button" class="btn primary" id="copyBtn">Copy summary</button><button type="button" class="btn" id="txtBtn">Download .txt summary</button><button type="button" class="btn" id="csvBtn">Download .csv</button></div>
+<p class="feedback" id="feedback"></p>
+</section>
+<section class="card"><h2 style="margin-top:0">Session history</h2><p class="hint">History is kept in memory for this session only and is not saved. Click an entry to restore its inputs.</p><div id="historyList"><p class="hint">No calculations added yet.</p></div><div class="actions"><button type="button" class="btn" id="clearHistory">Clear history</button></div></section>
+<h2>How to use</h2><ol><li>Choose whether to add tax to a tax-exclusive price or remove tax from a tax-inclusive price.</li><li>Enter the amount, quantity, any discount before tax, and a preset or custom rate.</li><li>Optionally split India GST into CGST and SGST, then read the net, tax, gross and per-unit breakdown.</li><li>Copy the summary or download it as a .txt or .csv file.</li></ol>
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>What is the difference between adding and removing GST or VAT?</h3><p>Adding tax starts from a tax-exclusive net price and calculates the tax and gross total. Removing tax starts from a tax-inclusive gross price and works backwards to the net price and the tax contained in it.</p></div>
+<div class="faq"><h3>How does the CGST and SGST split work?</h3><p>CGST and SGST are shown as equal halves of the total tax. CGST is rounded first and SGST is the remaining tax, so the two parts always add up exactly to the total tax.</p></div>
+<div class="faq"><h3>Can I use a custom rate, and is my data sent anywhere?</h3><p>Yes. Preset chips set common rates, but you can always type or slide to a custom rate from 0% to 100%. Calculations happen in your browser; no amounts are sent to a server.</p></div>
+<h2>Related tools</h2><div class="related">
+<a href="/discount-calculator.html"><b>Discount Calculator</b><br>Work out sale prices and savings.</a>
+<a href="/percentage-calculator.html"><b>Percentage Calculator</b><br>Calculate percentages and changes.</a>
+<a href="/emi-calculator.html"><b>EMI Calculator</b><br>Estimate monthly loan repayments.</a>
+<a href="/age-in-days-calculator.html"><b>Age in Days Calculator</b><br>Find an age measured in days.</a>
+</div>
+<p style="margin-top:18px">Browse more in <a href="/code-tools.html">Code Tools</a> or return to the <a href="https://devtoolsninja.shop/">DevTools Ninja homepage</a>.</p>
+</main>
+<footer><p>© 2026 DevTools Ninja</p><p><a href="https://devtoolsninja.shop/">Home</a><a href="/#tools">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></p></footer>
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){document.getElementById('mainNav').classList.toggle('open')});
+var mode='add',last=null,prev={net:0,tax:0,gross:0},history=[];
+function el(id){return document.getElementById(id)}
+function roundTo(v,d){var f=Math.pow(10,d);return Math.round((v+Number.EPSILON)*f)/f}
+function fmt(v,d,sym){return sym+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function animate(id,to,d,sym,key){var from=prev[key]||0,start=null,out=el(id);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){out.textContent=fmt(to,d,sym);prev[key]=to;return}function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/450);out.textContent=fmt(from+(to-from)*p,d,sym);if(p<1)requestAnimationFrame(step);else prev[key]=to}requestAnimationFrame(step)}
+function calculate(){
+var amount=parseFloat(el('amount').value),rate=parseFloat(el('rate').value),qty=Number(el('quantity').value),discount=parseFloat(el('discount').value),dec=parseInt(el('decimals').value,10),sym=el('currency').value,err='';
+if(!isFinite(amount)||amount<=0)err='Please enter an amount greater than 0.';
+else if(!isFinite(rate)||rate<0||rate>100)err='Please enter a tax rate between 0% and 100%.';
+else if(!Number.isInteger(qty)||qty<1||qty>10000)err='Quantity must be a whole number between 1 and 10000.';
+else if(!isFinite(discount)||discount<0||discount>100)err='Please enter a discount between 0% and 100%.';
+if(err){el('error').textContent=err;el('error').style.display='block';return null}
+el('error').style.display='none';
+var subtotal=amount*qty,discountAmt=subtotal*discount/100,after=subtotal-discountAmt,net,tax,gross,formula;
+if(mode==='add'){net=after;tax=roundTo(net*rate/100,dec);gross=net+tax;formula='Net '+fmt(net,dec,sym)+' + tax ('+fmt(net,dec,sym)+' × '+rate+'% = '+fmt(tax,dec,sym)+') = gross '+fmt(gross,dec,sym)+'.'}
+else{gross=after;tax=roundTo(gross-gross/(1+rate/100),dec);net=gross-tax;formula='Gross '+fmt(gross,dec,sym)+' ÷ (1 + '+rate+'%) = net '+fmt(net,dec,sym)+'; tax contained = '+fmt(gross,dec,sym)+' − '+fmt(net,dec,sym)+' = '+fmt(tax,dec,sym)+'.'}
+var cgst=roundTo(tax/2,dec),sgst=roundTo(tax-cgst,dec);
+last={mode:mode,amount:amount,quantity:qty,discount:discount,rate:rate,currency:sym,decimals:dec,split:el('split').checked,subtotal:subtotal,discountAmt:discountAmt,net:net,tax:tax,gross:gross,cgst:cgst,sgst:sgst};
+animate('netOut',net,dec,sym,'net');animate('taxOut',tax,dec,sym,'tax');animate('grossOut',gross,dec,sym,'gross');
+var netPct=gross>0?net/gross*100:100;el('barNet').style.width=netPct+'%';el('barTax').style.width=(100-netPct)+'%';
+el('effective').textContent='Tax is '+(net>0?(tax/net*100).toFixed(2):'0.00')+'% of net and '+(gross>0?(tax/gross*100).toFixed(2):'0.00')+'% of gross.';
+var rows=[['Subtotal ('+fmt(amount,dec,sym)+' × '+qty+')',subtotal],['Discount ('+discount+'%)','−'+fmt(discountAmt,dec,sym)],['Net (excl. tax)',net],['Tax ('+rate+'%)',tax]];
+if(last.split){rows.push(['CGST (half of tax)',cgst]);rows.push(['SGST (half of tax)',sgst])}
+rows.push(['Gross (incl. tax)',gross]);rows.push(['Per-unit net',net/qty]);rows.push(['Per-unit tax',tax/qty]);rows.push(['Per-unit gross',gross/qty]);
+el('breakdown').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(typeof r[1]==='number'?fmt(r[1],dec,sym):r[1])+'</td></tr>'}).join('');
+el('formula').textContent='Formula: '+formula+(last.split?' CGST is rounded first and SGST is tax − CGST, so they sum exactly.':'');
+return last}
+function summary(){if(!last)return '';var d=last.decimals,s=last.currency;return 'GST / VAT calculation ('+(last.mode==='add'?'add tax':'remove tax')+')\nAmount: '+fmt(last.amount,d,s)+' × '+last.quantity+'\nDiscount: '+last.discount+'%\nRate: '+last.rate+'%\nNet (excl. tax): '+fmt(last.net,d,s)+'\nTax: '+fmt(last.tax,d,s)+(last.split?' (CGST '+fmt(last.cgst,d,s)+', SGST '+fmt(last.sgst,d,s)+')':'')+'\nGross (incl. tax): '+fmt(last.gross,d,s)}
+function download(name,content,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},500);el('feedback').textContent='Downloaded '+name}
+function setMode(m){mode=m;el('modeAdd').classList.toggle('active',m==='add');el('modeRemove').classList.toggle('active',m==='remove');calculate()}
+el('modeAdd').addEventListener('click',function(){setMode('add')});el('modeRemove').addEventListener('click',function(){setMode('remove')});
+['amount','quantity','discount','currency','decimals','split'].forEach(function(id){el(id).addEventListener('input',calculate);el(id).addEventListener('change',calculate)});
+el('rate').addEventListener('input',function(){var v=parseFloat(el('rate').value);if(isFinite(v))el('rateSlider').value=Math.max(0,Math.min(100,v));calculate()});
+el('rateSlider').addEventListener('input',function(){el('rate').value=el('rateSlider').value;calculate()});
+document.querySelectorAll('[data-rate]').forEach(function(b){b.addEventListener('click',function(){el('rate').value=b.getAttribute('data-rate');el('rateSlider').value=b.getAttribute('data-rate');calculate()})});
+el('customChip').addEventListener('click',function(){el('rate').focus();el('rate').select()});
+el('sampleBtn').addEventListener('click',function(){el('amount').value=100;el('quantity').value=2;el('discount').value=10;el('rate').value=18;el('rateSlider').value=18;el('split').checked=true;setMode('add');el('feedback').textContent='Sample loaded: 100 × 2, 10% discount, 18% GST with CGST/SGST split.'});
+el('clearBtn').addEventListener('click',function(){el('amount').value=200;el('quantity').value=1;el('discount').value=0;el('rate').value=15;el('rateSlider').value=15;el('currency').value='$';el('decimals').value='2';el('split').checked=false;setMode('add');el('feedback').textContent='Reset to defaults.'});
+el('copyBtn').addEventListener('click',function(){if(!calculate())return;var text=summary();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){el('feedback').textContent='Summary copied to clipboard.'},function(){el('feedback').textContent='Copy failed — please copy the breakdown manually.'})}else{el('feedback').textContent='Copy is not available in this browser.'}});
+el('txtBtn').addEventListener('click',function(){if(calculate())download('gst-vat-summary.txt',summary(),'text/plain')});
+el('csvBtn').addEventListener('click',function(){if(!calculate())return;var csv='mode,amount,quantity,discount %,rate %,currency,net,tax,gross\n'+[last.mode,last.amount,last.quantity,last.discount,last.rate,'"'+last.currency.trim()+'"',last.net.toFixed(last.decimals),last.tax.toFixed(last.decimals),last.gross.toFixed(last.decimals)].join(',');download('gst-vat-summary.csv',csv,'text/csv')});
+function renderHistory(){var box=el('historyList');if(!history.length){box.innerHTML='<p class="hint">No calculations added yet.</p>';return}box.innerHTML='';history.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='btn history-item';b.textContent=(h.mode==='add'?'Add tax':'Remove tax')+' · '+fmt(h.amount,h.decimals,h.currency)+' × '+h.quantity+' · '+h.rate+'% · gross '+fmt(h.gross,h.decimals,h.currency);b.addEventListener('click',function(){el('amount').value=h.amount;el('quantity').value=h.quantity;el('discount').value=h.discount;el('rate').value=h.rate;el('rateSlider').value=h.rate;el('currency').value=h.currency;el('decimals').value=String(h.decimals);el('split').checked=h.split;setMode(h.mode)});box.appendChild(b)})}
+el('historyBtn').addEventListener('click',function(){var r=calculate();if(r){history.unshift(Object.assign({},r));renderHistory();el('feedback').textContent='Added to session history.'}});
+el('clearHistory').addEventListener('click',function(){history=[];renderHistory();el('feedback').textContent='History cleared.'});
+calculate();
+</script>
+</body>
+</html>
