@@ -109,7 +109,7 @@ footer{background:#1a1a2e;color:#cbd5e1;text-align:center;padding:28px 20px}foot
 <footer><p>© 2026 DevTools Ninja</p><p><a href="https://devtoolsninja.shop/">Home</a><a href="/#tools">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></p></footer>
 <script>
 document.getElementById('hamburger').addEventListener('click',function(){document.getElementById('mainNav').classList.toggle('open')});
-var mode='add',last=null,prev={net:0,tax:0,gross:0},history=[];
+var mode='add',last=null,prev={net:0,tax:0,gross:0},hist=[];
 function el(id){return document.getElementById(id)}
 function roundTo(v,d){var f=Math.pow(10,d);return Math.round((v+Number.EPSILON)*f)/f}
 function fmt(v,d,sym){return sym+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
@@ -150,9 +150,9 @@ el('clearBtn').addEventListener('click',function(){el('amount').value=200;el('qu
 el('copyBtn').addEventListener('click',function(){if(!calculate())return;var text=summary();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){el('feedback').textContent='Summary copied to clipboard.'},function(){el('feedback').textContent='Copy failed — please copy the breakdown manually.'})}else{el('feedback').textContent='Copy is not available in this browser.'}});
 el('txtBtn').addEventListener('click',function(){if(calculate())download('gst-vat-summary.txt',summary(),'text/plain')});
 el('csvBtn').addEventListener('click',function(){if(!calculate())return;var csv='mode,amount,quantity,discount %,rate %,currency,net,tax,gross\n'+[last.mode,last.amount,last.quantity,last.discount,last.rate,'"'+last.currency.trim()+'"',last.net.toFixed(last.decimals),last.tax.toFixed(last.decimals),last.gross.toFixed(last.decimals)].join(',');download('gst-vat-summary.csv',csv,'text/csv')});
-function renderHistory(){var box=el('historyList');if(!history.length){box.innerHTML='<p class="hint">No calculations added yet.</p>';return}box.innerHTML='';history.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='btn history-item';b.textContent=(h.mode==='add'?'Add tax':'Remove tax')+' · '+fmt(h.amount,h.decimals,h.currency)+' × '+h.quantity+' · '+h.rate+'% · gross '+fmt(h.gross,h.decimals,h.currency);b.addEventListener('click',function(){el('amount').value=h.amount;el('quantity').value=h.quantity;el('discount').value=h.discount;el('rate').value=h.rate;el('rateSlider').value=h.rate;el('currency').value=h.currency;el('decimals').value=String(h.decimals);el('split').checked=h.split;setMode(h.mode)});box.appendChild(b)})}
-el('historyBtn').addEventListener('click',function(){var r=calculate();if(r){history.unshift(Object.assign({},r));renderHistory();el('feedback').textContent='Added to session history.'}});
-el('clearHistory').addEventListener('click',function(){history=[];renderHistory();el('feedback').textContent='History cleared.'});
+function renderHistory(){var box=el('historyList');if(!hist.length){box.innerHTML='<p class="hint">No calculations added yet.</p>';return}box.innerHTML='';hist.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='btn history-item';b.textContent=(h.mode==='add'?'Add tax':'Remove tax')+' · '+fmt(h.amount,h.decimals,h.currency)+' × '+h.quantity+' · '+h.rate+'% · gross '+fmt(h.gross,h.decimals,h.currency);b.addEventListener('click',function(){el('amount').value=h.amount;el('quantity').value=h.quantity;el('discount').value=h.discount;el('rate').value=h.rate;el('rateSlider').value=h.rate;el('currency').value=h.currency;el('decimals').value=String(h.decimals);el('split').checked=h.split;setMode(h.mode)});box.appendChild(b)})}
+el('historyBtn').addEventListener('click',function(){var r=calculate();if(r){hist.unshift(Object.assign({},r));renderHistory();el('feedback').textContent='Added to session history.'}});
+el('clearHistory').addEventListener('click',function(){hist=[];renderHistory();el('feedback').textContent='History cleared.'});
 calculate();
 </script>
 </body>
