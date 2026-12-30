@@ -392,7 +392,7 @@ function restoreHistory(i){
 }
 document.addEventListener('keydown',function(e){
  var t=e.target;
- if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+ if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.code==='Space'&&t&&t.tagName==='BUTTON')return;
  if(e.code==='Space'){e.preventDefault();if(mode==='sw')swToggle();else tmToggle()}
  else if(e.key==='l'||e.key==='L'){if(mode==='sw')swLap()}
  else if(e.key==='r'||e.key==='R'){if(mode==='sw')swReset();else tmReset()}
