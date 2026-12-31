@@ -1574,3 +1574,6 @@ nav a:focus {
 .tool-card .tool-btn{position:static!important;overflow:visible}
 .tool-card .tool-btn::before{content:none}
 </style>
+<script>/* Make the whole tool card clickable */
+document.querySelectorAll('.tool-card').forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('a,button,input,select,textarea,label'))return;if(window.getSelection&&String(window.getSelection()))return;var link=card.querySelector('a.tool-btn[href]')||card.querySelector('a[href]');if(!link)return;if(e.ctrlKey||e.metaKey){window.open(link.href,'_blank')}else{window.location.href=link.href}})});
+</script>
