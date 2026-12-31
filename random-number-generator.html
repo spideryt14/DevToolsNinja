@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none!important}:focus-visible{outline:2px solid #4361ee;outline-offset:2px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Number Generator – Pick Numbers, Dice &amp; Lottery | DevTools Ninja</title>
+<meta name="description" content="Generate random numbers between any minimum and maximum, with unique numbers, decimals, dice and lottery presets, statistics and a random name picker. Free and browser-only.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://devtoolsninja.shop/random-number-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTools Ninja">
+<meta property="og:title" content="Random Number Generator – Pick Numbers, Dice &amp; Lottery">
+<meta property="og:description" content="Pick random numbers in any range, roll dice, choose lottery-style numbers or pick winners from a list — free, in your browser.">
+<meta property="og:url" content="https://devtoolsninja.shop/random-number-generator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Random Number Generator | DevTools Ninja">
+<meta name="twitter:description" content="Generate unique or decimal random numbers, roll dice and pick names from a list, free in your browser.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Random Number Generator","url":"https://devtoolsninja.shop/random-number-generator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate random numbers in a chosen range with unique, decimal, sorting, dice, lottery and list-picker options, entirely in the browser."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are the random numbers generated?","acceptedAnswer":{"@type":"Answer","text":"Numbers are generated in your browser with crypto.getRandomValues and unbiased rejection sampling. Nothing is sent to a server."}},{"@type":"Question","name":"Can I generate unique numbers with no repeats?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick Unique numbers only, choose how many you need, and the tool will show a friendly error if you ask for more numbers than the range contains."}},{"@type":"Question","name":"Can I pick a winner from a list of names?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to Pick from a list, paste names one per line or separated by commas, choose how many winners to pick, and copy the result."}}]}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:#f5f6fa;color:#222;line-height:1.65}
+header{background:#fff;border-bottom:1px solid #e5e7f0;position:sticky;top:0;z-index:50}
+.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:16px}
+.logo{text-decoration:none;font-size:1.35rem;font-weight:800;color:#16182b;white-space:nowrap}.logo b{color:#4361ee}
+nav{display:flex;gap:26px}nav a{color:#333;text-decoration:none;font-weight:600}nav a:hover{color:#4361ee}
+.hamburger{display:none;background:#eef1ff;border:0;border-radius:10px;font-size:1.25rem;padding:6px 12px;cursor:pointer;color:#4361ee}
+main{max-width:860px;margin:auto;padding:34px 20px 50px;animation:fadeUp .55s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.back-home{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4361ee,#7b5ea7);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(67,97,238,.3);transition:transform .2s,box-shadow .2s;margin-bottom:26px}
+.back-home .arrow{display:inline-block;transition:transform .25s ease}
+.back-home:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(67,97,238,.4)}
+.back-home:hover .arrow{transform:translateX(-4px)}
+.back-home:active{transform:translateY(0) scale(.97)}
+.back-home:active .arrow{transform:translateX(-6px)}
+h1{font-size:2.15rem;line-height:1.2;margin-bottom:12px;color:#16182b}
+h2{font-size:1.35rem;margin:34px 0 12px;color:#16182b}h3{font-size:1.05rem;margin:18px 0 6px}
+p,li{color:#444}.intro{font-size:1.05rem;margin-bottom:24px}
+.card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 34px rgba(22,24,43,.08);margin-bottom:22px}
+.tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.tab{flex:1;min-width:160px;border:0;border-radius:14px;padding:14px;font-size:1rem;font-weight:700;cursor:pointer;background:#eef1ff;color:#4361ee;transition:transform .15s,background .2s}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#4361ee,#7b5ea7);color:#fff;box-shadow:0 8px 20px rgba(67,97,238,.3)}
+.tab:hover{transform:translateY(-2px)}.tab:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+label{font-weight:700;display:block;margin-bottom:6px;color:#333}
+input[type=number],select,textarea{width:100%;padding:12px 14px;border:2px solid #dfe3f5;border-radius:12px;font-size:1.05rem;font-family:inherit;background:#fbfbff;color:#222}
+input:focus,select:focus,textarea:focus{border-color:#4361ee}
+textarea{min-height:130px;resize:vertical}
+.options{display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.check{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;padding-bottom:12px}
+.check input{width:20px;height:20px;accent-color:#4361ee;cursor:pointer}
+.presets{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 4px}
+.chip-btn{border:2px solid #dfe3f5;background:#fff;color:#4361ee;font-weight:700;border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .18s;font-family:inherit}
+.chip-btn:hover{background:#4361ee;color:#fff;transform:translateY(-2px)}
+.chip-btn:active{transform:scale(.95)}
+.generate{width:100%;margin-top:20px;border:0;border-radius:16px;padding:17px;font-size:1.2rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#4361ee,#7b5ea7);cursor:pointer;box-shadow:0 10px 26px rgba(67,97,238,.35);transition:transform .15s,box-shadow .2s;font-family:inherit}
+.generate:hover{transform:translateY(-2px)}.generate:active{transform:scale(.98)}
+.error{display:none;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;border-radius:12px;padding:12px 16px;margin-top:16px;font-weight:600}
+.error.show{display:block;animation:fadeUp .3s ease both}
+.results{margin-top:24px;text-align:center}
+.headline{font-size:4.2rem;font-weight:800;color:#4361ee;line-height:1.1;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.result-chip{background:linear-gradient(135deg,#eef1ff,#f3efff);border:2px solid #d5dbff;color:#2b3a9e;font-weight:800;font-size:1.15rem;border-radius:14px;padding:10px 18px;animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:none}}
+.placeholder{color:#8a8fa8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.action{border:0;background:#eef1ff;color:#4361ee;font-weight:700;border-radius:12px;padding:11px 18px;cursor:pointer;font-family:inherit;transition:all .18s}
+.action:hover{background:#4361ee;color:#fff;transform:translateY(-2px)}.action:active{transform:scale(.96)}
+.feedback{min-height:1.6em;text-align:center;color:#15803d;font-weight:700;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.stat{background:#f7f8ff;border-radius:14px;padding:14px;text-align:center}
+.stat span{display:block;font-size:.82rem;color:#7a7f9c;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stat strong{font-size:1.25rem;color:#2b3a9e;word-break:break-all}
+.hint{text-align:center;color:#7a7f9c;margin-top:16px;font-size:.95rem}kbd{background:#eef1ff;border:1px solid #d5dbff;border-radius:6px;padding:1px 8px;font-family:inherit;font-weight:700}
+.history-item{width:100%;text-align:left;border:2px solid #eef1ff;background:#fbfbff;border-radius:12px;padding:12px 16px;margin-bottom:9px;cursor:pointer;font-family:inherit;color:#333;transition:all .18s;word-break:break-word}
+.history-item:hover{border-color:#4361ee;transform:translateX(4px)}
+ol,ul{padding-left:22px}li{margin-bottom:8px}
+.related{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.related a{background:#fff;border-radius:16px;padding:18px;text-decoration:none;box-shadow:0 6px 20px rgba(22,24,43,.06);transition:transform .18s}
+.related a:hover{transform:translateY(-3px)}
+.related strong{color:#4361ee;display:block}.related span{color:#555;font-size:.95rem}
+footer{text-align:center;padding:28px 20px;color:#7a7f9c}
+footer a{color:#4361ee;text-decoration:none;margin:0 10px;font-weight:600}
+.hidden{display:none!important}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.related{grid-template-columns:1fr}h1{font-size:1.7rem}.headline{font-size:3rem}.card{padding:20px}
+.hamburger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:10px 20px 16px;border-bottom:1px solid #e5e7f0;box-shadow:0 14px 24px rgba(22,24,43,.1)}nav.open{display:flex}nav a{padding:11px 4px;border-top:1px solid #f0f1f8}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="/">🥷 <b>DevTools</b> Ninja</a>
+<button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+<nav id="mainNav"><a href="/">Home</a><a href="/#tools">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+</div></header>
+<main>
+<a class="back-home" href="https://devtoolsninja.shop/"><span class="arrow">←</span> Back to Home</a>
+<h1>Random Number Generator</h1>
+<p class="intro">Pick a random number between any minimum and maximum — or generate up to 1,000 at once, with unique numbers, decimals, sorting, dice and lottery presets, live statistics and a random name picker. Everything is generated in your browser using <code>crypto.getRandomValues</code> with unbiased rejection sampling; nothing is sent anywhere, and no account is needed.</p>
+<section class="card" aria-label="Random number generator">
+<div class="tabs" role="tablist" aria-label="Choose mode">
+<button class="tab" id="tabNumbers" role="tab" aria-selected="true">🔢 Random Numbers</button>
+<button class="tab" id="tabList" role="tab" aria-selected="false">🎯 Pick from a List</button>
+</div>
+<div id="numbersPanel">
+<div class="grid">
+<div><label for="minInput">Minimum</label><input type="number" id="minInput" value="1" step="any"></div>
+<div><label for="maxInput">Maximum</label><input type="number" id="maxInput" value="100" step="any"></div>
+<div><label for="qtyInput">How many numbers?</label><input type="number" id="qtyInput" value="1" min="1" max="1000" step="1"></div>
+</div>
+<div class="options">
+<label class="check"><input type="checkbox" id="uniqueToggle"> Unique numbers only</label>
+<label class="check"><input type="checkbox" id="decimalToggle"> Allow decimals</label>
+<div><label for="placesSelect">Decimal places</label><select id="placesSelect" disabled><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div><label for="sortSelect">Sort results</label><select id="sortSelect"><option value="none" selected>No sorting</option><option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
+</div>
+<div class="presets" aria-label="Presets">
+<button class="chip-btn" data-preset="1,10,1">1–10</button>
+<button class="chip-btn" data-preset="1,100,1">1–100</button>
+<button class="chip-btn" data-preset="1,1000,1">1–1000</button>
+<button class="chip-btn" data-preset="1,6,1">🎲 Dice (1–6)</button>
+<button class="chip-btn" data-preset="1,49,6,unique,asc">🎟️ Lottery 1–49, pick 6</button>
+<button class="chip-btn" data-preset="0,9,4,pin">🔐 PIN-style 4 digits</button>
+</div>
+<button class="generate" id="generateBtn">🎲 Generate</button>
+<div class="error" id="errorBox" role="alert"></div>
+<div class="results" id="results" aria-live="polite"><p class="placeholder">Your random numbers will appear here.</p></div>
+<div class="actions">
+<button class="action" id="copyBtn">Copy results</button>
+<button class="action" id="copyLinesBtn">Copy as lines</button>
+<button class="action" id="downloadTxtBtn">Download .txt</button>
+<button class="action" id="downloadCsvBtn">Download .csv</button>
+<button class="action" id="clearBtn">Clear</button>
+</div>
+<p class="feedback" id="feedback" aria-live="polite"></p>
+<p class="hint">Keyboard shortcut: press <kbd>G</kbd> or <kbd>Space</kbd> to generate when you are not typing in a field.</p>
+</div>
+<div id="listPanel" class="hidden">
+<label for="listInput">Names or items (one per line, or separated by commas)</label>
+<textarea id="listInput" placeholder="Alice&#10;Bob&#10;Charlie&#10;Dana"></textarea>
+<div class="options"><div><label for="winnersInput">How many winners?</label><input type="number" id="winnersInput" value="1" min="1" step="1"></div></div>
+<button class="generate" id="pickBtn">🎯 Pick winners</button>
+<div class="error" id="listError" role="alert"></div>
+<div class="results" id="listResults" aria-live="polite"><p class="placeholder">Winners will appear here.</p></div>
+<div class="actions"><button class="action" id="copyWinnersBtn">Copy winners</button><button class="action" id="clearListBtn">Clear</button></div>
+<p class="feedback" id="listFeedback" aria-live="polite"></p>
+</div>
+</section>
+<section class="card" id="statsCard" aria-label="Statistics">
+<h2 style="margin-top:0">Statistics</h2>
+<div class="stats">
+<div class="stat"><span>Count</span><strong id="statCount">–</strong></div>
+<div class="stat"><span>Sum</span><strong id="statSum">–</strong></div>
+<div class="stat"><span>Average</span><strong id="statAvg">–</strong></div>
+<div class="stat"><span>Smallest</span><strong id="statMin">–</strong></div>
+<div class="stat"><span>Largest</span><strong id="statMax">–</strong></div>
+<div class="stat"><span>Median</span><strong id="statMedian">–</strong></div>
+</div></section>
+<section class="card" aria-label="Session history">
+<h2 style="margin-top:0">Session history</h2>
+<p>Previous generations are kept in memory for this session only and are not saved anywhere. Click one to restore it.</p>
+<div id="historyList" style="margin-top:14px"><p class="placeholder">Nothing here yet.</p></div>
+<div class="actions"><button class="action" id="clearHistoryBtn">Clear history</button></div>
+</section>
+<h2>How to use the random number generator</h2>
+<ol>
+<li>Enter a minimum and maximum (negative numbers are allowed) and choose how many numbers you want, from 1 to 1,000.</li>
+<li>Optionally tick <strong>Unique numbers only</strong> for no repeats, allow decimals with up to six decimal places, or sort the results.</li>
+<li>Press <strong>Generate</strong> — or use a preset such as Dice, Lottery 1–49 pick 6, or a PIN-style four digits.</li>
+<li>Copy the results, download them as a .txt or .csv file, and check the count, sum, average, smallest, largest and median in the statistics panel.</li>
+<li>To pick winners instead, switch to <strong>Pick from a list</strong>, paste names or items, and choose how many to draw without repeats.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<h3>How are the random numbers generated?</h3>
+<p>Numbers are generated in your browser with <code>crypto.getRandomValues</code> and unbiased rejection sampling, so every value in the range is equally likely. Nothing is sent to a server. This is a handy everyday picker, not a certified gambling or lottery system, and it cannot improve your chances of winning.</p>
+<h3>Can I generate unique numbers with no repeats?</h3>
+<p>Yes. Tick <strong>Unique numbers only</strong> and choose how many you need. If you ask for more numbers than the range contains, the tool shows a friendly error and keeps your last valid results on screen.</p>
+<h3>Can I pick a winner from a list of names?</h3>
+<p>Yes. Switch to <strong>Pick from a list</strong>, paste names one per line or separated by commas, choose how many winners to pick, and copy the result. Winners are drawn without repeats.</p>
+<h2>Related tools</h2>
+<div class="related">
+<a href="/password-generator.html"><strong>Password Generator</strong><span>Generate strong random passwords and PINs in your browser.</span></a>
+<a href="/stopwatch-timer.html"><strong>Stopwatch &amp; Timer</strong><span>Time laps or count down with presets and Pomodoro mode.</span></a>
+<a href="/percentage-calculator.html"><strong>Percentage Calculator</strong><span>Calculate percentages, increases, decreases and changes.</span></a>
+<a href="/discount-calculator.html"><strong>Discount Calculator</strong><span>Work out sale prices, savings and tax after discount.</span></a>
+</div>
+<p style="margin-top:20px">Browse more in <a href="/code-tools.html">Code Tools</a> or return to the <a href="/">DevTools Ninja homepage</a>.</p>
+</main>
+<footer>© 2026 DevTools Ninja<br><a href="/">Home</a><a href="/#tools">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var current=null,history=[],pinMode=false,rolling=false,winners=[];
+$('hamburger').addEventListener('click',function(){var n=$('mainNav'),open=n.classList.toggle('open');this.setAttribute('aria-expanded',open)});
+function setTab(list){$('tabNumbers').setAttribute('aria-selected',!list);$('tabList').setAttribute('aria-selected',list);$('numbersPanel').classList.toggle('hidden',list);$('listPanel').classList.toggle('hidden',!list);$('statsCard').classList.toggle('hidden',list)}
+$('tabNumbers').addEventListener('click',function(){setTab(false)});
+$('tabList').addEventListener('click',function(){setTab(true)});
+$('decimalToggle').addEventListener('change',function(){$('placesSelect').disabled=!this.checked});
+['minInput','maxInput','qtyInput'].forEach(function(id){$(id).addEventListener('input',function(){pinMode=false})});
+function randBelow(n){var limit=Math.floor(4294967296/n)*n,a=new Uint32Array(1),x;do{crypto.getRandomValues(a);x=a[0]}while(x>=limit);return x%n}
+function fmt(v,places){return places>0?v.toFixed(places):String(Math.round(v))}
+function showError(msg){var e=$('errorBox');e.textContent=msg;e.classList.add('show')}
+function hideError(){$('errorBox').classList.remove('show')}
+function display(values,places,pin){
+ var box=$('results');box.innerHTML='';
+ if(pin){box.innerHTML='<div class="headline">'+values.join('')+'</div>';return}
+ if(values.length===1){box.innerHTML='<div class="headline">'+fmt(values[0],places)+'</div>';return}
+ var wrap=document.createElement('div');wrap.className='chips';
+ values.forEach(function(v,i){var c=document.createElement('span');c.className='result-chip';c.textContent=fmt(v,places);c.style.animationDelay=Math.min(i*45,900)+'ms';wrap.appendChild(c)});
+ box.appendChild(wrap);
+}
+function updateStats(values,places){
+ if(!values||!values.length){['statCount','statSum','statAvg','statMin','statMax','statMedian'].forEach(function(id){$(id).textContent='–'});return}
+ var sorted=values.slice().sort(function(a,b){return a-b}),sum=values.reduce(function(a,b){return a+b},0),mid=Math.floor(sorted.length/2);
+ var median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
+ var f=function(v){return places>0?v.toFixed(places):(Number.isInteger(v)?String(v):String(Math.round(v*100)/100))};
+ $('statCount').textContent=values.length;$('statSum').textContent=f(sum);$('statAvg').textContent=f(sum/values.length);
+ $('statMin').textContent=f(sorted[0]);$('statMax').textContent=f(sorted[sorted.length-1]);$('statMedian').textContent=f(median);
+}
+function renderHistory(){
+ var box=$('historyList');box.innerHTML='';
+ if(!history.length){box.innerHTML='<p class="placeholder">Nothing here yet.</p>';return}
+ history.forEach(function(h,i){var b=document.createElement('button');b.className='history-item';b.textContent=h.label+' — '+(h.pin?h.values.join(''):h.values.map(function(v){return fmt(v,h.places)}).join(', '));b.addEventListener('click',function(){restore(h)});box.appendChild(b)});
+}
+function restore(h){current=h;pinMode=h.pin;$('minInput').value=h.min;$('maxInput').value=h.max;$('qtyInput').value=h.values.length;$('uniqueToggle').checked=h.unique;$('decimalToggle').checked=h.places>0;$('placesSelect').value=String(h.places||2);$('placesSelect').disabled=h.places===0;$('sortSelect').value=h.sort;hideError();display(h.values,h.places,h.pin);updateStats(h.values,h.places);setTab(false)}
+function generate(){
+ if(rolling)return;
+ var minRaw=$('minInput').value.trim(),maxRaw=$('maxInput').value.trim(),qtyRaw=$('qtyInput').value.trim();
+ var min=Number(minRaw),max=Number(maxRaw),qty=Number(qtyRaw);
+ if(minRaw===''||maxRaw===''||qtyRaw===''||!isFinite(min)||!isFinite(max)||!isFinite(qty)){showError('Please enter numbers for the minimum, maximum and quantity.');return}
+ if(min>max){showError('The minimum is greater than the maximum. Swap them or adjust the range, then try again.');return}
+ if(!Number.isInteger(qty)||qty<1||qty>1000){showError('Please choose a whole quantity between 1 and 1,000.');return}
+ var unique=$('uniqueToggle').checked,places=$('decimalToggle').checked?parseInt($('placesSelect').value,10):0,sort=$('sortSelect').value;
+ var scale=Math.pow(10,places),lo=Math.ceil(min*scale-1e-9),hi=Math.floor(max*scale+1e-9),count=hi-lo+1;
+ if(count<1){showError('That range contains no numbers at the chosen decimal places. Widen the range or use fewer decimal places.');return}
+ if(count>4294967296){showError('That range is too large. Please narrow the minimum and maximum.');return}
+ if(unique&&qty>count){showError('You asked for '+qty+' unique numbers, but the range only contains '+count+'. Reduce the quantity or widen the range.');return}
+ hideError();$('feedback').textContent='';
+ var values=[],seen={};
+ while(values.length<qty){var v=(lo+randBelow(count))/scale;var key=String(Math.round(v*scale));if(unique&&seen[key])continue;seen[key]=true;values.push(v)}
+ if(sort==='asc')values.sort(function(a,b){return a-b});
+ if(sort==='desc')values.sort(function(a,b){return b-a});
+ var entry={values:values,places:places,pin:pinMode,min:min,max:max,unique:unique,sort:sort,label:(pinMode?'PIN-style 4 digits':qty+' × '+min+' to '+max+(unique?', unique':'')+(places?', '+places+' dp':''))};
+ function finish(){current=entry;display(values,places,pinMode);updateStats(values,places);history.unshift(entry);if(history.length>20)history.pop();renderHistory()}
+ if(reduced){finish();return}
+ rolling=true;var ticks=0;
+ var timer=setInterval(function(){
+  ticks++;
+  var fake=[];for(var i=0;i<Math.min(qty,60);i++)fake.push((lo+randBelow(count))/scale);
+  display(fake,places,pinMode&&qty===4);
+  if(ticks>=10){clearInterval(timer);rolling=false;finish()}
+ },55);
+}
+$('generateBtn').addEventListener('click',generate);
+['minInput','maxInput','qtyInput'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();generate()}})});
+document.querySelectorAll('[data-preset]').forEach(function(btn){btn.addEventListener('click',function(){
+ var p=btn.getAttribute('data-preset').split(',');pinMode=p.indexOf('pin')>-1;
+ $('minInput').value=p[0];$('maxInput').value=p[1];$('qtyInput').value=p[2];
+ $('uniqueToggle').checked=p.indexOf('unique')>-1;$('decimalToggle').checked=false;$('placesSelect').disabled=true;
+ $('sortSelect').value=p.indexOf('asc')>-1?'asc':'none';generate();
+})});
+function resultText(sep){if(!current)return null;return current.pin?current.values.join(''):current.values.map(function(v){return fmt(v,current.places)}).join(sep)}
+function copyText(text,fb){if(text===null){fb.textContent='Generate some numbers first.';return}
+ function done(){fb.textContent='Copied to clipboard ✓'}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){fb.textContent='Copy failed — please copy manually.'}ta.remove()}}
+$('copyBtn').addEventListener('click',function(){copyText(resultText(', '),$('feedback'))});
+$('copyLinesBtn').addEventListener('click',function(){copyText(resultText('\n'),$('feedback'))});
+function download(name,content,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);$('feedback').textContent='Download started ✓'}
+$('downloadTxtBtn').addEventListener('click',function(){var t=resultText('\n');if(t===null){$('feedback').textContent='Generate some numbers first.';return}download('random-numbers.txt',t,'text/plain')});
+$('downloadCsvBtn').addEventListener('click',function(){var t=resultText(',');if(t===null){$('feedback').textContent='Generate some numbers first.';return}download('random-numbers.csv',t,'text/csv')});
+$('clearBtn').addEventListener('click',function(){current=null;pinMode=false;$('results').innerHTML='<p class="placeholder">Your random numbers will appear here.</p>';updateStats(null,0);hideError();$('feedback').textContent='' });
+$('clearHistoryBtn').addEventListener('click',function(){history=[];renderHistory()});
+document.addEventListener('keydown',function(e){
+ var t=e.target,tag=t&&t.tagName;
+ if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='BUTTON'||(t&&t.isContentEditable))return;
+ if(e.key==='g'||e.key==='G'||e.key===' '){e.preventDefault();if(!$('listPanel').classList.contains('hidden'))pick();else generate()}
+});
+function pick(){
+ var items=$('listInput').value.split(/[\n,]+/).map(function(s){return s.trim()}).filter(Boolean);
+ var n=Number($('winnersInput').value),err=$('listError');
+ function fail(m){err.textContent=m;err.classList.add('show')}
+ if(!items.length){fail('Please paste at least one name or item first.');return}
+ if(!Number.isInteger(n)||n<1){fail('Please choose a whole number of winners, at least 1.');return}
+ if(n>items.length){fail('You asked for '+n+' winners, but the list only has '+items.length+' item(s).');return}
+ err.classList.remove('show');$('listFeedback').textContent='';
+ var pool=items.slice();
+ for(var i=pool.length-1;i>0;i--){var j=randBelow(i+1),tmp=pool[i];pool[i]=pool[j];pool[j]=tmp}
+ winners=pool.slice(0,n);
+ var box=$('listResults');box.innerHTML='';
+ if(winners.length===1){var h=document.createElement('div');h.className='headline';h.style.fontSize='2.6rem';h.textContent=winners[0];box.appendChild(h);return}
+ var wrap=document.createElement('div');wrap.className='chips';
+ winners.forEach(function(w,i){var c=document.createElement('span');c.className='result-chip';c.textContent=w;c.style.animationDelay=(i*90)+'ms';wrap.appendChild(c)});
+ box.appendChild(wrap);
+}
+$('pickBtn').addEventListener('click',pick);
+$('copyWinnersBtn').addEventListener('click',function(){copyText(winners.length?winners.join(', '):null,$('listFeedback'))});
+$('clearListBtn').addEventListener('click',function(){winners=[];$('listInput').value='';$('listResults').innerHTML='<p class="placeholder">Winners will appear here.</p>';$('listError').classList.remove('show');$('listFeedback').textContent='' });
+})();
+</script>
+</body>
+</html>
