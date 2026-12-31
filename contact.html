@@ -315,8 +315,13 @@
                     <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
                 </div>
 
-                <button type="submit" class="submit-btn">
-                    <i class="fas fa-paper-plane"></i> Send Message
+                <!-- Spam honeypot: real visitors leave this empty -->
+                <input type="text" name="_honey" id="honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <p id="formError" role="alert" style="display:none;color:#ff6b6b;margin-bottom:1rem;"></p>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> <span id="submitBtnText">Send Message</span>
                 </button>
             </form>
         </div>
@@ -334,22 +339,47 @@
     </main>
 
     <footer>
-        <p>&copy; 2023 DevToolsNinja. All rights reserved.</p>
+        <p>&copy; 2026 DevToolsNinja. All rights reserved.</p>
     </footer>
 
     <script>
-        document.getElementById('contactFormElement').addEventListener('submit', function(e) {
+        document.getElementById('contactFormElement').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            // Simulate form submission
-            setTimeout(() => {
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('submitBtnText');
+            const errorBox = document.getElementById('formError');
+            errorBox.style.display = 'none';
+            btn.disabled = true;
+            btnText.textContent = 'Sending...';
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/akibmahmud870@gmail.com', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('name').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        _subject: document.getElementById('subject').value.trim(),
+                        message: document.getElementById('message').value.trim(),
+                        _honey: document.getElementById('honey').value,
+                        _captcha: 'false',
+                        _template: 'table'
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || String(data.success) !== 'true') {
+                    throw new Error(data.message || 'Sending failed');
+                }
                 document.getElementById('contactForm').style.display = 'none';
                 document.getElementById('thankYouMessage').style.display = 'block';
-                
-                // Add pulse animation to thank you icon
                 const icon = document.querySelector('.thank-you-icon');
                 icon.style.animation = 'pulse 1.5s ease infinite, float 3s ease-in-out infinite';
-            }, 800);
+            } catch (err) {
+                errorBox.textContent = 'Sorry, your message could not be sent. Please check your connection and try again.';
+                errorBox.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'Send Message';
+            }
         });
 
         function resetForm() {
