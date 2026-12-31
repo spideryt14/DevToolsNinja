@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="/favicon.png">
     <title>Video Downloader</title>
-    <meta name="description" content="Download videos free online with the DevTools Ninja video downloader — save videos quickly and easily in your browser, no sign-up needed.">
+    <meta name="description" content="Paste a TikTok or Instagram video link and, if the external download service returns one, get a download link in your browser. Downloads depend on that service and may sometimes be unavailable.">
     <link rel="canonical" href="https://devtoolsninja.shop/videodn.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DevTools Ninja">
     <meta property="og:title" content="Video Downloader">
-    <meta property="og:description" content="Download videos free online with the DevTools Ninja video downloader — save videos quickly and easily in your browser, no sign-up needed.">
+    <meta property="og:description" content="Paste a TikTok or Instagram video link and, if the external download service returns one, get a download link in your browser. Downloads depend on that service and may sometimes be unavailable.">
     <meta property="og:url" content="https://devtoolsninja.shop/videodn.html">
     <meta name="twitter:card" content="summary">
     <style>
@@ -87,7 +87,7 @@
             100% { transform: rotate(360deg); }
         }
     </style>
-<style>/* QA fix: inputs fit their box; download links hidden until a result */ input{box-sizing:border-box;max-width:100%} .qa-hidden{display:none!important} .qa-error{color:#b00020;margin:8px 0;font-weight:600}</style><!-- Google tag (gtag.js) -->
+<style>/* QA fix: inputs fit their box; download links hidden until a result */ input{box-sizing:border-box;max-width:100%} .qa-hidden{display:none!important} .qa-error{color:#b00020;margin:8px 0;font-weight:600} .dl-status{display:none;margin:10px 0;padding:10px 12px;border-radius:8px;font-weight:600} .dl-status.show{display:block} .dl-status.info{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe} .dl-status.success{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0} .dl-status.error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}</style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0X3TVNWLPT"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -105,9 +105,10 @@
             <h2>TikTok Downloader</h2>
             <input type="text" id="tiktok-url" placeholder="Paste TikTok URL here...">
             <button onclick="downloadTikTok()">Download TikTok Video</button>
+            <p class="dl-status" id="tiktok-status" role="status" aria-live="polite"></p>
             <div class="loader" id="tiktok-loader"></div>
-            <div id="tiktok-result">
-                <a href="#" class="download-btn" id="tiktok-download-link" target="_blank">Download Video</a>
+            <div id="tiktok-result" style="display:none">
+                <a class="download-btn" id="tiktok-download-link" target="_blank">Download Video</a>
             </div>
         </div>
         
@@ -116,92 +117,105 @@
             <h2>Instagram Downloader</h2>
             <input type="text" id="instagram-url" placeholder="Paste Instagram URL here...">
             <button onclick="downloadInstagram()">Download Instagram Video</button>
+            <p class="dl-status" id="instagram-status" role="status" aria-live="polite"></p>
             <div class="loader" id="instagram-loader"></div>
-            <div id="instagram-result">
-                <a href="#" class="download-btn" id="instagram-download-link" target="_blank">Download Video</a>
+            <div id="instagram-result" style="display:none">
+                <a class="download-btn" id="instagram-download-link" target="_blank">Download Video</a>
             </div>
         </div>
     </div>
 
-    <script>
-        async function downloadTikTok() {
-            const url = document.getElementById('tiktok-url').value.trim();
+<script>
+        // Each box owns its status element, so a TikTok message can never
+        // appear in the Instagram box (or vice versa). No alert() routing.
+        function setStatus(platform, kind, text) {
+            const el = document.getElementById(platform + '-status');
+            el.className = 'dl-status show ' + kind;
+            el.textContent = text;
+        }
+        function clearStatus(platform) {
+            const el = document.getElementById(platform + '-status');
+            el.className = 'dl-status';
+            el.textContent = '';
+        }
+        function validPlatformUrl(raw, platform) {
+            let u;
+            try { u = new URL(raw); } catch (e) { return null; }
+            if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+            const host = u.hostname.toLowerCase();
+            const domain = platform === 'tiktok' ? 'tiktok.com' : 'instagram.com';
+            if (host !== domain && !host.endsWith('.' + domain)) return null;
+            return u;
+        }
+        async function runDownload(platform, apiUrlFor, pickUrl) {
+            const name = platform === 'tiktok' ? 'TikTok' : 'Instagram';
+            const input = document.getElementById(platform + '-url');
+            const loader = document.getElementById(platform + '-loader');
+            const resultDiv = document.getElementById(platform + '-result');
+            const downloadLink = document.getElementById(platform + '-download-link');
+            const url = input.value.trim();
+            resultDiv.style.display = 'none';
+            downloadLink.removeAttribute('href');
             if (!url) {
-                alert("Please enter a TikTok URL!");
+                setStatus(platform, 'error', 'Please paste a ' + name + ' video link first.');
+                input.focus();
                 return;
             }
-
-            const loader = document.getElementById('tiktok-loader');
-            const resultDiv = document.getElementById('tiktok-result');
-            const downloadLink = document.getElementById('tiktok-download-link');
-
+            if (!validPlatformUrl(url, platform)) {
+                setStatus(platform, 'error', 'That is not ' + (name==='Instagram'?'an ':'a ') + name + ' link. Paste a full ' +
+                    (platform === 'tiktok' ? 'tiktok.com' : 'instagram.com') +
+                    ' video URL into this box; links from other sites are not supported here.');
+                input.focus();
+                return;
+            }
             loader.style.display = 'block';
-            resultDiv.style.display = 'none';
-
+            setStatus(platform, 'info', 'Checking your ' + name + ' link with the download service…');
             try {
-                // Using tikwm.com API
-                const apiUrl = `https://tikwm.com/api?url=${encodeURIComponent(url)}`;
-                const response = await fetch(apiUrl);
+                const response = await fetch(apiUrlFor(url));
                 const data = await response.json();
-
-                if (data.data && data.data.play) {
-                    downloadLink.href = data.data.play;
+                const fileUrl = pickUrl(data);
+                if (fileUrl) {
+                    downloadLink.href = fileUrl;
                     resultDiv.style.display = 'block';
+                    // Replace the "Checking…" status; never leave it showing.
+                    setStatus(platform, 'success', 'A download link was returned for this ' + name + ' video. Use the Download Video button below.');
                 } else {
-                    alert("Error: Could not get video URL. Try another video.");
+                    setStatus(platform, 'error', 'The download service did not return a video for this ' + name + ' link. Check the video is public and try again later.');
                 }
             } catch (error) {
-                alert("Error: " + error.message);
+                setStatus(platform, 'error', 'The download service could not be reached for this ' + name + ' link. Please check the link is public and try again later.');
             } finally {
                 loader.style.display = 'none';
             }
         }
-
-        async function downloadInstagram() {
-            const url = document.getElementById('instagram-url').value.trim();
-            if (!url) {
-                alert("Please enter an Instagram URL!");
-                return;
-            }
-
-            const loader = document.getElementById('instagram-loader');
-            const resultDiv = document.getElementById('instagram-result');
-            const downloadLink = document.getElementById('instagram-download-link');
-
-            loader.style.display = 'block';
-            resultDiv.style.display = 'none';
-
-            try {
-                // Using igram.io API (may not always work)
-                const apiUrl = `https://igram.io/api/ig?url=${encodeURIComponent(url)}`;
-                const response = await fetch(apiUrl);
-                const data = await response.json();
-
-                if (data.url) {
-                    downloadLink.href = data.url;
-                    resultDiv.style.display = 'block';
-                } else {
-                    alert("Error: Could not get video URL. Try another video or API.");
-                }
-            } catch (error) {
-                alert("Error: " + error.message);
-            } finally {
-                loader.style.display = 'none';
-            }
+        function downloadTikTok() {
+            return runDownload('tiktok',
+                url => 'https://tikwm.com/api?url=' + encodeURIComponent(url),
+                data => data && data.data && data.data.play);
         }
+        function downloadInstagram() {
+            return runDownload('instagram',
+                url => 'https://igram.io/api/ig?url=' + encodeURIComponent(url),
+                data => data && data.url);
+        }
+        ['tiktok', 'instagram'].forEach(function(platform) {
+            document.getElementById(platform + '-url').addEventListener('input', function() {
+                clearStatus(platform);
+            });
+        });
     </script>
 <section style="width:100%;max-width:800px;margin:24px auto;padding:24px;box-sizing:border-box;background:rgba(255,255,255,0.95);color:#222;border-radius:12px;font-family:Arial,sans-serif;line-height:1.6;text-align:left">
 <h2>How to use the video downloader</h2>
-<ol><li>Copy the link to a TikTok or Instagram video.</li><li>Paste the link into the box above.</li><li>Select Download Video and wait for the download link to appear.</li><li>Open the download link to save the video file.</li></ol>
+<ol><li>Copy the link to a TikTok or Instagram video.</li><li>Paste it into the matching box above (TikTok links in the TikTok box, Instagram links in the Instagram box).</li><li>Select the download button and wait while the external service is checked.</li><li>If the service returns a link, a Download Video button appears in that box. If it does not, an error is shown in that box instead.</li></ol>
 <h2>Video downloader FAQs</h2>
-<h3>Which sites does this downloader support?</h3><p>It is built for TikTok and Instagram video links. Other sites may not work.</p>
+<h3>Which sites does this downloader support?</h3><p>Only TikTok links (tiktok.com) in the TikTok box and Instagram links (instagram.com) in the Instagram box. Links from other sites, or pasted into the wrong box, are rejected with a message in that box.</p>
 <h3>Why did my download fail?</h3><p>Check that the link is complete and the video is public. Private or removed videos cannot be downloaded.</p>
 <h3>Can I download any video?</h3><p>Only download videos you own or have permission to save, and respect the creator rights and the platform terms.</p>
 <h2>Related tools</h2>
 <ul><li><a href="tag.html">Generate YouTube tags and hashtags</a></li><li><a href="background-remover.html">Remove an image background online</a></li><li><a href="aieditor.html">Edit a photo online</a></li><li><a href="qr-code-generator.html">Generate a QR code online</a></li></ul>
 <p>Browse all <a href="video-tools.html">free video tools</a> or return to the <a href="index.html">DevTools Ninja homepage</a>.</p>
 </section>
+<footer style="text-align:center;padding:10px 0 24px;color:#333;font-family:Arial,sans-serif">© 2026 DevTools Ninja. All rights reserved.</footer>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Downloader","url":"https://devtoolsninja.shop/videodn.html","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script>/* QA fix: hide placeholder download links until href is a real result; validate empty URL */ document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim().indexOf('Download Video')===0){var upd=function(){var h=a.getAttribute('href');a.classList.toggle('qa-hidden',!h||h==='#');};upd();new MutationObserver(upd).observe(a,{attributes:true,attributeFilter:['href']});}});document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!/Download (TikTok|Instagram)/.test(b.textContent))return;var box=b.closest('.downloader-box')||b.parentElement;var inp=box.querySelector('input');if(inp&&!inp.value.trim()){e.preventDefault();e.stopImmediatePropagation();var m=box.querySelector('.qa-error');if(!m){m=document.createElement('p');m.className='qa-error';m.setAttribute('role','alert');inp.after(m);}m.textContent='Please enter a video URL first.';inp.focus();}else{var old=box.querySelector('.qa-error');if(old)old.remove();}},true);document.addEventListener('input',function(e){if(e.target.value&&e.target.value.trim()){var m=e.target.parentElement.querySelector('.qa-error');if(m)m.remove();}});</script></body>
+@media(max-width:768px){html,body{overflow-x:hidden!important}body{padding:84px 12px 24px!important}.downloader-box{width:100%!important;max-width:100%!important;box-sizing:border-box}h1{font-size:2rem!important;line-height:1.15}input,button{max-width:100%;box-sizing:border-box}}</style></body>
 </html>
-<style>.qa2-error{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:12px;border-radius:10px;margin:12px 0;font-weight:600}.qa2-error.show{display:block}@media(max-width:768px){html,body{overflow-x:hidden!important}body{padding:84px 12px 24px!important}.downloader-box{width:100%!important;max-width:100%!important;box-sizing:border-box}h1{font-size:2rem!important;line-height:1.15}input,button{max-width:100%;box-sizing:border-box}}</style><script>/*QA2 video validation*/(function(){function msg(inp,text){var box=inp.closest('.downloader-box')||inp.parentElement;var e=box.querySelector('.qa2-error');if(!e){e=document.createElement('p');e.className='qa2-error';e.setAttribute('role','alert');inp.insertAdjacentElement('afterend',e);}e.textContent=text;e.classList.add('show');}document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||!/download/i.test(b.textContent))return;var box=b.closest('.downloader-box');if(!box)return;var inp=box.querySelector('input');if(!inp)return;var v=(inp.value||'').trim();var ok=false;try{var u=new URL(v);ok=(u.protocol==='http:'||u.protocol==='https:')&&u.hostname.indexOf('.')>-1;}catch(e){}if(!ok){ev.preventDefault();ev.stopImmediatePropagation();msg(inp,v?'That does not look like a valid video link. Paste the full TikTok or Instagram URL starting with https:// and try again.':'Please paste a TikTok or Instagram video link first.');inp.focus();return;}msg(inp,'Checking your link. If the download service is unavailable, an error will be shown here instead of failing silently.');},true);window.alert=function(t){var inp=document.querySelector('.downloader-box input');if(inp){msg(inp,'Download service unavailable or the link could not be processed: '+t+' Please check the link is public and try again later.');}};})();</script>

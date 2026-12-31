@@ -252,14 +252,14 @@ function parseNumber(raw,code){
  if(!digits)return{error:'Please enter a phone number with digits.'};
  var note='',intl='';
  if(trimmed.charAt(0)==='+'||digits.indexOf('00')===0){
-   intl=digits.indexOf('00')===0&&trimmed.charAt(0)!=='+'?digits.slice(2):digits;
+   intl=digits.indexOf('00')===0?digits.slice(2):digits;
    note='Detected a full international number, so no extra country code was added.';
  }else if(code&&digits.indexOf(code)===0&&digits.length>=code.length+7&&digits.length<=15){
    intl=digits;note='This number already starts with +'+code+', so the country code was not added twice.';
  }else{
    if(!code)return{error:'Please enter a custom country code (digits only).'};
    var local=digits;
-   if(local.charAt(0)==='0'){local=local.slice(1);note='Removed the leading trunk 0 and added +'+code+'.';}
+   if(local.charAt(0)==='0'&&code!=='39'){local=local.slice(1);note='Removed the leading trunk 0 and added +'+code+'.';}else if(local.charAt(0)==='0'&&code==='39'){note='Kept the leading 0, which is part of Italian landline numbers, and added +39.';}
    intl=code+local;
  }
  if(intl.length<7)return{error:'That number looks too short — an international number needs at least 7 digits including the country code.'};

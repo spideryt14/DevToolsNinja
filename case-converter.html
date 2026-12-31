@@ -130,18 +130,18 @@ var input=document.getElementById('inputText');
 var resultsEl=document.getElementById('results');
 var statusEl=document.getElementById('status');
 var emptyNote=document.getElementById('emptyNote');
-function cap(w){return w?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():w;}
-function codeWords(line){return line.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2').replace(/['\u2019]/g,'').split(/[^A-Za-z0-9]+/).filter(Boolean);}
+function cap(w){if(!w)return w;var chars=[...w];return chars[0].toUpperCase()+chars.slice(1).join('').toLowerCase();}
+function codeWords(line){return line.replace(/([\p{Ll}\p{N}])([\p{Lu}])/gu,'$1 $2').replace(/([\p{Lu}]+)([\p{Lu}][\p{Ll}])/gu,'$1 $2').replace(/['\u2019]/g,'').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);}
 function perLine(text,fn){return text.split('\n').map(fn).join('\n');}
 function joinCode(text,sep,transform){return perLine(text,function(line){return codeWords(line).map(transform).join(sep);});}
 var converters=[
 {name:'UPPERCASE',hint:'Every letter in capital letters.',fn:function(t){return t.toUpperCase();}},
 {name:'lowercase',hint:'Every letter in small letters.',fn:function(t){return t.toLowerCase();}},
-{name:'Title Case',hint:'First letter of each word capitalised; apostrophes handled, e.g. don\'t stays Don\'t.',fn:function(t){return t.toLowerCase().replace(/[A-Za-z]+(?:['\u2019][A-Za-z]+)?/g,function(w){return cap(w);});}},
-{name:'Sentence case',hint:'First letter of each sentence capitalised.',fn:function(t){return t.toLowerCase().replace(/(^\s*[a-z])|([.!?]\s+[a-z])|(\n\s*[a-z])/g,function(m){return m.toUpperCase();});}},
-{name:'Capitalize Each Word',hint:'First letter of each word capitalised, the rest left exactly as typed.',fn:function(t){return t.replace(/(^|\s)([A-Za-z])/g,function(m,p,c){return p+c.toUpperCase();});}},
-{name:'aLtErNaTiNg cAsE',hint:'Letters alternate between lower and upper case.',fn:function(t){var i=0;return t.replace(/[A-Za-z]/g,function(c){return (i++%2===0)?c.toLowerCase():c.toUpperCase();});}},
-{name:'InVeRsE CaSe',hint:'Upper becomes lower and lower becomes upper.',fn:function(t){return t.replace(/[A-Za-z]/g,function(c){return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase();});}},
+{name:'Title Case',hint:'First letter of each word capitalised; apostrophes and accented letters handled, e.g. café becomes Café.',fn:function(t){return t.toLowerCase().replace(/[\p{L}\p{M}]+(?:['\u2019][\p{L}\p{M}]+)?/gu,function(w){return cap(w);});}},
+{name:'Sentence case',hint:'First letter of each sentence capitalised.',fn:function(t){return t.toLowerCase().replace(/(^\s*\p{L})|([.!?]\s+\p{L})|(\n\s*\p{L})/gu,function(m){return m.toUpperCase();});}},
+{name:'Capitalize Each Word',hint:'First letter of each word capitalised, the rest left exactly as typed.',fn:function(t){return t.replace(/(^|\s)(\p{L})/gu,function(m,p,c){return p+c.toUpperCase();});}},
+{name:'aLtErNaTiNg cAsE',hint:'Letters alternate between lower and upper case.',fn:function(t){var i=0;return t.replace(/\p{L}/gu,function(c){return (i++%2===0)?c.toLowerCase():c.toUpperCase();});}},
+{name:'InVeRsE CaSe',hint:'Upper becomes lower and lower becomes upper.',fn:function(t){return t.replace(/\p{L}/gu,function(c){return c===c.toUpperCase()&&c!==c.toLowerCase()?c.toLowerCase():c.toUpperCase();});}},
 {name:'camelCase',hint:'For variables and functions. Punctuation is stripped.',fn:function(t){return perLine(t,function(line){return codeWords(line).map(function(w,i){return i===0?w.toLowerCase():cap(w);}).join('');});}},
 {name:'PascalCase',hint:'For classes and components. Punctuation is stripped.',fn:function(t){return perLine(t,function(line){return codeWords(line).map(cap).join('');});}},
 {name:'snake_case',hint:'Words joined with underscores, all lower case.',fn:function(t){return joinCode(t,'_',function(w){return w.toLowerCase();});}},
@@ -191,8 +191,8 @@ setTimeout(function(){btn.textContent=old;},1500);
 function update(){
 var text=input.value;
 var trimmed=text.trim();
-document.getElementById('statChars').textContent=text.length;
-document.getElementById('statWords').textContent=trimmed?trimmed.split(/\s+/).length:0;
+document.getElementById('statChars').textContent=[...text].length;
+document.getElementById('statWords').textContent=(text.match(/[\p{L}\p{M}\p{N}]+(?:['\u2019][\p{L}\p{M}\p{N}]+)*/gu)||[]).length;
 document.getElementById('statSentences').textContent=trimmed?trimmed.split(/[.!?]+/).filter(function(s){return s.trim();}).length:0;
 document.getElementById('statLines').textContent=text?text.split('\n').length:0;
 emptyNote.style.display=trimmed?'none':'';

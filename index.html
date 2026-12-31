@@ -1052,7 +1052,7 @@ nav a:focus {
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li class="dropdown">
-                        <a href="#">All Tools <i class="fas fa-chevron-down"></i></a>
+                        <a href="#tools">All Tools <i class="fas fa-chevron-down"></i></a>
                         <div class="dropdown-content">
                             <a href="image-tools.html"><i class="fas fa-image"></i> Image Tools</a>
                             
@@ -1349,9 +1349,16 @@ nav a:focus {
         body: JSON.stringify({ email })
       });
 
-      const data = await res.json();
-      document.getElementById("responseMsg").innerText = data.message || data.error;
-      document.getElementById("responseMsg").style.color = data.message ? "green" : "red";
+      let data = null;
+      try { data = await res.json(); } catch (parseErr) { data = null; }
+      const msgEl = document.getElementById("responseMsg");
+      if (res.ok && !(data && data.error)) {
+        msgEl.innerText = (data && data.message) || "Thanks for subscribing!";
+        msgEl.style.color = "green";
+      } else {
+        msgEl.innerText = (data && (data.error || data.message)) || "Subscription failed. Please try again later.";
+        msgEl.style.color = "red";
+      }
     } catch (err) {
       document.getElementById("responseMsg").innerText = "Something went wrong.";
       document.getElementById("responseMsg").style.color = "red";
@@ -1525,13 +1532,37 @@ nav a:focus {
   function normalise(value) { return value.toLowerCase().trim().replace(/\s+/g, ' '); }
   function findMatches(query) {
     var q = normalise(query); if (!q) return [];
-    return tools.map(function (tool) {
-      var name = normalise(tool.name); var haystack = name + ' ' + tool.keywords; var score = 0;
-      if (name === q) score = 100; else if (name.indexOf(q) === 0) score = 80;
-      else if (name.indexOf(q) !== -1) score = 60; else if (haystack.indexOf(q) !== -1) score = 40;
-      else if (q.split(' ').every(function (word) { return haystack.indexOf(word) !== -1; })) score = 20;
-      return { tool: tool, score: score };
-    }).filter(function (item) { return item.score > 0; }).sort(function (a, b) { return b.score - a.score; }).map(function (item) { return item.tool; });
+    var qWords = q.split(/[^a-z0-9]+/).filter(Boolean); if (!qWords.length) return [];
+    function wordsOf(text) { return normalise(text).split(/[^a-z0-9]+/).filter(Boolean); }
+    // Score one query word against a word list: exact word beats word-prefix.
+    // Substrings inside a word never match, so 'tag' does not hit
+    // 'Percentage' and 'age' does not hit 'image'/'generator'/'message'.
+    function wordScore(word, words, exactPts, prefixPts) {
+      var best = 0;
+      for (var i = 0; i < words.length; i++) {
+        if (words[i] === word) return exactPts;
+        if (words[i].indexOf(word) === 0) best = prefixPts;
+      }
+      return best;
+    }
+    return tools.map(function (tool, idx) {
+      var name = normalise(tool.name);
+      var nameWords = wordsOf(tool.name);
+      var keywordWords = wordsOf(tool.keywords || '');
+      var score = 0;
+      if (name === q) score += 1000;
+      else if (name.indexOf(q) === 0) score += 500;
+      else if ((' ' + name + ' ').indexOf(' ' + q + ' ') !== -1) score += 300;
+      for (var i = 0; i < qWords.length; i++) {
+        var pts = wordScore(qWords[i], nameWords, 100, 60);
+        if (!pts) pts = wordScore(qWords[i], keywordWords, 40, 20);
+        if (!pts) { score = 0; break; } // every query word must match
+        score += pts;
+      }
+      return { tool: tool, score: score, idx: idx };
+    }).filter(function (item) { return item.score > 0; })
+      .sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); })
+      .map(function (item) { return item.tool; });
   }
   function hideList() { list.innerHTML = ''; list.style.display = 'none'; }
   function showSuggestions() {

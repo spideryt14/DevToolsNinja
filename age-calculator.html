@@ -608,7 +608,7 @@
                 <h4>Q: Is this Age Calculator really free?</h4>
                 <p>A: Absolutely! Our <strong>Free Age Calculator</strong> has no hidden charges or premium versions.</p>
                 <h4>Q: Does it work for historical dates?</h4>
-                <p>A: Yes! Calculate age for any date in the past or future.</p>
+                <p>A: Yes, for dates in the past. A date of birth in the future is not accepted, because the age would be negative.</p>
                 <h4>Q: How accurate is the calculation?</h4>
                 <p>A: Calculated from the dates you enter, accounting for leap years and varying month lengths.</p>
                 <h4>Q: Can I use it on mobile?</h4>
@@ -623,7 +623,7 @@
         </section>
 
         <footer>
-            <p>We'd love to hear your feedback! Share your experience with our <strong>Best Age Calculator Tool</strong> in the comments below.</p>
+            <p>We'd love to hear your feedback! Share your experience with our <strong>Best Age Calculator Tool</strong> in the comments below.</p><p>© 2026 DevTools Ninja. All rights reserved.</p>
         </footer>
     </div>
 
@@ -652,7 +652,7 @@
                 "name": "Does it work for historical dates?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes! Calculate age for any date in the past or future."
+                    "text": "Yes, for dates in the past. A date of birth in the future is not accepted, because the age would be negative."
                 }
             },
             {
@@ -738,6 +738,14 @@
                 alert('Please select a valid date');
                 return;
             }
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (testDate > today) {
+                if (intervalId) { clearInterval(intervalId); intervalId = null; }
+                document.getElementById('results').style.display = 'none';
+                alert('Date of birth cannot be in the future. Please select a date of birth that is today or earlier.');
+                return;
+            }
             
             if (intervalId) {
                 clearInterval(intervalId);
@@ -758,20 +766,26 @@
             const birthDate = new Date(year, month, day);
             const now = new Date();
             
-            let ageYears = now.getFullYear() - birthDate.getFullYear();
-            let ageMonths = now.getMonth() - birthDate.getMonth();
-            let ageDays = now.getDate() - birthDate.getDate();
-            
-            if (ageDays < 0) {
-                ageMonths--;
-                const lastDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-                ageDays += lastDayOfMonth;
+            if (birthDate > now) return; // future DOB is rejected in calculateAge()
+            // Calendar difference via an anchor date: add whole months to the
+            // birth date (clamping the day to the target month, e.g.
+            // 31 Jan + 1 month = 28 Feb), then count the remaining days.
+            // Borrowing the previous month's length instead can go negative
+            // (31 Jan -> 1 Mar: 1 - 31 + 28 = -2 days).
+            const todayOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            function addMonthsClamped(date, months) {
+                const target = new Date(date.getFullYear(), date.getMonth() + months, 1);
+                const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+                target.setDate(Math.min(date.getDate(), lastDay));
+                return target;
             }
-            
-            if (ageMonths < 0) {
-                ageYears--;
-                ageMonths += 12;
-            }
+            let totalWholeMonths = (todayOnly.getFullYear() - birthDate.getFullYear()) * 12
+                + (todayOnly.getMonth() - birthDate.getMonth());
+            if (addMonthsClamped(birthDate, totalWholeMonths) > todayOnly) totalWholeMonths--;
+            const anchor = addMonthsClamped(birthDate, totalWholeMonths);
+            const ageYears = Math.floor(totalWholeMonths / 12);
+            const ageMonths = totalWholeMonths % 12;
+            const ageDays = Math.round((todayOnly - anchor) / (1000 * 60 * 60 * 24));
             
             const diffMs = now - birthDate;
             const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
@@ -785,11 +799,13 @@
             const totalWeeks = Math.floor(totalDays / 7);
             const remainingWeekDays = totalDays % 7;
             
+            // Compare calendar dates only: on the birthday itself the answer
+            // is 0 days, not 365 (midnight today is already in the past).
             let nextBirthday = new Date(now.getFullYear(), month, day);
-            if (nextBirthday < now) {
-                nextBirthday.setFullYear(now.getFullYear() + 1);
+            if (nextBirthday < todayOnly) {
+                nextBirthday = new Date(now.getFullYear() + 1, month, day);
             }
-            const daysUntilNextBirthday = Math.ceil((nextBirthday - now) / (1000 * 60 * 60 * 24));
+            const daysUntilNextBirthday = Math.round((nextBirthday - todayOnly) / (1000 * 60 * 60 * 24));
             
             document.getElementById('age-years').textContent = ageYears;
             document.getElementById('age-months').textContent = ageMonths;

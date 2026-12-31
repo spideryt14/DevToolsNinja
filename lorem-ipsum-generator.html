@@ -159,11 +159,15 @@ function buildParagraphs(count,classic){
   }
   return paras;
 }
-function buildBlocks(paras,headings){
+function buildBlocks(paras,headings,extraSizes){
   var blocks=paras.map(function(t){return{type:'p',text:t};});
   if(headings){
-    var extra=[{type:'h',text:randomPhrase(rand(3,5))},{type:'list',items:[randomPhrase(rand(3,5)),randomPhrase(rand(3,5)),randomPhrase(rand(3,5))]}];
-    blocks.splice(Math.min(1,blocks.length),0,extra[0],extra[1]);
+    var sizes=extraSizes||[rand(3,5),rand(3,5),rand(3,5),rand(3,5)];
+    var extra=[];
+    if(sizes[0]>0)extra.push({type:'h',text:randomPhrase(sizes[0])});
+    var items=sizes.slice(1).filter(function(n){return n>0;}).map(function(n){return randomPhrase(n);});
+    if(items.length)extra.push({type:'list',items:items});
+    if(extra.length)blocks.splice.apply(blocks,[Math.min(1,blocks.length),0].concat(extra));
   }
   return blocks;
 }
@@ -207,8 +211,21 @@ function generate(save){
   var count=Number(countInput.value),range=RANGES[mode];
   if(!Number.isInteger(count)||count<range.min||count>range.max){showMessage('Please enter a whole number between '+range.min+' and '+range.max+' for '+range.label.toLowerCase()+'.',false);countInput.focus();return false;}
   countRange.value=count;
-  var paras=buildParagraphs(count,$('classicToggle').checked);
-  var blocks=buildBlocks(paras,$('headingsToggle').checked);
+  var headingsOn=$('headingsToggle').checked,extraSizes=null,bodyCount=count;
+  if(mode==='words'&&headingsOn){
+    /* Reserve words for the heading + list so the total stays exactly `count`. */
+    extraSizes=[rand(3,5),rand(3,5),rand(3,5),rand(3,5)];
+    var extraTotal=extraSizes.reduce(function(a,b){return a+b;},0);
+    if(count-1<extraTotal){
+      /* Too few words for full phrases: shrink phrases, keep at least 1 body word. */
+      var budget=Math.max(0,count-1);extraSizes=[0,0,0,0];
+      for(var i=0;budget>0;i=(i+1)%4){extraSizes[i]++;budget--;}
+      extraTotal=extraSizes.reduce(function(a,b){return a+b;},0);
+    }
+    bodyCount=count-extraTotal;
+  }
+  var paras=buildParagraphs(bodyCount,$('classicToggle').checked);
+  var blocks=buildBlocks(paras,headingsOn,extraSizes);
   lastPlain=plainFrom(blocks);lastHtml=htmlFrom(blocks);lastParagraphs=paras.length;
   output.value=$('htmlToggle').checked?lastHtml:lastPlain;
   updateStats(lastPlain,lastParagraphs);showMessage('',true);

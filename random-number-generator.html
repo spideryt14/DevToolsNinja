@@ -235,7 +235,8 @@ function renderHistory(){
  if(!history.length){box.innerHTML='<p class="placeholder">Nothing here yet.</p>';return}
  history.forEach(function(h,i){var b=document.createElement('button');b.className='history-item';b.textContent=h.label+' — '+(h.pin?h.values.join(''):h.values.map(function(v){return fmt(v,h.places)}).join(', '));b.addEventListener('click',function(){restore(h)});box.appendChild(b)});
 }
-function restore(h){current=h;pinMode=h.pin;$('minInput').value=h.min;$('maxInput').value=h.max;$('qtyInput').value=h.values.length;$('uniqueToggle').checked=h.unique;$('decimalToggle').checked=h.places>0;$('placesSelect').value=String(h.places||2);$('placesSelect').disabled=h.places===0;$('sortSelect').value=h.sort;hideError();display(h.values,h.places,h.pin);updateStats(h.values,h.places);setTab(false)}
+function setRolling(on){rolling=on;['copyBtn','copyLinesBtn','downloadTxtBtn','downloadCsvBtn','clearBtn','generateBtn'].forEach(function(id){$(id).disabled=on});if(on)$('feedback').textContent='Rolling…';else if($('feedback').textContent==='Rolling…')$('feedback').textContent=''}
+function restore(h){if(rolling)return;current=h;pinMode=h.pin;$('minInput').value=h.min;$('maxInput').value=h.max;$('qtyInput').value=h.values.length;$('uniqueToggle').checked=h.unique;$('decimalToggle').checked=h.places>0;$('placesSelect').value=String(h.places||2);$('placesSelect').disabled=h.places===0;$('sortSelect').value=h.sort;hideError();display(h.values,h.places,h.pin);updateStats(h.values,h.places);setTab(false)}
 function generate(){
  if(rolling)return;
  var minRaw=$('minInput').value.trim(),maxRaw=$('maxInput').value.trim(),qtyRaw=$('qtyInput').value.trim();
@@ -254,14 +255,14 @@ function generate(){
  if(sort==='asc')values.sort(function(a,b){return a-b});
  if(sort==='desc')values.sort(function(a,b){return b-a});
  var entry={values:values,places:places,pin:pinMode,min:min,max:max,unique:unique,sort:sort,label:(pinMode?'PIN-style 4 digits':qty+' × '+min+' to '+max+(unique?', unique':'')+(places?', '+places+' dp':''))};
- function finish(){current=entry;display(values,places,pinMode);updateStats(values,places);history.unshift(entry);if(history.length>20)history.pop();renderHistory()}
+ function finish(){setRolling(false);current=entry;display(values,places,pinMode);updateStats(values,places);history.unshift(entry);if(history.length>20)history.pop();renderHistory()}
  if(reduced){finish();return}
- rolling=true;var ticks=0;
+ setRolling(true);var ticks=0;
  var timer=setInterval(function(){
   ticks++;
   var fake=[];for(var i=0;i<Math.min(qty,60);i++)fake.push((lo+randBelow(count))/scale);
   display(fake,places,pinMode&&qty===4);
-  if(ticks>=10){clearInterval(timer);rolling=false;finish()}
+  if(ticks>=10){clearInterval(timer);finish()}
  },55);
 }
 $('generateBtn').addEventListener('click',generate);
@@ -277,8 +278,8 @@ function copyText(text,fb){if(text===null){fb.textContent='Generate some numbers
  function done(){fb.textContent='Copied to clipboard ✓'}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){fb.textContent='Copy failed — please copy manually.'}ta.remove()}}
-$('copyBtn').addEventListener('click',function(){copyText(resultText(', '),$('feedback'))});
-$('copyLinesBtn').addEventListener('click',function(){copyText(resultText('\n'),$('feedback'))});
+$('copyBtn').addEventListener('click',function(){if(rolling){$('feedback').textContent='Rolling… wait for the final numbers.';return}copyText(resultText(', '),$('feedback'))});
+$('copyLinesBtn').addEventListener('click',function(){if(rolling){$('feedback').textContent='Rolling… wait for the final numbers.';return}copyText(resultText('\n'),$('feedback'))});
 function download(name,content,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);$('feedback').textContent='Download started ✓'}
 $('downloadTxtBtn').addEventListener('click',function(){var t=resultText('\n');if(t===null){$('feedback').textContent='Generate some numbers first.';return}download('random-numbers.txt',t,'text/plain')});
 $('downloadCsvBtn').addEventListener('click',function(){var t=resultText(',');if(t===null){$('feedback').textContent='Generate some numbers first.';return}download('random-numbers.csv',t,'text/csv')});

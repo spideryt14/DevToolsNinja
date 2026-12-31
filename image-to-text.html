@@ -328,7 +328,12 @@
             <div id="image-preview"></div>
             <button onclick="extractText()">✨ Extract Text</button>
         </div>
-        <div id="result"></div>
+        <div id="result" aria-live="polite"></div>
+        <div>
+            <button type="button" id="copy-text-btn" disabled>📋 Copy Text</button>
+            <button type="button" id="download-text-btn" disabled>⬇️ Download .txt</button>
+        </div>
+        <p>OCR runs in your browser for English and Bengali printed text. Results depend on image quality — please proofread.</p>
     </div>
 
     <!-- About Section -->
@@ -340,7 +345,7 @@
                 <h2>Introduction: The Power of Image To Text in the Digital Age</h2>
                 <p>In today's fast-paced digital world, extracting text from images has become essential for professionals, students, and everyday users. Whether you're a <strong>blogger, marketer, designer, or student</strong>, converting <strong>images to editable text</strong> saves time and boosts productivity.</p>
                 
-                <p>A <strong>Free Image To Text</strong> tool like the one from <strong>DevToolsNinja</strong> allows you to quickly extract text from screenshots, scanned documents, or handwritten notes. No more manual typing—just upload, convert, and copy!</p>
+                <p>A <strong>Free Image To Text</strong> tool like the one from <strong>DevToolsNinja</strong> allows you to quickly extract printed English or Bengali text from screenshots and scanned documents. No more manual typing—just upload, convert, and copy!</p>
                 
                 <div class="highlight">
                     <p>In this guide, we'll explore:</p>
@@ -358,16 +363,16 @@
                 <p>Using our <strong>Image To Text Online</strong> tool is incredibly simple. Here's how to get started:</p>
                 
                 <h3>Step 1: Upload Your Image</h3>
-                <p>Drag and drop your image file (JPG, PNG, or PDF) into the upload box or click to browse your files.</p>
+                <p>Drag and drop your image file (JPG or PNG) into the upload box or click to browse your files. PDF files are not supported — convert a PDF page to an image first.</p>
                 
-                <h3>Step 2: Choose Recognition Settings</h3>
-                <p>Select your preferred language and output format (plain text, Word, or PDF).</p>
+                <h3>Step 2: Check Your Image</h3>
+                <p>Recognition is set to English + Bengali printed text. Clear, straight, high-contrast images work best.</p>
                 
                 <h3>Step 3: Extract Text</h3>
                 <p>Click the "Convert" button and let our <strong>Best Image To Text Tool</strong> work its magic.</p>
                 
                 <h3>Step 4: Copy or Download</h3>
-                <p>Copy the extracted text to your clipboard or download it in your chosen format.</p>
+                <p>Copy the extracted text to your clipboard or download it as a plain-text (.txt) file.</p>
                 
                 <div class="highlight">
                     <p><strong>Example:</strong> Upload a screenshot of a recipe, convert it to text, then paste it into your notes app for easy access while cooking.</p>
@@ -380,7 +385,7 @@
                 
                 <h3>For Students & Researchers</h3>
                 <ul>
-                    <li>Digitize handwritten lecture notes</li>
+                    <li>Digitize printed lecture handouts</li>
                     <li>Extract quotes from textbook images</li>
                     <li>Convert scanned research papers to editable text</li>
                 </ul>
@@ -411,13 +416,13 @@
                 <p>For multi-column documents, try converting one column at a time.</p>
                 
                 <h3>Proofread Extracted Text</h3>
-                <p>Always review the output, especially with handwritten content.</p>
+                <p>Always review the output. Handwriting is not reliably recognised — this tool is for printed text.</p>
                 
                 <h3>Use Our Advanced Features</h3>
                 <p>Take advantage of our formatting options to preserve original layout.</p>
                 
                 <div class="tooltip">Pro Tip
-                    <span class="tooltiptext">For best results with handwriting, write in clear block letters and use lined paper.</span>
+                    <span class="tooltiptext">For best results, use clear printed text on a plain background.</span>
                 </div>
             </section>
             
@@ -443,17 +448,17 @@
                     </tr>
                     <tr>
                         <td>Multiple languages</td>
-                        <td>✅ 50+ supported</td>
+                        <td>✅ English + Bengali</td>
                         <td>❌ Typically 5-10</td>
                     </tr>
                     <tr>
                         <td>File formats</td>
-                        <td>✅ JPG, PNG, PDF</td>
+                        <td>✅ JPG, PNG and other browser-supported images</td>
                         <td>❌ Often just one</td>
                     </tr>
                     <tr>
                         <td>Privacy</td>
-                        <td>✅ Files deleted after</td>
+                        <td>✅ Processed in your browser</td>
                         <td>❌ May store data</td>
                     </tr>
                 </table>
@@ -475,21 +480,21 @@
                     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                         <h3 itemprop="name">What languages does it support?</h3>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">We support over 50 languages including English, Spanish, French, German, Chinese, and more.</p>
+                            <p itemprop="text">This tool recognises English and Bengali printed text (Tesseract OCR with eng+ben language data).</p>
                         </div>
                     </div>
                     
                     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                         <h3 itemprop="name">How accurate is the text recognition?</h3>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">With clear images, accuracy exceeds 95%. Handwriting recognition works best with neat printing.</p>
+                            <p itemprop="text">Accuracy depends on image clarity, contrast and font, so always proofread the result. Handwriting is not reliably recognised.</p>
                         </div>
                     </div>
                     
                     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                         <h3 itemprop="name">Is my data secure?</h3>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">Absolutely. All files are processed securely and deleted from our servers after conversion.</p>
+                            <p itemprop="text">OCR runs in your browser on your device, so your image is not uploaded to our servers. The OCR library and language data are downloaded to your browser.</p>
                         </div>
                     </div>
                 </div>
@@ -508,7 +513,125 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
-    <script src="script.js"></script>
+    <script>
+    // OCR logic (was script.js): filename/OCR text are only ever set via
+    // textContent, and line breaks are preserved with white-space: pre-wrap.
+    (function () {
+        var imageUpload = document.getElementById('image-upload');
+        var resultDiv = document.getElementById('result');
+        var fileInfoDiv = document.getElementById('file-info');
+        var imagePreviewDiv = document.getElementById('image-preview');
+        var dropZone = document.getElementById('drop-zone');
+        var copyBtn = document.getElementById('copy-text-btn');
+        var downloadBtn = document.getElementById('download-text-btn');
+        var extractedText = '';
+        var selectedFile = null;
+
+        function setResult(text) {
+            extractedText = text || '';
+            resultDiv.textContent = extractedText;
+            copyBtn.disabled = !extractedText;
+            downloadBtn.disabled = !extractedText;
+        }
+        function showFileInfo(file) {
+            fileInfoDiv.textContent = '';
+            var name = document.createElement('strong');
+            name.textContent = '📄 ' + file.name;
+            fileInfoDiv.appendChild(name);
+            fileInfoDiv.appendChild(document.createElement('br'));
+            fileInfoDiv.appendChild(document.createTextNode('🗂 ' + (file.size / 1024).toFixed(2) + ' KB'));
+            fileInfoDiv.style.display = 'block';
+        }
+        function previewImage(file) {
+            imagePreviewDiv.textContent = '';
+            if (!file.type.match('image.*')) return;
+            var img = document.createElement('img');
+            img.className = 'preview-image';
+            img.alt = 'Preview of ' + file.name;
+            var url = URL.createObjectURL(file);
+            img.onload = function () { URL.revokeObjectURL(url); };
+            img.src = url;
+            imagePreviewDiv.appendChild(img);
+        }
+        function selectFile(file) {
+            if (!file) return;
+            selectedFile = file;
+            setResult('');
+            showFileInfo(file);
+            previewImage(file);
+        }
+        imageUpload.addEventListener('change', function (e) {
+            if (e.target.files.length > 0) selectFile(e.target.files[0]);
+        });
+        window.extractText = async function () {
+            var file = selectedFile || (imageUpload.files && imageUpload.files[0]);
+            if (!file) { setResult('⚠️ Please select an image first!'); return; }
+            if (typeof Tesseract === 'undefined') {
+                setResult('❌ The OCR library could not load. Check your connection and reload the page.');
+                return;
+            }
+            copyBtn.disabled = true; downloadBtn.disabled = true;
+            resultDiv.textContent = 'Processing your image...';
+            try {
+                var result = await Tesseract.recognize(file, 'eng+ben', {
+                    logger: function (m) {
+                        if (m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+                            resultDiv.textContent = 'Recognizing text... ' + Math.round(m.progress * 100) + '%';
+                        }
+                    }
+                });
+                var text = (result && result.data && result.data.text) || '';
+                setResult(text.trim() ? text : 'No text found. Try a clearer image of printed English or Bengali text.');
+                if (!text.trim()) { copyBtn.disabled = true; downloadBtn.disabled = true; extractedText = ''; }
+            } catch (error) {
+                console.error(error);
+                setResult('❌ Error extracting text. Please try another image.');
+                copyBtn.disabled = true; downloadBtn.disabled = true; extractedText = '';
+            }
+        };
+        copyBtn.addEventListener('click', async function () {
+            if (!extractedText) return;
+            try {
+                await navigator.clipboard.writeText(extractedText);
+                copyBtn.textContent = '✅ Copied!';
+            } catch (e) {
+                var ta = document.createElement('textarea');
+                ta.value = extractedText;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); copyBtn.textContent = '✅ Copied!'; }
+                catch (e2) { copyBtn.textContent = 'Copy failed — select the text manually'; }
+                ta.remove();
+            }
+            setTimeout(function () { copyBtn.textContent = '📋 Copy Text'; }, 2000);
+        });
+        downloadBtn.addEventListener('click', function () {
+            if (!extractedText) return;
+            var blob = new Blob([extractedText], { type: 'text/plain;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'extracted-text.txt';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        });
+        dropZone.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            dropZone.style.borderColor = '#6c63ff';
+            dropZone.style.transform = 'translateY(-5px)';
+        });
+        dropZone.addEventListener('dragleave', function () {
+            dropZone.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+            dropZone.style.transform = 'translateY(0)';
+        });
+        dropZone.addEventListener('drop', function (e) {
+            e.preventDefault();
+            dropZone.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+            dropZone.style.transform = 'translateY(0)';
+            if (e.dataTransfer.files.length) selectFile(e.dataTransfer.files[0]);
+        });
+    })();
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -518,11 +641,11 @@
       "step": [
         {
           "@type": "HowToStep",
-          "text": "Upload your image file (JPG, PNG, or PDF)"
+          "text": "Upload your image file (JPG or PNG)"
         },
         {
           "@type": "HowToStep",
-          "text": "Choose recognition settings and output format"
+          "text": "Check the image is clear printed English or Bengali text"
         },
         {
           "@type": "HowToStep",
@@ -530,7 +653,7 @@
         },
         {
           "@type": "HowToStep",
-          "text": "Copy or download the extracted text"
+          "text": "Copy the extracted text or download it as a .txt file"
         }
       ],
       "tool": {

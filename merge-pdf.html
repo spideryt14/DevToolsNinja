@@ -263,19 +263,21 @@ function render(){
     var wrap=document.createElement('label');wrap.className='range-wrap';
     wrap.appendChild(document.createTextNode('Pages'));
     var input=document.createElement('input');input.type='text';input.placeholder='All (e.g. 1-3, 5)';input.value=item.range;
+    input.disabled=merging;
     input.setAttribute('aria-label','Page range for '+item.file.name);
     input.addEventListener('input',function(){item.range=input.value;try{parseRange(item.range,item.pageCount,item.file.name);input.classList.remove('invalid');}catch(e){input.classList.add('invalid');}updateStats();});
     wrap.appendChild(input);li.appendChild(wrap);
     function makeBtn(cls,iconCls,label,disabled,handler){var b=document.createElement('button');b.type='button';b.className='icon-btn '+cls;b.disabled=disabled;b.title=label;b.setAttribute('aria-label',label);var ic=document.createElement('i');ic.className=iconCls;b.appendChild(ic);b.addEventListener('click',handler);return b;}
-    li.appendChild(makeBtn('','fas fa-arrow-up','Move '+item.file.name+' up',index===0,function(){var t=items[index-1];items[index-1]=items[index];items[index]=t;render();}));
-    li.appendChild(makeBtn('','fas fa-arrow-down','Move '+item.file.name+' down',index===items.length-1,function(){var t=items[index+1];items[index+1]=items[index];items[index]=t;render();}));
-    li.appendChild(makeBtn('remove','fas fa-trash','Remove '+item.file.name,false,function(){li.classList.add('removing');setTimeout(function(){items=items.filter(function(x){return x.id!==item.id;});render();},reduced?0:280);}));
+    li.appendChild(makeBtn('','fas fa-arrow-up','Move '+item.file.name+' up',merging||index===0,function(){var t=items[index-1];items[index-1]=items[index];items[index]=t;render();}));
+    li.appendChild(makeBtn('','fas fa-arrow-down','Move '+item.file.name+' down',merging||index===items.length-1,function(){var t=items[index+1];items[index+1]=items[index];items[index]=t;render();}));
+    li.appendChild(makeBtn('remove','fas fa-trash','Remove '+item.file.name,merging,function(){li.classList.add('removing');setTimeout(function(){items=items.filter(function(x){return x.id!==item.id;});render();},reduced?0:280);}));
     fileList.appendChild(li);
   });
   updateStats();
 }
 function isPdf(file){return file.type==='application/pdf'||/\.pdf$/i.test(file.name);}
 async function addFiles(fileArray){
+  if(merging){showStatus('Please wait for the current merge to finish before adding files.','info');return;}
   var files=Array.prototype.slice.call(fileArray),rejected=[],failed=[],added=0;
   if(!window.PDFLib){showStatus('The PDF library could not be loaded. Check your connection and reload the page, then try again.','error');return;}
   for(var i=0;i<files.length;i++){
@@ -295,8 +297,8 @@ async function addFiles(fileArray){
   if(failed.length)msgs.push('Could not be read (it may be encrypted or corrupt): '+failed.join(', ')+'.');
   if(msgs.length)showStatus(msgs.join(' '),(rejected.length||failed.length)?'error':'success');
 }
-dropzone.addEventListener('click',function(){fileInput.click();});
-dropzone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+dropzone.addEventListener('click',function(){if(!merging)fileInput.click();});
+dropzone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!merging)fileInput.click();}});
 fileInput.addEventListener('change',function(){if(fileInput.files.length)addFiles(fileInput.files);fileInput.value='';});
 ['dragenter','dragover'].forEach(function(ev){dropzone.addEventListener(ev,function(e){e.preventDefault();dropzone.classList.add('drag');});});
 ['dragleave','drop'].forEach(function(ev){dropzone.addEventListener(ev,function(e){e.preventDefault();dropzone.classList.remove('drag');});});
@@ -306,39 +308,47 @@ mergeBtn.addEventListener('click',async function(){
   if(merging)return;
   if(!items.length){showStatus('Please add at least one PDF file before merging.','error');dropzone.focus();return;}
   if(!window.PDFLib){showStatus('The PDF library could not be loaded. Check your connection and reload the page, then try again.','error');return;}
+  // Snapshot the file list, ranges and output name at start: adding,
+  // removing, reordering or editing during the merge cannot change it.
+  var snapshot=items.map(function(it){return{bytes:it.bytes,name:it.file.name,range:it.range,pageCount:it.pageCount};});
+  var outputNameSnapshot=outputName.value;
   var plan=[];
-  try{items.forEach(function(it){plan.push(parseRange(it.range,it.pageCount,it.file.name));});}
+  try{snapshot.forEach(function(it){plan.push(parseRange(it.range,it.pageCount,it.name));});}
   catch(e){showStatus(e.message,'error');return;}
-  merging=true;mergeBtn.disabled=true;downloadWrap.classList.remove('show');
+  merging=true;mergeBtn.disabled=true;clearBtn.disabled=true;fileInput.disabled=true;outputName.disabled=true;
+  dropzone.setAttribute('aria-disabled','true');render();downloadWrap.classList.remove('show');
   progressWrap.style.display='block';progressBar.style.width='4%';
   showStatus('Merging your PDFs on this device…','info');
   try{
     var out=await PDFLib.PDFDocument.create();
-    for(var i=0;i<items.length;i++){
+    for(var i=0;i<snapshot.length;i++){
       var src;
-      try{src=await PDFLib.PDFDocument.load(items[i].bytes);}
-      catch(e){throw new Error('"'+items[i].file.name+'" could not be merged — it may be encrypted or corrupt. Remove it and try again.');}
+      try{src=await PDFLib.PDFDocument.load(snapshot[i].bytes);}
+      catch(e){throw new Error('"'+snapshot[i].name+'" could not be merged — it may be encrypted or corrupt. Remove it and try again.');}
       var copied=await out.copyPages(src,plan[i]);
       copied.forEach(function(page){out.addPage(page);});
-      progressBar.style.width=Math.round(((i+1)/items.length)*92)+'%';
-      showStatus('Merging… '+(i+1)+' of '+items.length+' files done.','info');
+      progressBar.style.width=Math.round(((i+1)/snapshot.length)*92)+'%';
+      showStatus('Merging… '+(i+1)+' of '+snapshot.length+' files done.','info');
       await new Promise(function(r){setTimeout(r,30);});
     }
     var mergedBytes=await out.save();
     progressBar.style.width='100%';
-    var name=(outputName.value||'').trim().replace(/[\\/:*?"<>|]/g,'-');
+    var name=(outputNameSnapshot||'').trim().replace(/[\\/:*?"<>|]/g,'-');
     if(!name)name='merged.pdf';
     if(!/\.pdf$/i.test(name))name+='.pdf';
     if(downloadUrl)URL.revokeObjectURL(downloadUrl);
     downloadUrl=URL.createObjectURL(new Blob([mergedBytes],{type:'application/pdf'}));
     downloadLink.href=downloadUrl;downloadLink.download=name;
-    downloadLink.innerHTML='<i class="fas fa-download"></i> Download '+name.replace(/</g,'&lt;');
+    downloadLink.textContent='';
+    var dlIcon=document.createElement('i');dlIcon.className='fas fa-download';downloadLink.appendChild(dlIcon);
+    downloadLink.appendChild(document.createTextNode(' Download '+name));
     downloadWrap.classList.add('show');
     showStatus('Done — '+out.getPageCount()+' page(s) merged into '+name+' ('+fmtSize(mergedBytes.length)+'). Press the download button to save it.','success');
   }catch(e){
     showStatus(e.message||'Something went wrong while merging. Please check your files and try again.','error');
   }finally{
-    merging=false;mergeBtn.disabled=false;
+    merging=false;mergeBtn.disabled=false;clearBtn.disabled=false;fileInput.disabled=false;outputName.disabled=false;
+    dropzone.removeAttribute('aria-disabled');render();
     setTimeout(function(){progressWrap.style.display='none';progressBar.style.width='0';},900);
   }
 });

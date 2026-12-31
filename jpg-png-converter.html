@@ -270,11 +270,19 @@ function setFormat(fmt,fromUser){outputFormat=fmt;if(fromUser)userChoseFormat=tr
  fmtPng.classList.toggle('active',fmt==='png');fmtJpg.classList.toggle('active',fmt==='jpg');
  qualityRow.classList.toggle('hidden',fmt!=='jpg');bgRow.classList.toggle('hidden',fmt!=='jpg');
  fmtHint.textContent=fmt==='png'?'PNG keeps transparency and exact pixels, but files are often larger.':'JPG keeps photo files small; transparency is filled with the background colour.';}
-fmtPng.addEventListener('click',function(){setFormat('png',true);});
-fmtJpg.addEventListener('click',function(){setFormat('jpg',true);});
-quality.addEventListener('input',function(){qualityVal.textContent=quality.value+'%';});
-bgColour.addEventListener('input',function(){bgVal.textContent=bgColour.value;});
-scale.addEventListener('input',function(){scaleVal.textContent=scale.value+'%';updatePlanned();});
+function invalidateResults(reason){
+ var had=false;
+ items.forEach(function(i){if(i.resultUrl){URL.revokeObjectURL(i.resultUrl);i.resultUrl=null;i.resultName=null;i.resultSize=0;had=true;}});
+ if(!had)return;
+ status.textContent='Settings changed ('+reason+') — previous results were cleared so you do not download a stale file. Press Convert again.';
+ progressWrap.classList.remove('hidden');
+ render();
+}
+fmtPng.addEventListener('click',function(){if(outputFormat!=='png'){setFormat('png',true);invalidateResults('format');}});
+fmtJpg.addEventListener('click',function(){if(outputFormat!=='jpg'){setFormat('jpg',true);invalidateResults('format');}});
+quality.addEventListener('input',function(){qualityVal.textContent=quality.value+'%';invalidateResults('quality');});
+bgColour.addEventListener('input',function(){bgVal.textContent=bgColour.value;invalidateResults('background colour');});
+scale.addEventListener('input',function(){scaleVal.textContent=scale.value+'%';updatePlanned();invalidateResults('scale');});
 dropzone.addEventListener('click',function(){fileInput.click();});
 dropzone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
 addMoreBtn.addEventListener('click',function(){fileInput.click();});
@@ -299,7 +307,7 @@ function addFiles(fileArray){
   img.src=item.url;
  });
  if(firstValid&&!userChoseFormat&&items.filter(function(i){return i.format;}).length===files.filter(function(f){return detectFormat(f);}).length){
-  setFormat(firstValid.format==='PNG'?'jpg':'png',false);
+  setFormat(firstValid.format==='PNG'?'jpg':'png',false);invalidateResults('format');
  }
  render();
 }
@@ -330,7 +338,8 @@ function render(){
    var fill=document.createElement('span');if(change>0)fill.className='bigger';
    bar.appendChild(fill);res.appendChild(bar);
    var dl=document.createElement('a');dl.className='dl';dl.href=item.resultUrl;dl.download=item.resultName;
-   dl.innerHTML='<i class="fas fa-download"></i> Download '+item.resultName;
+   var dlIcon=document.createElement('i');dlIcon.className='fas fa-download';dl.appendChild(dlIcon);
+   dl.appendChild(document.createTextNode(' Download '+item.resultName));
    res.appendChild(dl);main.appendChild(res);
    requestAnimationFrame(function(){fill.style.width=Math.min(100,item.resultSize/Math.max(item.file.size,item.resultSize)*100)+'%';animateNumber(res.querySelector('.change-num'));});
   }

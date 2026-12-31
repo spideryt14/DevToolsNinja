@@ -526,7 +526,8 @@
                     
                     // Create logo image with error handling
                     const logoImg = document.createElement('img');
-                    logoImg.src = '/favicon.png                    logoImg.alt = 'DevToolsNinja Logo';
+                    logoImg.src = '/favicon.png';
+                    logoImg.alt = 'DevToolsNinja Logo';
                     logoImg.onerror = function() {
                         logoDiv.style.display = 'none';
                     };

@@ -160,7 +160,7 @@ footer{margin-top:30px;text-align:center;color:var(--dark);font-size:14px;opacit
 </ol>
 <h2>Word counter FAQs</h2>
 <h3>How are words and characters counted?</h3>
-<p>Words are groups of characters separated by spaces or line breaks. Characters are shown both including spaces and with spaces removed, so you can check limits that count either way. Paragraphs are blocks of text separated by a blank line.</p>
+<p>Words are groups of letters and numbers (in any language, including Bengali), so emoji and punctuation on their own are not counted as words. Characters are shown both including spaces and with spaces removed, so you can check limits that count either way. Paragraphs are blocks of text separated by a blank line.</p>
 <h3>How are reading time, speaking time and readability estimated?</h3>
 <p>Reading time assumes about 200 words per minute and speaking time about 150 words per minute, and the page estimate assumes about 500 words per page. The Flesch reading-ease score is worked out from your average sentence length and syllables per word; higher scores mean easier reading. All of these are estimates.</p>
 <h3>Is my text uploaded or stored?</h3>
@@ -254,22 +254,25 @@ if(reduced){fill.style.width=width+'%';}else{requestAnimationFrame(function(){re
 function update(){
 var text=input.value;
 var trimmed=text.trim();
-var words=trimmed?trimmed.split(/\s+/).length:0;
+/* Unicode-aware tokens: letters, combining marks (e.g. Bengali vowel signs)
+   and numbers in any script. Emoji/punctuation alone are not words. */
+var tokens=text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:['\u2019][\p{L}\p{M}\p{N}]+)*/gu)||[];
+var words=tokens.length;
 var sentences=(text.match(/[.!?]+(?=\s|$)/g)||[]).length;
 if(words>0&&sentences===0)sentences=1;
 var paragraphs=trimmed?trimmed.split(/\n\s*\n/).filter(function(p){return p.trim();}).length:0;
 var lines=trimmed?text.replace(/\n+$/,'').split('\n').length:0;
-var tokens=text.toLowerCase().match(/[a-z0-9]+(?:'[a-z0-9]+)?/g)||[];
-var unique={};
+var unique=Object.create(null);
 var totalLetters=0;
 var longest='';
 var syllableTotal=0;
 tokens.forEach(function(word){
 unique[word]=1;
-var clean=word.replace(/'/g,'');
-totalLetters+=clean.length;
-if(clean.length>longest.length)longest=clean;
-syllableTotal+=syllables(clean);
+var clean=word.replace(/['\u2019]/g,'');
+var cleanLen=[...clean].length;
+totalLetters+=cleanLen;
+if(cleanLen>[...longest].length)longest=clean;
+syllableTotal+=syllables(clean)||1;
 });
 animateNumber('wordCount',words,0);
 animateNumber('charCount',text.length,0);
@@ -294,11 +297,11 @@ bar.style.width=Math.min(percent,100)+'%';
 bar.className=percent>100?'over':'';
 bar.id='limitBar';
 document.getElementById('limitText').textContent=text.length+' / '+limit+' characters ('+Math.round(percent)+'%)'+(percent>100?' - over the limit by '+(text.length-limit)+' characters':'');
-var counts={};
+var counts=Object.create(null);
 tokens.forEach(function(word){if(!stopWords[word])counts[word]=(counts[word]||0)+1;});
 var top=Object.keys(counts).map(function(word){return[word,counts[word]];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,10);
 renderDensity('keywordList','keywordEmpty',top,words);
-var phraseCounts={};
+var phraseCounts=Object.create(null);
 for(var i=0;i<tokens.length-1;i++){
 if(stopWords[tokens[i]]||stopWords[tokens[i+1]])continue;
 var phrase=tokens[i]+' '+tokens[i+1];

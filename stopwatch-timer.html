@@ -276,7 +276,7 @@ $('dlTxt').addEventListener('click',function(){if(!sw.laps.length){showMsg('No l
 /* Countdown timer */
 var CIRC=2*Math.PI*100;
 var ring=$('ringFg');ring.style.strokeDasharray=String(CIRC);ring.style.strokeDashoffset='0';
-var tm={total:300000,remaining:300000,running:false,endAt:0,raf:0,started:false,phase:'custom',nextPhase:'work',pomodoros:0};
+var tm={total:300000,remaining:300000,running:false,endAt:0,raf:0,started:false,phase:'custom',nextPhase:'work',pomodoros:0,finished:false};
 var audioCtx=null,alarmTimer=0;
 function readInputs(){
  var raw=[$('tmH').value,$('tmM').value,$('tmS').value];
@@ -307,7 +307,7 @@ function applyInputs(){
 ['tmH','tmM','tmS'].forEach(function(id){$(id).addEventListener('input',function(){if(!tm.started)applyInputs()})});
 document.querySelectorAll('.chip').forEach(function(chip){
  chip.addEventListener('click',function(){
-  stopAlarm();tm.running=false;cancelAnimationFrame(tm.raf);tm.started=false;tm.phase='custom';
+  stopAlarm();tm.running=false;cancelAnimationFrame(tm.raf);tm.started=false;tm.phase='custom';tm.finished=false;
   tm.total=Number(chip.getAttribute('data-min'))*60000;tm.remaining=tm.total;
   setInputs(tm.total);$('tmError').textContent='';$('tmStart').textContent='Start';
   $('endsAt').textContent='Set a duration and press Start.';tmRender();
@@ -326,6 +326,8 @@ function stopAlarm(){clearInterval(alarmTimer);alarmTimer=0;$('displayArea').cla
 $('stopAlarm').addEventListener('click',stopAlarm);
 $('soundToggle').addEventListener('change',function(){if(!this.checked){clearInterval(alarmTimer);alarmTimer=0;showMsg('Alarm sound muted.')}else showMsg('Alarm sound on.')});
 function tmFinish(){
+ if(tm.finished)return; /* a second tick loop must not recount a pomodoro or duplicate history */
+ tm.finished=true;cancelAnimationFrame(tm.raf);
  tm.remaining=0;tm.running=false;tm.started=false;$('tmStart').textContent='Start';tmRender();
  addHistory({type:'tm',label:'Countdown finished ('+fmt(tm.total)+')',value:tm.total});
  if(tm.phase==='work'){tm.pomodoros++;tm.nextPhase='break';$('pomoCount').textContent='Completed pomodoros: '+tm.pomodoros;$('pomoPhase').textContent='Work session done — take a 5 min break.';$('pomoBtn').textContent='Start 5 min break';showMsg('Pomodoro complete. Time for a break!')}
@@ -347,12 +349,12 @@ function tmToggle(){
   $('tmError').textContent='';tm.total=r.total;tm.remaining=r.total;
  }
  if(tm.remaining<=0){$('tmError').textContent='Please set a duration longer than zero.';return}
- tm.started=true;tm.running=true;tm.endAt=performance.now()+tm.remaining;
- $('tmStart').textContent='Pause';tmTick();
+ tm.started=true;tm.running=true;tm.finished=false;tm.endAt=performance.now()+tm.remaining;
+ $('tmStart').textContent='Pause';cancelAnimationFrame(tm.raf);tmTick();
 }
 $('tmStart').addEventListener('click',tmToggle);
 function tmReset(){
- stopAlarm();tm.running=false;cancelAnimationFrame(tm.raf);tm.started=false;tm.phase='custom';
+ stopAlarm();tm.running=false;cancelAnimationFrame(tm.raf);tm.started=false;tm.phase='custom';tm.finished=false;
  var r=readInputs();
  if(!r.error){tm.total=r.total;$('tmError').textContent=''}
  tm.remaining=tm.total;$('tmStart').textContent='Start';
@@ -376,9 +378,23 @@ function adjust(delta){
 $('plusMin').addEventListener('click',function(){adjust(60000)});
 $('minusMin').addEventListener('click',function(){adjust(-60000)});
 $('pomoBtn').addEventListener('click',function(){
+ /* Re-pressing while a Pomodoro/break is running must not restart it or
+    start a second tick loop (which double-counted pomodoros/history). */
+ if(tm.running&&(tm.phase==='work'||tm.phase==='break')){
+  showMsg((tm.phase==='work'?'Pomodoro':'Break')+' already running — '+fmt(tm.remaining)+' left. Pause or reset it first if you want to start again.');
+  return;
+ }
  stopAlarm();ensureAudio();
+ /* Paused mid-Pomodoro: resume the same session instead of resetting it. */
+ if(tm.started&&(tm.phase==='work'||tm.phase==='break')&&tm.remaining>0){
+  tm.running=true;tm.finished=false;tm.endAt=performance.now()+tm.remaining;
+  $('tmStart').textContent='Pause';cancelAnimationFrame(tm.raf);tmTick();
+  showMsg((tm.phase==='work'?'Pomodoro':'Break')+' resumed — '+fmt(tm.remaining)+' left.');
+  return;
+ }
  var work=tm.nextPhase==='work';
- tm.phase=work?'work':'break';tm.total=(work?25:5)*60000;tm.remaining=tm.total;tm.started=true;tm.running=true;
+ cancelAnimationFrame(tm.raf);
+ tm.phase=work?'work':'break';tm.total=(work?25:5)*60000;tm.remaining=tm.total;tm.started=true;tm.running=true;tm.finished=false;
  setInputs(tm.total);$('tmError').textContent='';
  $('pomoPhase').textContent=work?'Pomodoro work session running (25 min).':'Break running (5 min).';
  $('tmStart').textContent='Pause';tm.endAt=performance.now()+tm.remaining;tmTick();
@@ -395,7 +411,7 @@ $('fullBtn').addEventListener('click',function(){
 function restoreHistory(i){
  var en=history[i];if(!en)return;
  if(en.type==='sw'){setMode('sw');sw.running=false;cancelAnimationFrame(sw.raf);sw.elapsed=en.value;sw.laps=(en.laps||[]).slice();$('swStart').textContent='Resume';$('swStatus').textContent='Restored from session history.';swRender();renderLaps()}
- else{setMode('tm');stopAlarm();tm.running=false;cancelAnimationFrame(tm.raf);tm.started=false;tm.total=en.value;tm.remaining=en.value;setInputs(en.value);$('tmStart').textContent='Start';tmRender()}
+ else{setMode('tm');stopAlarm();tm.running=false;cancelAnimationFrame(tm.raf);tm.started=false;tm.finished=false;tm.total=en.value;tm.remaining=en.value;setInputs(en.value);$('tmStart').textContent='Start';tmRender()}
  showMsg('Restored: '+en.label);
 }
 document.addEventListener('keydown',function(e){

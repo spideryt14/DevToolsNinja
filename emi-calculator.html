@@ -346,7 +346,7 @@
         <div class="input-group">
             <label for="tenure">Loan Tenure</label>
             <div style="display: flex; gap: 10px;">
-                <input type="number" id="tenureValueInput" placeholder="e.g., 12" style="flex-grow: 1;">
+                <input type="number" id="tenureValueInput" placeholder="e.g., 12" min="1" max="360" style="flex-grow: 1;">
                 <select id="tenureType" style="width: 100px;">
                     <option value="months">Months</option>
                     <option value="years">Years</option>
@@ -433,20 +433,26 @@
             updateTenureDisplay();
         }
 
+        function tenureMax() {
+            return tenureTypeInput.value === "years" ? 30 : 360; // 30 years max
+        }
+        function clampTenure(value) {
+            if (isNaN(value)) return NaN;
+            return Math.min(Math.max(value, 1), tenureMax());
+        }
         function updateTenureRangeAndDisplay(typeChanged = false) {
-            let tenureVal = parseInt(tenureValueInput.value || 1);
-            const tenureType = tenureTypeInput.value;
-
-            if (tenureType === "years") {
-                tenureRange.max = 30; // Max 30 years
-                if(typeChanged) tenureVal = Math.min(tenureVal, 30); // Adjust if switching from large month value
-            } else { // months
-                tenureRange.max = 360; // Max 30 years * 12 months
-                if(typeChanged) tenureVal = Math.min(tenureVal, 360);
-            }
-             if(typeChanged || parseInt(tenureRange.value) !== tenureVal){
-                tenureRange.value = tenureVal;
-            }
+            const max = tenureMax();
+            tenureRange.max = max;
+            tenureValueInput.max = max;
+            let tenureVal = parseInt(tenureValueInput.value);
+            if (isNaN(tenureVal)) { updateTenureDisplay(); return; }
+            // Always clamp (not only on type change) and write the clamped
+            // value back, so the input, slider, label and calculation can
+            // never disagree (e.g. 500 months shown as 360 but calculated
+            // as 500).
+            const clamped = clampTenure(tenureVal);
+            if (clamped !== tenureVal) tenureValueInput.value = clamped;
+            tenureRange.value = clamped;
             updateTenureDisplay();
         }
 
@@ -456,7 +462,7 @@
         }
 
         function updateTenureDisplay() {
-            const tenureVal = parseInt(tenureRange.value);
+            const tenureVal = clampTenure(parseInt(tenureRange.value));
             const tenureType = tenureTypeInput.value;
             if (tenureType === "years") {
                 tenureDisplayValue.textContent = `${tenureVal} Year${tenureVal > 1 ? 's' : ''}`;
@@ -476,8 +482,8 @@
             } else if (isNaN(interestRate) || interestRate <= 0 || interestRate > 100) {
                 errorMessageDiv.textContent = 'Please enter a valid interest rate (1-100%).';
                 isValid = false;
-            } else if (isNaN(tenureInMonths) || tenureInMonths <= 0) {
-                errorMessageDiv.textContent = 'Please enter a valid loan tenure.';
+            } else if (isNaN(tenureInMonths) || tenureInMonths <= 0 || tenureInMonths > 360) {
+                errorMessageDiv.textContent = 'Please enter a valid loan tenure (maximum 30 years / 360 months).';
                 isValid = false;
             }
 
@@ -488,6 +494,7 @@
         }
 
         function calculateEMI() {
+            updateTenureRangeAndDisplay(); // clamp + sync input/slider/label first
             const principal = parseFloat(principalInput.value);
             const annualInterestRate = parseFloat(interestRateInput.value);
             let tenure = parseInt(tenureValueInput.value);
@@ -542,6 +549,7 @@
 <ul><li><a href="percentage-calculator.html">Calculate percentages online</a></li><li><a href="age-calculator.html">Calculate your age online</a></li><li><a href="bmi-calculator.html">Calculate your BMI online</a></li><li><a href="amr-unit-converter.html">Convert units online</a></li></ul>
 <p>Browse all <a href="code-tools.html">free calculator and utility tools</a> or return to the <a href="index.html">DevTools Ninja homepage</a>.</p>
 </section>
+<footer style="text-align:center;padding:10px 0 24px;color:#333;font-family:Arial,sans-serif">© 2026 DevTools Ninja. All rights reserved.</footer>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EMI Calculator","url":"https://devtoolsninja.shop/emi-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </body>
 </html>

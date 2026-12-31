@@ -373,13 +373,19 @@
             const height = parseFloat(document.getElementById('height').value) / 100; // convert to meters
             const weight = parseFloat(document.getElementById('weight').value);
             
-            if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+            if (!isFinite(height) || !isFinite(weight) || height <= 0 || weight <= 0) {
                 alert('Please enter valid height and weight values');
                 return;
             }
             
             const bmi = weight / (height * height);
-            const roundedBMI = bmi.toFixed(1);
+            if (!isFinite(bmi)) {
+                alert('Please enter valid height and weight values');
+                return;
+            }
+            // Classify on the unrounded BMI; show 2 decimals so a value like
+            // 18.49 (Underweight) is not displayed as 18.5 next to that label.
+            const roundedBMI = bmi.toFixed(2);
             
             document.getElementById('bmi-value').textContent = `Your BMI: ${roundedBMI}`;
             

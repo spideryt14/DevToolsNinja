@@ -270,10 +270,10 @@ footer a:hover{color:var(--accent-color)}
 <li><a href="privacy.html">Privacy Policy</a></li>
 </ul>
 <div class="social">
-<a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
-<a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-<a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-<a href="#" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+<i class="fab fa-facebook" aria-hidden="true"></i>
+<i class="fab fa-instagram" aria-hidden="true"></i>
+<i class="fab fa-linkedin" aria-hidden="true"></i>
+<i class="fab fa-github" aria-hidden="true"></i>
 </div>
 <p>&copy; 2026 DevTools Ninja. All rights reserved.</p>
 </div>
@@ -284,7 +284,7 @@ footer a:hover{color:var(--accent-color)}
 var MAX_SIDE=10000,MAX_PIXELS=80000000;
 var $=function(id){return document.getElementById(id)};
 var drop=$('drop'),fileInput=$('fileInput'),fileList=$('fileList'),msg=$('msg');
-var items=[],selectedId=null,nextId=1,mode='px',estimateToken=0;
+var items=[],selectedId=null,nextId=1,mode='px',estimateToken=0,lockAnchor='width';
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
 function showMsg(text,type){msg.textContent=text;msg.className='msg '+(type||'info')}
@@ -292,7 +292,15 @@ function clearMsg(){msg.textContent='';msg.className='msg'}
 function selected(){for(var i=0;i<items.length;i++)if(items[i].id===selectedId)return items[i];return items[0]||null}
 function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
 function capDims(w,h){var capped=false;w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));if(w>MAX_SIDE||h>MAX_SIDE){var s=MAX_SIDE/Math.max(w,h);w=Math.max(1,Math.round(w*s));h=Math.max(1,Math.round(h*s));capped=true}if(w*h>MAX_PIXELS){var s2=Math.sqrt(MAX_PIXELS/(w*h));w=Math.max(1,Math.floor(w*s2));h=Math.max(1,Math.floor(h*s2));capped=true}return{w:w,h:h,capped:capped}}
-function targetDims(item){if(mode==='pct'){var p=clamp(parseFloat($('pctNum').value)||100,1,400);return capDims(item.w*p/100,item.h*p/100)}return capDims(parseFloat($('width').value)||item.w,parseFloat($('height').value)||item.h)}
+function targetDims(item){if(mode==='pct'){var p=clamp(parseFloat($('pctNum').value)||100,1,400);return capDims(item.w*p/100,item.h*p/100)}
+/* Aspect lock in a batch: the dimension the user last edited is the anchor,
+   and the other side is derived from THIS image's own ratio — not the
+   selected/first image's ratio. */
+if($('lock').checked){var aw=parseFloat($('width').value),ah=parseFloat($('height').value);
+ if(lockAnchor==='height'&&ah>0)return capDims(ah*item.w/item.h,ah);
+ if(aw>0)return capDims(aw,aw*item.h/item.w);
+ if(ah>0)return capDims(ah*item.w/item.h,ah);}
+return capDims(parseFloat($('width').value)||item.w,parseFloat($('height').value)||item.h)}
 function outMime(item){var f=$('format').value;if(f!=='original')return f;if(item.file.type==='image/jpeg'||item.file.type==='image/png'||item.file.type==='image/webp')return item.file.type;return 'image/png'}
 function extFor(mime){return mime==='image/jpeg'?'jpg':mime==='image/webp'?'webp':'png'}
 function animateNum(el,to,suffix){if(reduced){el.textContent=Math.round(to)+suffix;return}var from=parseFloat(el.dataset.val||'0'),start=null;el.dataset.val=to;function step(t){if(!start)start=t;var p=Math.min(1,(t-start)/450);el.textContent=Math.round(from+(to-from)*p)+suffix;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
@@ -316,8 +324,8 @@ drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files)});
 $('clearBtn').addEventListener('click',function(){items.forEach(function(it){URL.revokeObjectURL(it.url);if(it.result)URL.revokeObjectURL(it.result.url)});items=[];selectedId=null;clearResults();renderList();updatePreview();clearMsg()});
 $('modePx').addEventListener('click',function(){setMode('px')});
 $('modePct').addEventListener('click',function(){setMode('pct')});
-$('width').addEventListener('input',function(){var item=selected();if($('lock').checked&&item&&parseFloat($('width').value)>0)$('height').value=Math.max(1,Math.round(parseFloat($('width').value)*item.h/item.w));onSettings()});
-$('height').addEventListener('input',function(){var item=selected();if($('lock').checked&&item&&parseFloat($('height').value)>0)$('width').value=Math.max(1,Math.round(parseFloat($('height').value)*item.w/item.h));onSettings()});
+$('width').addEventListener('input',function(){lockAnchor='width';var item=selected();if($('lock').checked&&item&&parseFloat($('width').value)>0)$('height').value=Math.max(1,Math.round(parseFloat($('width').value)*item.h/item.w));onSettings()});
+$('height').addEventListener('input',function(){lockAnchor='height';var item=selected();if($('lock').checked&&item&&parseFloat($('height').value)>0)$('width').value=Math.max(1,Math.round(parseFloat($('height').value)*item.w/item.h));onSettings()});
 $('lock').addEventListener('change',onSettings);
 $('pctRange').addEventListener('input',function(){$('pctNum').value=$('pctRange').value;$('pctLabel').textContent=$('pctRange').value;onSettings()});
 $('pctNum').addEventListener('input',function(){var v=clamp(parseFloat($('pctNum').value)||1,1,400);$('pctRange').value=v;$('pctLabel').textContent=v;onSettings()});

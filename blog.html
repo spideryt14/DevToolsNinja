@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="/favicon.png">
     <title>DevToolsNinja Blog</title>
+    <meta name="description" content="Tips, tutorials and updates about DevToolsNinja free online tools — QR codes, calculators, image, PDF and text tools explained step by step.">
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -155,12 +156,12 @@
       const posts = await res.json();
       const container = document.getElementById('blog-container');
       container.innerHTML = '';
-      const slugs={'How to Create a QR Code for Your Business':'how-to-create-qr-code-for-your-business','BMI Calculator: What Your Result Really Means':'what-is-bmi-and-how-to-calculate-it','EMI Calculator: Plan Your Loan Before You Borrow':'how-to-calculate-emi-for-a-loan','Word Counter: Count Words, Characters and Reading Time Online':'word-counter-why-counting-words-matters','Image Compressor: Shrink JPG, PNG and WebP Photos Without Uploading Them':'how-to-compress-images-without-losing-quality','How to Resize Images Online for Free (Exact Pixels or Percentage)':'how-to-resize-images-for-social-media','How to Convert JPG to PNG (and PNG to JPG) Free in Your Browser':'jpg-vs-png-when-to-use-each-format','How to Convert PDF Pages to JPG Images Free in Your Browser':'how-to-convert-pdf-to-jpg-images','Password Generator: Create Strong Random Passwords Free in Your Browser':'how-to-create-a-strong-password'}; posts.reverse().forEach(post => { const slug=slugs[post.title]||post.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); const url='blog/'+slug+'.html';
+      const slugs={'How to Create a QR Code for Your Business':'how-to-create-qr-code-for-your-business','BMI Calculator: What Your Result Really Means':'what-is-bmi-and-how-to-calculate-it','EMI Calculator: Plan Your Loan Before You Borrow':'how-to-calculate-emi-for-a-loan','Word Counter: Count Words, Characters and Reading Time Online':'word-counter-why-counting-words-matters','Image Compressor: Shrink JPG, PNG and WebP Photos Without Uploading Them':'how-to-compress-images-without-losing-quality','How to Resize Images Online for Free (Exact Pixels or Percentage)':'how-to-resize-images-for-social-media','How to Convert JPG to PNG (and PNG to JPG) Free in Your Browser':'jpg-vs-png-when-to-use-each-format','How to Convert PDF Pages to JPG Images Free in Your Browser':'how-to-convert-pdf-to-jpg-images','Password Generator: Create Strong Random Passwords Free in Your Browser':'how-to-create-a-strong-password','How to Convert Images to PDF on Your Phone':'how-to-convert-images-to-pdf-on-your-phone','How to Change Text Case Online: Upper, Title, camelCase & More':'how-to-change-text-case-online','How to Calculate Your Age in Days Online':'how-to-calculate-age-in-days','How to Calculate Discount Percentage and Sale Price Online':'how-to-calculate-discount-percentage','How to Generate Lorem Ipsum Placeholder Text Online':'how-to-generate-lorem-ipsum-placeholder-text','How to Pick Colors and Convert HEX to RGB Online':'how-to-pick-colors-and-convert-hex-to-rgb','How to Download YouTube Video Thumbnails in HD':'how-to-download-youtube-video-thumbnails','How to Create a WhatsApp Chat Link (wa.me) with a Pre-filled Message':'how-to-create-whatsapp-chat-link','How to Use an Online Stopwatch and Timer with Laps and Pomodoro':'how-to-use-online-stopwatch-and-timer'}; const excerptOf=(html)=>{const d=document.createElement('div');d.innerHTML=html||'';const t=(d.textContent||'').replace(/\s+/g,' ').trim();const cut=t.length>180?t.slice(0,180).replace(/\s+\S*$/,'')+'\u2026':t;return cut.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}; posts.reverse().forEach(post => { const slug=slugs[post.title]||post.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); const url='blog/'+slug+'.html';
         container.innerHTML += `
           <div class="blog-card">
             <div class="blog-content">
               <h3 class="blog-title"><a href="${url}">${post.title}</a></h3>
-              <p class="blog-excerpt">${post.content}</p><p><a href="${url}">Read more</a></p>
+              <p class="blog-excerpt">${excerptOf(post.content)}</p><p><a href="${url}">Read more</a></p>
               <div class="author-info">
                 <div>
                   <div class="author-name">${post.author}</div>

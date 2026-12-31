@@ -130,9 +130,10 @@ else if(!Number.isInteger(qty)||qty<1||qty>10000)err='Quantity must be a whole n
 else if(!isFinite(discount)||discount<0||discount>100)err='Please enter a discount between 0% and 100%.';
 if(err){el('error').textContent=err;el('error').style.display='block';return null}
 el('error').style.display='none';
-var subtotal=amount*qty,discountAmt=subtotal*discount/100,after=subtotal-discountAmt,net,tax,gross,formula;
-if(mode==='add'){net=after;tax=roundTo(net*rate/100,dec);gross=net+tax;formula='Net '+fmt(net,dec,sym)+' + tax ('+fmt(net,dec,sym)+' × '+rate+'% = '+fmt(tax,dec,sym)+') = gross '+fmt(gross,dec,sym)+'.'}
-else{gross=after;tax=roundTo(gross-gross/(1+rate/100),dec);net=gross-tax;formula='Gross '+fmt(gross,dec,sym)+' ÷ (1 + '+rate+'%) = net '+fmt(net,dec,sym)+'; tax contained = '+fmt(gross,dec,sym)+' − '+fmt(net,dec,sym)+' = '+fmt(tax,dec,sym)+'.'}
+var subtotal=roundTo(amount*qty,dec),discountAmt=roundTo(subtotal*discount/100,dec),after=roundTo(subtotal-discountAmt,dec),net,tax,gross,formula;
+if(!isFinite(subtotal)||!isFinite(discountAmt)||!isFinite(after)){el('error').textContent='Those numbers are too large to calculate — please use smaller values.';el('error').style.display='block';return null}
+if(mode==='add'){net=after;tax=roundTo(net*rate/100,dec);gross=roundTo(net+tax,dec);formula='Net '+fmt(net,dec,sym)+' + tax ('+fmt(net,dec,sym)+' × '+rate+'% = '+fmt(tax,dec,sym)+') = gross '+fmt(gross,dec,sym)+'.'}
+else{gross=after;tax=roundTo(gross-gross/(1+rate/100),dec);net=roundTo(gross-tax,dec);formula='Gross '+fmt(gross,dec,sym)+' ÷ (1 + '+rate+'%) = net '+fmt(net,dec,sym)+'; tax contained = '+fmt(gross,dec,sym)+' − '+fmt(net,dec,sym)+' = '+fmt(tax,dec,sym)+'.'}
 var cgst=roundTo(tax/2,dec),sgst=roundTo(tax-cgst,dec);
 last={mode:mode,amount:amount,quantity:qty,discount:discount,rate:rate,currency:sym,decimals:dec,split:el('split').checked,subtotal:subtotal,discountAmt:discountAmt,net:net,tax:tax,gross:gross,cgst:cgst,sgst:sgst};
 animate('netOut',net,dec,sym,'net');animate('taxOut',tax,dec,sym,'tax');animate('grossOut',gross,dec,sym,'gross');

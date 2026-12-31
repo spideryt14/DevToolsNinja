@@ -295,7 +295,7 @@
     </div>
     
     <footer>
-        © 2023 Percentage Calculator. All rights reserved.
+        © 2026 Percentage Calculator. All rights reserved.
     </footer>
     
     <script>
@@ -329,7 +329,7 @@
                     const input = group.querySelector('input');
                     const error = group.querySelector('.error');
                     
-                    if (!input.value || isNaN(input.value)) {
+                    if (!input.value || isNaN(input.value) || !isFinite(parseFloat(input.value))) {
                         group.classList.add('error');
                         isValid = false;
                     } else {
@@ -341,6 +341,11 @@
                     const value = parseFloat(valueInput.value);
                     const percentage = parseFloat(percentageInput.value);
                     const result = (value * percentage) / 100;
+                    if (!isFinite(result)) {
+                        resultValue.textContent = 'Result is too large to calculate — please use smaller numbers.';
+                        resultDiv.classList.add('show');
+                        return;
+                    }
                     
                     // Animate the result display
                     resultValue.textContent = result.toFixed(2);
