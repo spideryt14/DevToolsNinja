@@ -687,3 +687,12 @@
     </script>
 </body>
 </html>
+
+<style>/* Make the whole tool card clickable (stretched link) */
+.tool-card{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tool-card .tool-btn{position:static!important;overflow:visible}
+.tool-card .tool-btn::before{content:none}
+.tool-card .tool-btn::after{content:"";position:absolute;inset:0;z-index:1}
+.tool-card a:not(.tool-btn),.tool-card button,.tool-card input,.tool-card select,.tool-card textarea{position:relative!important;z-index:2}
+.tool-card:focus-within{outline:3px solid #2563eb;outline-offset:2px}
+</style>
