@@ -695,3 +695,6 @@
 .tool-card a:not(.tool-btn),.tool-card button,.tool-card input,.tool-card select,.tool-card textarea{position:relative!important;z-index:2}
 .tool-card:focus-within{outline:3px solid #2563eb;outline-offset:2px}
 </style>
+<script>/* Make the whole tool card clickable */
+document.querySelectorAll('.tool-card').forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('a,button,input,select,textarea,label'))return;if(window.getSelection&&String(window.getSelection()))return;var link=card.querySelector('a.tool-btn[href]')||card.querySelector('a[href]');if(!link)return;if(e.ctrlKey||e.metaKey){window.open(link.href,'_blank')}else{window.location.href=link.href}})});
+</script>
