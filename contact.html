@@ -352,17 +352,17 @@
             btn.disabled = true;
             btnText.textContent = 'Sending...';
             try {
-                const res = await fetch('https://formsubmit.co/ajax/akibmahmud870@gmail.com', {
+                const res = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
+                    body: JSON.stringify({                        access_key: 'ae569a45-ce86-473c-a437-abb090b0d666',
                         name: document.getElementById('name').value.trim(),
                         email: document.getElementById('email').value.trim(),
-                        _subject: document.getElementById('subject').value.trim(),
+                        subject: document.getElementById('subject').value.trim(),
                         message: document.getElementById('message').value.trim(),
-                        _honey: document.getElementById('honey').value,
-                        _captcha: 'false',
-                        _template: 'table'
+                        botcheck: document.getElementById('honey').value !== ''
+                        
+                        
                     })
                 });
                 const data = await res.json().catch(() => ({}));
