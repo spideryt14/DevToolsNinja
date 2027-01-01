@@ -73,8 +73,7 @@ function addMonthsClamped(dt,n){var y=dt.getUTCFullYear(),m=dt.getUTCMonth()+n;y
 function breakdown(dob,target){var years=target.getUTCFullYear()-dob.getUTCFullYear();if(anniversary(dob,dob.getUTCFullYear()+years)>target)years--;var base=anniversary(dob,dob.getUTCFullYear()+years);var months=(target.getUTCFullYear()-base.getUTCFullYear())*12+(target.getUTCMonth()-base.getUTCMonth());if(addMonthsClamped(base,months)>target)months--;if(months>11)months=11;var days=Math.round((target-addMonthsClamped(base,months))/DAY);return{years:years,months:months,days:days}}
 function showError(id,msg){var e=$(id);e.textContent=msg;e.classList.add('show')}
 function hideError(id){$(id).classList.remove('show')}
-function animateCount(el,value){if(reduced){el.textContent=num(value);return}var start=null;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=num(Math.round(value*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
-function saveHistory(){try{sessionStorage.setItem('ageInDaysHistory',JSON.stringify(history))}catch(e){}}
+function animateCount(el,value){el.textContent=num(value)}
 function renderHistory(){var box=$('historyList');box.innerHTML='';if(!history.length){box.innerHTML='<p>No calculations yet this session.</p>';return}history.forEach(function(h,i){var row=document.createElement('div');row.className='history-item';var t=document.createElement('span');t.textContent=h.label;var b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Restore';b.addEventListener('click',function(){$('dob').value=h.dob;$('target').value=h.target;calculate(false)});row.appendChild(t);row.appendChild(b);box.appendChild(row)})}
 function calculate(record){
  hideError('error');$('copyMsg').textContent='';

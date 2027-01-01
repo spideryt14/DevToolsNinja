@@ -462,8 +462,8 @@
   gtag('js', new Date());
   gtag('config', 'G-0X3TVNWLPT');
 </script>
-</head>
-<body>
+<style id="dtn-chrome-css">.dtn-site-nav{position:relative;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 5%;background:#fff;border-bottom:1px solid #e5e7eb;font-family:system-ui,sans-serif;width:100%;box-sizing:border-box}.dtn-site-nav .dtn-brand{display:inline-flex;align-items:center;gap:9px;color:#0f172a;font-weight:800;text-decoration:none}.dtn-site-nav .dtn-brand img{width:34px;height:34px;border-radius:8px}.dtn-site-nav .dtn-links{display:flex;gap:18px;flex-wrap:wrap}.dtn-site-nav .dtn-links a{color:#334155;font-weight:600;text-decoration:none}.dtn-site-footer{padding:26px 5%;background:#0f172a;color:#cbd5e1;text-align:center;font-family:system-ui,sans-serif;width:100%;box-sizing:border-box}.dtn-site-footer a{color:#fff;font-weight:600;text-decoration:none;margin:0 8px}</style><style>button{box-sizing:border-box}label[for],.browse-btn,.upload-btn{text-align:center}</style></head>
+<body><nav class="dtn-site-nav"><a class="dtn-brand" href="/"><img src="/favicon.png" alt="">DevTools Ninja</a><div class="dtn-links"><a href="/">Home</a><a href="/#tools">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav>
     <header>
         <div class="navbar">
             <div class="logo">
@@ -910,7 +910,7 @@
             }
             // Canvas of currentImage with the preview filter baked in.
             function exportCanvas(callback) {
-                if (!currentImage) { alert('Upload an image first.'); return; }
+                if (!currentImage) { showInlineError('Upload an image first.'); return; }
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
@@ -921,7 +921,7 @@
                     ctx.drawImage(img, 0, 0);
                     callback(canvas);
                 };
-                img.onerror = function() { alert('The current image could not be read. Please load it again.'); };
+                img.onerror = function() { showInlineError('The current image could not be read. Please load it again.'); };
                 img.src = currentImage;
             }
 
@@ -975,7 +975,7 @@
 
             function handleFileSelect(file) {
                 if (!file.type.match('image.*')) {
-                    alert('Please select an image file (JPEG, PNG, etc.)');
+                    showInlineError('Please select an image file (JPEG, PNG, etc.)');
                     fileInput.value = '';
                     return;
                 }
@@ -1443,11 +1443,11 @@
             });
             
             document.getElementById('compress-btn').addEventListener('click', function() {
-                if (!currentImage) { alert('Upload an image first.'); return; }
+                if (!currentImage) { showInlineError('Upload an image first.'); return; }
                 showLoader("Compressing image...");
                 exportCanvas(function(canvas) {
                     canvas.toBlob(function(blob) {
-                        if (!blob) { hideLoader(); alert('Error compressing image'); return; }
+                        if (!blob) { hideLoader(); showInlineError('Error compressing image'); return; }
                         const finish = function(resultBlob) {
                             const reader = new FileReader();
                             reader.onload = () => {
@@ -1458,14 +1458,14 @@
                                 refreshFilterPreview();
                                 hideLoader();
                             };
-                            reader.onerror = () => { hideLoader(); alert('Error compressing image'); };
+                            reader.onerror = () => { hideLoader(); showInlineError('Error compressing image'); };
                             reader.readAsDataURL(resultBlob);
                         };
                         if (typeof Compressor === 'undefined') {
                             // Library blocked: re-encode as JPEG ourselves.
                             canvas.toBlob(function(jpeg) {
                                 if (jpeg) finish(jpeg);
-                                else { hideLoader(); alert('Error compressing image'); }
+                                else { hideLoader(); showInlineError('Error compressing image'); }
                             }, 'image/jpeg', 0.8);
                             return;
                         }
@@ -1480,7 +1480,7 @@
                             error(err) {
                                 console.error(err && err.message);
                                 hideLoader();
-                                alert('Error compressing image');
+                                showInlineError('Error compressing image');
                             }
                         });
                     }, 'image/png');
@@ -1488,10 +1488,10 @@
             });
 
             document.getElementById('download-btn').addEventListener('click', function() {
-                if (!currentImage) { alert('Upload an image first, then download.'); return; }
+                if (!currentImage) { showInlineError('Upload an image first, then download.'); return; }
                 exportCanvas(function(canvas) {
                     canvas.toBlob(function(blob) {
-                        if (!blob) { alert('Download failed. Please try again.'); return; }
+                        if (!blob) { showInlineError('Download failed. Please try again.'); return; }
                         const link = document.createElement('a');
                         link.download = 'edited-image.png';
                         link.href = URL.createObjectURL(blob);
@@ -1523,7 +1523,7 @@
 <p>Browse all <a href="image-tools.html">free image tools</a> or return to the <a href="index.html">DevTools Ninja homepage</a>.</p>
 </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo Editor","url":"https://devtoolsninja.shop/aieditor.html","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-</body>
+<footer class="dtn-site-footer"><div>DevTools Ninja — free browser tools, no sign-up needed.</div><div><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div></footer><script>window.showInlineError=function(m){var e=document.getElementById("dtn-inline-error");if(!e){e=document.createElement("div");e.id="dtn-inline-error";e.setAttribute("role","alert");e.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:9999;background:#b91c1c;color:#fff;padding:12px 18px;border-radius:10px;font:600 14px system-ui;max-width:90vw;text-align:center";document.body.appendChild(e)}e.textContent=m;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(function(){e.style.display="none"},4000)};</script><section style="max-width:800px;margin:24px auto;padding:24px;background:#fff;color:#222;border-radius:12px;font-family:Arial;line-height:1.6"><h2>How to use this photo editor</h2><ol><li>Upload a JPG or PNG image from your device.</li><li>Adjust brightness, contrast, filters and size with the controls.</li><li>Preview the result, then download the edited image.</li></ol><h2>Frequently asked questions</h2><h3>Is my photo uploaded to a server?</h3><p>Editing happens in your browser on your device.</p><h3>Is it free?</h3><p>Yes, no sign-up is needed.</p></section></body>
 </html>
 <style>.cropper-view-box,.cropper-face{border-radius:0!important}.cropper-container{max-width:100%!important}.image-preview{overflow:hidden!important;max-width:100%!important}.tools-panel,.toolbar{position:relative!important;z-index:30!important}@media(max-width:768px){html,body{overflow-x:hidden!important}header,nav{flex-wrap:wrap!important;max-width:100vw;box-sizing:border-box}h1{padding-top:88px!important;line-height:1.15}.editor-row,.editor-container{flex-direction:column!important;max-width:100%!important}.tools-panel{width:100%!important;max-width:100%!important;box-sizing:border-box}img,canvas{max-width:100%}}</style>
 <style>@media(max-width:768px){.cropper-container{width:100%!important;max-width:100%!important;overflow:hidden!important}.image-preview{width:100%!important;overflow:hidden!important;box-sizing:border-box}.editor-container,.editor-row{max-width:100%!important;overflow:hidden;box-sizing:border-box}}</style>
