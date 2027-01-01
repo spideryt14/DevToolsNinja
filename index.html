@@ -625,53 +625,6 @@ nav a:focus {
             font-size: 0.9rem;
         }
         
-        /* Newsletter */
-        .newsletter {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 4rem 0;
-            text-align: center;
-        }
-        
-        .newsletter h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-        }
-        
-        .newsletter p {
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            opacity: 0.9;
-        }
-        
-        .newsletter-form {
-            display: flex;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        
-        .newsletter-form input {
-            flex: 1;
-            padding: 0.8rem 1.2rem;
-            border: none;
-            border-radius: 50px 0 0 50px;
-            font-size: 1rem;
-        }
-        
-        .newsletter-form button {
-            background-color: var(--success);
-            color: white;
-            border: none;
-            padding: 0 1.8rem;
-            border-radius: 0 50px 50px 0;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-        
-        .newsletter-form button:hover {
-            background-color: #3aa8d8;
-        }
-        
         /* Footer */
         footer {
             background-color: var(--dark);
@@ -888,20 +841,6 @@ nav a:focus {
         width: calc(50% - 1rem); /* Changed from 33.33% to 50% */
         min-width: 160px;
         padding: 1.5rem 1rem;
-    }
-    
-    /* Newsletter Form */
-    .newsletter-form {
-        flex-direction: column;
-        gap: 1rem;
-        max-width: 100%; /* Full width on mobile */
-    }
-    
-    .newsletter-form input,
-    .newsletter-form button {
-        border-radius: 50px;
-        width: 100%;
-        padding: 0.9rem 1.5rem; /* Better touch targets */
     }
     
     /* Tools Grid */
@@ -1296,51 +1235,7 @@ nav a:focus {
         </div>
     </section>
 
-  <!-- Newsletter Section -->
-<section class="newsletter">
-  <div class="container">
-    <h3>Stay Updated</h3>
-    <p>Subscribe to our newsletter to get notified about new tools and features</p>
-    
-    <form class="newsletter-form" id="subscribeForm">
-      <input type="email" id="email" placeholder="Your email address" required />
-      <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
-    </form>
-    
-    <p id="responseMsg" style="margin-top: 10px;"></p>
-  </div>
-</section>
 
-<script>
-  document.getElementById("subscribeForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = document.getElementById("email").value;
-    
-    try {
-      const res = await fetch("https://devtoolsninja-backend.onrender.com/api/subscribe", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ email })
-      });
-
-      let data = null;
-      try { data = await res.json(); } catch (parseErr) { data = null; }
-      const msgEl = document.getElementById("responseMsg");
-      if (res.ok && !(data && data.error)) {
-        msgEl.innerText = (data && data.message) || "Thanks for subscribing!";
-        msgEl.style.color = "green";
-      } else {
-        msgEl.innerText = (data && (data.error || data.message)) || "Subscription failed. Please try again later.";
-        msgEl.style.color = "red";
-      }
-    } catch (err) {
-      document.getElementById("responseMsg").innerText = "Something went wrong.";
-      document.getElementById("responseMsg").style.color = "red";
-    }
-  });
-</script>
 
 
     <!-- Footer -->
