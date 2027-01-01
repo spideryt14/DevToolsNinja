@@ -191,20 +191,9 @@ return rest?minutes+' min '+rest+' sec':minutes+' min';
 }
 function animateNumber(id,target,decimals,formatter){
 var el=document.getElementById(id);
-var from=parseFloat(el.dataset.value||'0');
 el.dataset.value=target;
-function render(value){el.textContent=formatter?formatter(value):value.toFixed(decimals);}
-if(reduced||from===target){render(target);return;}
 if(el._raf)cancelAnimationFrame(el._raf);
-var start=null;
-function step(timestamp){
-if(!start)start=timestamp;
-var progress=Math.min((timestamp-start)/350,1);
-var eased=1-Math.pow(1-progress,3);
-render(from+(target-from)*eased);
-if(progress<1)el._raf=requestAnimationFrame(step);
-}
-el._raf=requestAnimationFrame(step);
+el.textContent=formatter?formatter(target):target.toFixed(decimals);
 }
 function syllables(word){
 word=word.toLowerCase().replace(/[^a-z]/g,'');

@@ -36,11 +36,11 @@ nav a{color:#2d3436;text-decoration:none;font-weight:500;margin-left:20px}nav a:
 .dtn-back:active{transform:translateX(-3px) scale(.96)}
 .dtn-back:focus-visible{outline:3px solid #fd79a8;outline-offset:2px}
 .hero{background:linear-gradient(135deg,#6c5ce7,#fd79a8);color:#fff;text-align:center;padding:52px 20px 46px;margin-top:16px}
-.hero h1{margin:0 0 12px;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.2;animation:fadeUp .7s ease both}
-.hero p{max-width:760px;margin:auto;font-size:1.08rem;animation:fadeUp .7s .15s ease both}
+.hero h1{margin:0 0 12px;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.2;animation:none}
+.hero p{max-width:760px;margin:auto;font-size:1.08rem;animation:none}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .wrap{max-width:1200px;margin:auto;padding:28px 20px 10px}
-.panel{background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(45,52,54,.09);padding:24px;margin-bottom:24px;animation:fadeUp .6s ease both}
+.panel{background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(45,52,54,.09);padding:24px;margin-bottom:24px;animation:none}
 label{font-weight:600;display:block;margin-bottom:8px}
 textarea{width:100%;min-height:160px;resize:vertical;border:2px solid #e2ddff;border-radius:12px;padding:14px;font:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s}
 textarea:focus{outline:none;border-color:#6c5ce7;box-shadow:0 0 0 4px rgba(108,92,231,.15)}
@@ -55,7 +55,7 @@ button.small{padding:6px 13px;font-size:.86rem}
 #status.warn{color:#c0392b}
 .empty-note{color:#666;margin:10px 0 0}
 .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:#fff;border-radius:14px;box-shadow:0 8px 22px rgba(45,52,54,.08);padding:18px;position:relative;overflow:hidden;animation:fadeUp .55s ease both;transition:transform .25s,box-shadow .25s}
+.card{background:#fff;border-radius:14px;box-shadow:0 8px 22px rgba(45,52,54,.08);padding:18px;position:relative;overflow:hidden;animation:none;transition:transform .25s,box-shadow .25s}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#6c5ce7,#fd79a8)}
 .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(45,52,54,.14)}
 .card h3{margin:2px 0 4px;font-size:1.08rem}.card .hint{margin:0 0 10px;color:#777;font-size:.86rem}
@@ -80,7 +80,7 @@ footer a{color:#fff;margin:0 10px}
   gtag('js', new Date());
   gtag('config', 'G-0X3TVNWLPT');
 </script>
-</head>
+<style id="dtn-qa-case-fix">.results .card{display:flex;flex-direction:column}.results .card .out{flex:1}.results .card .btns{margin-top:auto;padding-top:12px}</style></head>
 <body>
 <header><div class="header-in"><a class="logo" href="/">DevTools Ninja</a><nav><a href="/">Home</a><a href="blog.html">Blog</a><a href="code-tools.html">Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
 <div class="dtn-back-wrap"><a class="dtn-back" href="/"><span class="arrow" aria-hidden="true">&#8592;</span> Back to Home</a></div>
