@@ -504,9 +504,14 @@
                     qr.make();
                     
                     // Create QR code with specified colors
+                    // Quiet zone: 4 modules of margin (cellSize 2 x 4 = 8 units,
+                    // roughly 10% of the code width) so the pattern never touches
+                    // the edge. Baked into the SVG, so the downloaded PNG (which
+                    // is rendered from this SVG) gets the same white margin.
                     const qrSvg = qr.createSvgTag({
                         scalable: true,
-                        margin: 0,
+                        cellSize: 2,
+                        margin: 8,
                         color: color,
                         bgColor: bgColor
                     });
@@ -516,6 +521,10 @@
                     qrContainer.style.position = 'relative';
                     qrContainer.style.width = `${size}px`;
                     qrContainer.style.height = `${size}px`;
+                    qrContainer.style.backgroundColor = bgColor;
+                    qrContainer.style.borderRadius = '8px';
+                    qrContainer.style.overflow = 'hidden';
+                    qrContainer.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
                     
                     // Add QR code
                     qrContainer.innerHTML = qrSvg;
