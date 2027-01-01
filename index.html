@@ -1528,7 +1528,7 @@ nav a:focus {
   var list = searchBox ? searchBox.querySelector('.suggestion-list') : null;
   if (!list) { list = document.createElement('ul'); list.className = 'suggestion-list'; searchBox.appendChild(list); }
   if (searchBox) { searchBox.style.position = 'relative'; searchBox.style.zIndex = '1002'; }
-  list.style.position = 'absolute'; list.style.top = '100%'; list.style.left = '0'; list.style.width = '100%'; list.style.zIndex = '1003'; list.style.background = '#ffffff'; list.style.color = '#222222'; list.style.textAlign = 'left';
+  list.style.position = 'absolute'; list.style.top = 'calc(100% + 8px)'; list.style.left = '0'; list.style.width = '100%'; list.style.zIndex = '1003'; list.style.textAlign = 'left';
   function normalise(value) { return value.toLowerCase().trim().replace(/\s+/g, ' '); }
   function findMatches(query) {
     var q = normalise(query); if (!q) return [];
@@ -1564,29 +1564,21 @@ nav a:focus {
       .sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); })
       .map(function (item) { return item.tool; });
   }
-  function hideList() { list.innerHTML = ''; list.style.display = 'none'; }
+  var activeIndex = -1; var currentMatches = []; function setActive(i) { var items = list.querySelectorAll('.suggestion-item'); if (!items.length) { activeIndex = -1; return; } activeIndex = ((i % items.length) + items.length) % items.length; items.forEach(function (el, j) { el.classList.toggle('active', j === activeIndex); }); items[activeIndex].scrollIntoView({ block: 'nearest' }); } function hideList() { activeIndex = -1; currentMatches = []; list.innerHTML = ''; list.style.display = 'none'; } function metaFor(tool) { var n = tool.name.toLowerCase(); if (n.indexOf('text to speech') > -1) return { icon: '🔊', cat: 'Code Tools', bg: '#7c3aed' }; if (n.indexOf('image compressor') > -1) return { icon: '🖼️', cat: 'Image Tools', bg: '#2563eb' }; if (n.indexOf('image resizer') > -1) return { icon: '📐', cat: 'Image Tools', bg: '#0891b2' }; if (n.indexOf('background') > -1) return { icon: '🪄', cat: 'Image Tools', bg: '#db2777' }; if (n.indexOf('pdf compressor') > -1) return { icon: '📄', cat: 'PDF Tools', bg: '#dc2626' }; if (n.indexOf('merge pdf') > -1) return { icon: '🗂️', cat: 'PDF Tools', bg: '#ea580c' }; if (n.indexOf('split pdf') > -1) return { icon: '✂️', cat: 'PDF Tools', bg: '#b45309' }; if (n.indexOf('video') > -1) return { icon: '🎬', cat: 'Video Tools', bg: '#9333ea' }; if (n.indexOf('mp3') > -1) return { icon: '🎵', cat: 'Video Tools', bg: '#059669' }; if (n.indexOf('json') > -1) return { icon: '🧩', cat: 'Code Tools', bg: '#ca8a04' }; if (n.indexOf('base64') > -1) return { icon: '🔐', cat: 'Code Tools', bg: '#4f46e5' }; if (n.indexOf('password') > -1) return { icon: '🔑', cat: 'Code Tools', bg: '#16a34a' }; if (n.indexOf('qr') > -1) return { icon: '🔳', cat: 'Code Tools', bg: '#0f766e' }; if (n.indexOf('calculator') > -1 || n.indexOf('bmi') > -1 || n.indexOf('age') > -1) return { icon: '🧮', cat: 'Calculator', bg: '#2563eb' }; if (n.indexOf('pdf') > -1) return { icon: '📄', cat: 'PDF Tools', bg: '#dc2626' }; if (n.indexOf('image') > -1) return { icon: '🖼️', cat: 'Image Tools', bg: '#2563eb' }; return { icon: '🛠️', cat: 'Code Tools', bg: '#374151' }; } function highlightName(name, query) { var safe = name.replace(/&/g, '&amp;').replace(/</g, '&lt;'); var words = normalise(query).split(' ').filter(Boolean).sort(function (a, b) { return b.length - a.length; }); if (!words.length) return safe; var pattern = words.map(function (w) { return w.replace(/[.*+?()|[\]\]/g, function (c) { return '\' + c; }); }).join('|'); try { return safe.replace(new RegExp('(' + pattern + ')', 'gi'), function (m) { return '<mark>' + m + '</mark>'; }); } catch (e) { return safe; } }
   function showSuggestions() {
     if (!normalise(input.value)) { hideList(); return; }
-    var matches = findMatches(input.value); list.innerHTML = '';
+    var matches = findMatches(input.value); currentMatches = matches; activeIndex = matches.length ? 0 : -1; list.innerHTML = '';
     if (!matches.length) {
-      var empty = document.createElement('li'); empty.textContent = 'No tools found';
-      empty.className = 'suggestion-item no-results'; empty.style.color = '#222222'; empty.style.padding = '10px 14px'; list.appendChild(empty);
+      var empty = document.createElement('li'); empty.textContent = 'No tool found'; empty.className = 'suggestion-empty'; list.appendChild(empty);
     } else {
-      matches.forEach(function (tool) {
-        var item = document.createElement('li'); item.textContent = tool.name; item.className = 'suggestion-item'; item.style.color = '#222222'; item.style.padding = '10px 14px'; item.style.cursor = 'pointer';
-        item.addEventListener('click', function () { window.location.href = tool.url; });
-        list.appendChild(item);
-      });
+      matches.forEach(function (tool, idx) { var meta = metaFor(tool); var item = document.createElement('li'); item.className = 'suggestion-item' + (idx === activeIndex ? ' active' : ''); var icon = document.createElement('span'); icon.className = 'suggestion-icon'; icon.style.background = meta.bg; icon.textContent = meta.icon; icon.setAttribute('aria-hidden', 'true'); var text = document.createElement('span'); text.className = 'suggestion-text'; var name = document.createElement('span'); name.className = 'suggestion-name'; name.innerHTML = highlightName(tool.name, input.value); var cat = document.createElement('span'); cat.className = 'suggestion-category'; cat.textContent = meta.cat; text.appendChild(name); text.appendChild(cat); item.appendChild(icon); item.appendChild(text); item.addEventListener('mouseenter', function () { setActive(idx); }); item.addEventListener('click', function () { window.location.href = tool.url; }); list.appendChild(item); });
     }
     list.style.display = 'block';
   }
-  function goToBestMatch() {
-    var matches = findMatches(input.value);
-    if (matches.length) window.location.href = matches[0].url; else showSuggestions();
-  }
+  function goToBestMatch() { var matches = currentMatches.length ? currentMatches : findMatches(input.value); var tool = matches[activeIndex >= 0 ? activeIndex : 0]; if (tool) window.location.href = tool.url; else showSuggestions(); }
   input.addEventListener('input', showSuggestions);
   input.addEventListener('focus', showSuggestions);
-  input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); goToBestMatch(); } });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goToBestMatch(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!currentMatches.length) { showSuggestions(); if (!currentMatches.length) return; setActive(e.key === 'ArrowDown' ? 0 : currentMatches.length - 1); } else { setActive(activeIndex + (e.key === 'ArrowDown' ? 1 : -1)); } } else if (e.key === 'Escape') { e.preventDefault(); hideList(); } });
   if (button) button.addEventListener('click', function (event) { event.preventDefault(); goToBestMatch(); });
   document.addEventListener('click', function (event) { if (searchBox && !searchBox.contains(event.target)) hideList(); });
 })();
