@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none!important}:focus-visible{outline:2px solid #4361ee;outline-offset:2px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Diff Checker – Compare Text Online &amp; Find Differences Free | DevTools Ninja</title>
+<meta name="description" content="Compare two texts online free and find differences by line, word or character. Side-by-side and unified diff views, similarity score, ignore case or whitespace — all in your browser, nothing uploaded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://devtoolsninja.shop/diff-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text Diff Checker – Compare Text Online &amp; Find Differences Free | DevTools Ninja">
+<meta property="og:description" content="Compare two texts by line, word or character with side-by-side and unified diff views and a similarity score. Free, in your browser, nothing uploaded.">
+<meta property="og:url" content="https://devtoolsninja.shop/diff-checker.html">
+<meta property="og:site_name" content="DevTools Ninja">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Text Diff Checker – Compare Text Online &amp; Find Differences Free | DevTools Ninja">
+<meta name="twitter:description" content="Find differences between two texts by line, word or character. Free online diff checker — your text never leaves your device.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0X3TVNWLPT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0X3TVNWLPT');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Text Diff Checker","url":"https://devtoolsninja.shop/diff-checker.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare two texts online and find differences by line, word or character, with side-by-side and unified views and a similarity score."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The comparison runs entirely in your browser, so your text never leaves your device and nothing is uploaded. Files you open are read locally on your device too."}},{"@type":"Question","name":"What is the difference between line, word and character mode?","acceptedAnswer":{"@type":"Answer","text":"Line mode compares whole lines and suits code, lists and documents. Word mode compares individual words, which helps with paragraphs. Character mode compares every character, which shows small edits such as a changed letter or punctuation."}},{"@type":"Question","name":"How is the similarity percentage calculated?","acceptedAnswer":{"@type":"Answer","text":"Similarity is 2 multiplied by the number of unchanged tokens, divided by the total tokens in both texts, multiplied by 100. Tokens are lines, words or characters depending on the mode you choose."}}]}]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#f4f6fb;color:#222;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #e5e8f0;position:sticky;top:0;z-index:50}.header-inner{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#1a1a2e;font-size:1.3rem;font-weight:800}.logo img{width:36px;height:36px;border-radius:8px}.logo span{color:#4361ee}
+nav{display:flex;gap:22px}nav a{color:#333;text-decoration:none;font-weight:600}nav a:hover{color:#4361ee}.hamburger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:#333}
+.wrap{max-width:1150px;margin:auto;padding:26px 20px 50px}.back-wrap{text-align:center;margin:4px 0 20px}
+.back-home{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:2px solid #4361ee;border-radius:999px;color:#4361ee;background:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(67,97,238,.18);transition:transform .25s,background .25s,color .25s}.back-home .arr{display:inline-block;transition:transform .25s}.back-home:hover{background:#4361ee;color:#fff;transform:translateY(-2px)}.back-home:hover .arr{transform:translateX(-4px)}.back-home:active{transform:scale(.97)}
+h1{text-align:center;font-size:2.6rem;color:#1a1a2e}.intro{text-align:center;max-width:760px;margin:10px auto 24px;color:#555}
+.card{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(20,30,80,.08);padding:24px;animation:rise .5s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:18px}label.lab{font-weight:700;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:210px;padding:13px;border:2px solid #e0e5f2;border-radius:12px;font-family:Consolas,Menlo,monospace;font-size:.95rem;resize:vertical;background:#fbfcff}textarea:focus{border-color:#4361ee}
+.counts{color:#667;font-size:.88rem;margin:6px 0 8px}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+button,.filebtn{border:2px solid #c9d4ff;background:#fff;color:#4361ee;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:.92rem;transition:transform .15s,background .15s,color .15s;display:inline-block}button:hover,.filebtn:hover{background:#4361ee;color:#fff;transform:translateY(-1px)}button:active,.filebtn:active{transform:scale(.96)}
+button.primary{background:#4361ee;color:#fff;padding:11px 26px;font-size:1rem}button.on{background:#4361ee;color:#fff}.filename{font-size:.85rem;color:#27864a;word-break:break-all}
+.controls{margin:20px 0;display:grid;gap:14px}.group{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.group b{margin-right:2px}.check{display:inline-flex;gap:7px;align-items:center;background:#eef1fd;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:.92rem}.check input{width:17px;height:17px;accent-color:#4361ee}
+.msg{min-height:1.5em;color:#b3261e;font-weight:600;margin:8px 0}.ok{color:#27864a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 8px}.stat{background:#eef1fd;border-radius:12px;text-align:center;padding:14px 6px}.stat .num{font-size:1.7rem;font-weight:800;color:#4361ee}.stat .cap{font-size:.82rem;color:#667}
+.bar{height:14px;background:#e3e8f7;border-radius:999px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4361ee,#2ec4b6);border-radius:999px;transition:width .7s ease}.def{font-size:.86rem;color:#667;margin-bottom:14px}
+.result{border:2px solid #e0e5f2;border-radius:12px;overflow:auto;max-height:560px;background:#fff;font-family:Consolas,Menlo,monospace;font-size:.9rem}
+table.diff{width:100%;border-collapse:collapse}table.diff td{padding:5px 9px;vertical-align:top;white-space:pre-wrap;word-break:break-word;width:50%}td.no{width:44px!important;text-align:right;color:#98a2b8;background:#f7f8fc;user-select:none}
+.add{background:#e2f6e5}.del{background:#fde3e1}.same{background:#fff}.emptycell{background:#f4f5f9}
+.uni{padding:12px;white-space:pre-wrap;word-break:break-word}.uni .ln{display:block;padding:2px 8px;border-radius:4px}.tok{padding:1px 2px;border-radius:4px}.panes{display:grid;grid-template-columns:1fr 1fr}.pane{padding:14px;white-space:pre-wrap;word-break:break-word}.pane:first-child{border-right:2px solid #e0e5f2}.pane h3{font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:8px;color:#555}
+.hidden-note{color:#667;font-style:italic;padding:8px 12px;font-family:Arial,sans-serif}
+section.info{max-width:860px;margin:34px auto 0}section.info h2{margin:22px 0 8px;color:#1a1a2e}section.info ol{margin-left:22px}section.info p{color:#444;margin-bottom:10px}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-top:12px}.related a{background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:#222;box-shadow:0 5px 18px rgba(20,30,80,.07);transition:transform .2s}.related a:hover{transform:translateY(-3px)}.related b{color:#4361ee;display:block;margin-bottom:4px}.related span{font-size:.9rem;color:#555}
+.hist button{font-weight:600;text-align:left}footer{text-align:center;padding:28px 18px;color:#667}footer a{color:#4361ee;text-decoration:none;margin:0 6px}
+kbd{background:#eef1fd;border:1px solid #c9d4ff;border-radius:5px;padding:1px 7px;font-family:Consolas,monospace}
+@media(max-width:760px){h1{font-size:2rem}.inputs,.panes{grid-template-columns:1fr}.pane:first-child{border-right:0;border-bottom:2px solid #e0e5f2}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:16px}
+.hamburger{display:block}nav{display:none;position:absolute;top:61px;right:0;left:0;background:#fff;flex-direction:column;padding:14px 22px;gap:13px;border-bottom:1px solid #e5e8f0;box-shadow:0 12px 24px rgba(0,0,0,.08)}nav.show{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="/"><img src="/favicon.png" alt="DevTools Ninja logo">DevTools <span>Ninja</span></a>
+<button class="hamburger" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+<nav id="navLinks"><a href="/">Home</a><a href="/#tools">All Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+</div></header>
+<div class="wrap">
+<div class="back-wrap"><a class="back-home" href="https://devtoolsninja.shop/"><span class="arr">←</span> Back to Home</a></div>
+<h1>Text Diff Checker</h1>
+<p class="intro">Compare two texts and find every difference — by line, word or character — with side-by-side and unified views and a similarity score. It all runs in your browser: your text never leaves your device and nothing is uploaded.</p>
+<main class="card">
+<div class="inputs">
+<div><label class="lab" for="textA">Original text</label>
+<textarea id="textA" placeholder="Paste the original text here…"></textarea>
+<div class="counts" id="countsA">0 characters · 0 words · 0 lines</div>
+<div class="row"><button type="button" data-paste="A">Paste</button><label class="filebtn">Open file<input type="file" id="fileA" accept=".txt,.md,.json,.csv,.html,.js,.css,text/plain" hidden></label><button type="button" data-clear="A">Clear</button><span class="filename" id="nameA"></span></div></div>
+<div><label class="lab" for="textB">Changed text</label>
+<textarea id="textB" placeholder="Paste the changed text here…"></textarea>
+<div class="counts" id="countsB">0 characters · 0 words · 0 lines</div>
+<div class="row"><button type="button" data-paste="B">Paste</button><label class="filebtn">Open file<input type="file" id="fileB" accept=".txt,.md,.json,.csv,.html,.js,.css,text/plain" hidden></label><button type="button" data-clear="B">Clear</button><span class="filename" id="nameB"></span></div></div>
+</div>
+<div class="controls">
+<div class="group"><b>Compare by:</b>
+<button type="button" class="mode on" data-mode="lines">Lines</button><button type="button" class="mode" data-mode="words">Words</button><button type="button" class="mode" data-mode="chars">Characters</button>
+<b style="margin-left:10px">View:</b>
+<button type="button" class="view on" data-view="side">Side by side</button><button type="button" class="view" data-view="unified">Unified</button></div>
+<div class="group">
+<label class="check"><input type="checkbox" id="optAuto" checked> Auto-compare as I type</label>
+<label class="check"><input type="checkbox" id="optCase"> Ignore case</label>
+<label class="check"><input type="checkbox" id="optSpace"> Ignore whitespace</label>
+<label class="check"><input type="checkbox" id="optOnly"> Show only differences</label></div>
+<div class="group">
+<button type="button" class="primary" id="btnCompare">Compare</button>
+<button type="button" id="btnSwap">⇄ Swap sides</button>
+<button type="button" id="btnSample">Sample text</button>
+<button type="button" id="btnClearAll">Clear all</button>
+<span>Shortcut: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to compare</span></div>
+</div>
+<p class="msg" id="msg" role="status">Enter text on both sides, or load the sample, to see the differences.</p>
+<div class="stats">
+<div class="stat"><div class="num" id="stSim">—</div><div class="cap">Similarity</div></div>
+<div class="stat"><div class="num" id="stAdd">0</div><div class="cap">Added</div></div>
+<div class="stat"><div class="num" id="stDel">0</div><div class="cap">Removed</div></div>
+<div class="stat"><div class="num" id="stSame">0</div><div class="cap">Unchanged</div></div></div>
+<div class="bar" aria-hidden="true"><i id="simBar"></i></div>
+<p class="def">Similarity = 2 × unchanged ÷ (original + changed) × 100, counting lines, words or characters according to the mode. Added lines are green, removed lines are red.</p>
+<div class="result" id="result"><p class="hidden-note">Your diff will appear here.</p></div>
+<div class="group" style="margin-top:16px">
+<button type="button" id="btnCopyDiff">Copy diff</button>
+<button type="button" id="btnCopySummary">Copy summary</button>
+<button type="button" id="btnDlTxt">Download .txt</button>
+<button type="button" id="btnDlDiff">Download .diff</button></div>
+<h2 style="margin:24px 0 6px;font-size:1.15rem">Comparison history (this session only)</h2>
+<p class="def">Kept only in memory for this browser session — never stored or sent anywhere. Click an entry to restore it.</p>
+<div class="row hist" id="history"><span class="def">No history yet. Press Compare to add an entry.</span></div>
+<div class="row" style="margin-top:10px"><button type="button" id="btnClearHist">Clear history</button></div>
+</main>
+<section class="info">
+<h2>How to use this text diff checker</h2>
+<ol><li>Paste or type the original text on the left and the changed text on the right, or open a text file (.txt, .md, .json, .csv, .html, .js or .css, up to 2 MB) on either side.</li>
+<li>Choose whether to compare by lines, words or characters. Line mode suits code and lists; word and character modes suit paragraphs and small edits.</li>
+<li>Results update as you type, or press Compare (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>). Switch between side-by-side and unified views, and use ignore case or ignore whitespace if those differences do not matter.</li>
+<li>Copy the diff or summary, or download it as a .txt or .diff file. Browse more in our <a href="code-tools.html">Code Tools collection</a> or return to the <a href="/">DevTools Ninja homepage</a>.</li></ol>
+<h2>Frequently asked questions</h2>
+<h3>Is my text uploaded anywhere?</h3><p>No. The comparison runs entirely in your browser, so your text never leaves your device and nothing is uploaded. Files you open are read locally on your device too.</p>
+<h3>What is the difference between line, word and character mode?</h3><p>Line mode compares whole lines and suits code, lists and documents. Word mode compares individual words, which helps with paragraphs. Character mode compares every character, which shows small edits such as a changed letter or punctuation.</p>
+<h3>How is the similarity percentage calculated?</h3><p>Similarity is 2 multiplied by the number of unchanged tokens, divided by the total tokens in both texts, multiplied by 100. Tokens are lines, words or characters depending on the mode you choose.</p>
+<h2>Related tools</h2>
+<div class="related">
+<a href="json-formatter.html"><b>JSON Formatter &amp; Validator</b><span>Format, beautify and validate JSON before comparing versions.</span></a>
+<a href="case-converter.html"><b>Case Converter</b><span>Change text to upper, title, camelCase and more.</span></a>
+<a href="word-counter.html"><b>Word Counter</b><span>Count words, characters and reading time.</span></a>
+<a href="base64-encoder-decoder.html"><b>Base64 Encoder / Decoder</b><span>Encode and decode Base64 text and files.</span></a>
+</div></section>
+</div>
+<footer><a href="/">DevTools Ninja</a>·<a href="/#tools">All Tools</a>·<a href="/blog.html">Blog</a>·<a href="/about.html">About</a>·<a href="/contact.html">Contact</a><p>Free browser tools. No sign-up needed.</p></footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var A=$('textA'),B=$('textB'),msg=$('msg'),result=$('result');
+var mode='lines',view='side',lastOps=null,lastStats=null,history=[],timer=null;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function counts(t){var w=t.trim()?t.trim().split(/\s+/).length:0;var l=t?t.split('\n').length:0;return t.length+' characters · '+w+' words · '+l+' lines';}
+function refreshCounts(){$('countsA').textContent=counts(A.value);$('countsB').textContent=counts(B.value);}
+function tokenise(text){
+ if(mode==='lines')return text===''?[]:text.split('\n');
+ if(mode==='words')return text.match(/\S+/g)||[];
+ var ch=Array.from(text);
+ if($('optSpace').checked)ch=ch.filter(function(c){return !/\s/.test(c);});
+ return ch;
+}
+function norm(tok){
+ var t=tok;
+ if(mode==='lines'&&$('optSpace').checked)t=t.trim().replace(/\s+/g,' ');
+ if($('optCase').checked)t=t.toLowerCase();
+ return t;
+}
+function diff(a,b){
+ var n=a.length,m=b.length,na=a.map(norm),nb=b.map(norm);
+ var dp=new Uint32Array((n+1)*(m+1));
+ for(var i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)dp[i*(m+1)+j]=na[i]===nb[j]?dp[(i+1)*(m+1)+j+1]+1:Math.max(dp[(i+1)*(m+1)+j],dp[i*(m+1)+j+1]);
+ var ops=[];i=0;j=0;
+ while(i<n&&j<m){if(na[i]===nb[j]){ops.push({t:'same',a:a[i],b:b[j],ai:i+1,bi:j+1});i++;j++;}
+ else if(dp[(i+1)*(m+1)+j]>=dp[i*(m+1)+j+1]){ops.push({t:'del',a:a[i],ai:i+1});i++;}
+ else{ops.push({t:'add',b:b[j],bi:j+1});j++;}}
+ while(i<n){ops.push({t:'del',a:a[i],ai:i+1});i++;}
+ while(j<m){ops.push({t:'add',b:b[j],bi:j+1});j++;}
+ return ops;
+}
+function animateNum(el,to,suffix){
+ var from=parseFloat(el.dataset.v||'0');el.dataset.v=to;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=(suffix==='%'?to.toFixed(1):Math.round(to))+suffix;return;}
+ var start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/550);var v=from+(to-from)*p;el.textContent=(suffix==='%'?v.toFixed(1):Math.round(v))+suffix;if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+}
+function setStats(sim,add,del,same){
+ if(sim===null){$('stSim').textContent='—';$('stSim').dataset.v=0;$('simBar').style.width='0%';}
+ else{animateNum($('stSim'),sim,'%');$('simBar').style.width=sim+'%';}
+ animateNum($('stAdd'),add,'');animateNum($('stDel'),del,'');animateNum($('stSame'),same,'');
+}
+function render(ops){
+ var only=$('optOnly').checked,hidden=0,html='';
+ if(mode!=='lines'){
+  var joiner=mode==='words'?' ':'';
+  function pane(side){
+   var out=[];
+   ops.forEach(function(o){
+    if(o.t==='same'){if(only){hidden++;return;}out.push('<span class="tok same">'+esc(o.a)+'</span>');}
+    else if(side==='left'&&o.t==='del')out.push('<span class="tok del">'+esc(o.a)+'</span>');
+    else if(side==='right'&&o.t==='add')out.push('<span class="tok add">'+esc(o.b)+'</span>');
+   });
+   return out.join(joiner)||'<span class="hidden-note">Nothing to show.</span>';
+  }
+  if(view==='side'){html='<div class="panes"><div class="pane"><h3>Original</h3>'+pane('left')+'</div><div class="pane"><h3>Changed</h3>'+pane('right')+'</div></div>';}
+  else{var out=[];ops.forEach(function(o){
+    if(o.t==='same'){if(only){hidden++;return;}out.push('<span class="tok same">'+esc(o.a)+'</span>');}
+    else if(o.t==='del')out.push('<span class="tok del">-'+esc(o.a)+'</span>');
+    else out.push('<span class="tok add">+'+esc(o.b)+'</span>');});
+   html='<div class="uni">'+(out.join(joiner)||'Nothing to show.')+'</div>';}
+ }else if(view==='unified'){
+  var rows=[];
+  ops.forEach(function(o){
+   if(o.t==='same'){if(only){hidden++;return;}rows.push('<span class="ln same">  '+esc(o.a)+'</span>');}
+   else if(o.t==='del')rows.push('<span class="ln del">- '+esc(o.a)+'</span>');
+   else rows.push('<span class="ln add">+ '+esc(o.b)+'</span>');});
+  html='<div class="uni">'+(rows.join('')||'Nothing to show.')+'</div>';
+ }else{
+  var trs=[],k=0;
+  while(k<ops.length){
+   var o=ops[k];
+   if(o.t==='same'){if(only)hidden++;else trs.push('<tr><td class="no">'+o.ai+'</td><td class="same">'+esc(o.a)+'</td><td class="no">'+o.bi+'</td><td class="same">'+esc(o.b)+'</td></tr>');k++;}
+   else{var dels=[],adds=[];
+    while(k<ops.length&&ops[k].t!=='same'){if(ops[k].t==='del')dels.push(ops[k]);else adds.push(ops[k]);k++;}
+    var mx=Math.max(dels.length,adds.length);
+    for(var r=0;r<mx;r++){var d=dels[r],ad=adds[r];
+     trs.push('<tr><td class="no">'+(d?d.ai:'')+'</td><td class="'+(d?'del':'emptycell')+'">'+(d?esc(d.a):'')+'</td><td class="no">'+(ad?ad.bi:'')+'</td><td class="'+(ad?'add':'emptycell')+'">'+(ad?esc(ad.b):'')+'</td></tr>');}}
+  }
+  html='<table class="diff">'+(trs.join('')||'<tr><td>Nothing to show.</td></tr>')+'</table>';
+ }
+ if(only&&hidden>0)html+='<p class="hidden-note">'+hidden+' unchanged '+(mode==='lines'?'line':mode==='words'?'word':'character')+(hidden===1?' is':'s are')+' hidden.</p>';
+ result.innerHTML=html;
+}
+function compare(manual){
+ refreshCounts();
+ var a=A.value,b=B.value;
+ if(a===''&&b===''){lastOps=null;lastStats=null;setStats(null,0,0,0);result.innerHTML='<p class="hidden-note">Enter text on at least one side to compare.</p>';msg.textContent='Both sides are empty — enter some text, or load the sample.';msg.className='msg';return;}
+ var ta=tokenise(a),tb=tokenise(b);
+ if(ta.length*tb.length>4000000){msg.textContent='That is a lot of text to compare at once. Please try smaller pieces so your browser stays responsive — your last result is still shown below.';msg.className='msg';return;}
+ var ops=diff(ta,tb),add=0,del=0,same=0;
+ ops.forEach(function(o){if(o.t==='add')add++;else if(o.t==='del')del++;else same++;});
+ var total=ta.length+tb.length,sim=total?200*same/total:100;
+ lastOps=ops;lastStats={sim:sim,add:add,del:del,same:same};
+ setStats(sim,add,del,same);render(ops);
+ msg.textContent=a===b?'The two texts are identical.':'Comparison complete: '+add+' added, '+del+' removed, '+same+' unchanged.';
+ msg.className='msg ok';
+ if(manual)addHistory(sim);
+}
+function schedule(){refreshCounts();if(!$('optAuto').checked)return;clearTimeout(timer);timer=setTimeout(function(){compare(false);},300);}
+function addHistory(sim){
+ history.unshift({time:new Date().toLocaleTimeString(),mode:mode,sim:sim,a:A.value,b:B.value});
+ if(history.length>12)history.pop();
+ renderHistory();
+}
+function renderHistory(){
+ var box=$('history');box.innerHTML='';
+ if(!history.length){box.innerHTML='<span class="def">No history yet. Press Compare to add an entry.</span>';return;}
+ history.forEach(function(h,idx){
+  var btn=document.createElement('button');btn.type='button';
+  btn.textContent=h.time+' · '+h.mode+' · '+h.sim.toFixed(1)+'% · "'+h.a.slice(0,40)+'" → "'+h.b.slice(0,40)+'"';
+  btn.addEventListener('click',function(){A.value=h.a;B.value=h.b;setMode(h.mode);compare(false);msg.textContent='Restored from history.';msg.className='msg ok';});
+  box.appendChild(btn);
+ });
+}
+function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(function(x){x.classList.toggle('on',x.dataset.mode===m);});}
+function plainDiff(){
+ if(!lastOps)return '';
+ return lastOps.map(function(o){return o.t==='same'?'  '+o.a:o.t==='del'?'- '+o.a:'+ '+o.b;}).join('\n');
+}
+function feedback(text){msg.textContent=text;msg.className='msg ok';}
+function copyText(t,label){
+ if(!t){msg.textContent='Nothing to copy yet — run a comparison first.';msg.className='msg';return;}
+ function done(){feedback(label+' copied to your clipboard.');}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy was blocked by your browser. Please select the result and copy it manually.';msg.className='msg';}ta.remove();}
+}
+function download(name){
+ var t=plainDiff();
+ if(!t){msg.textContent='Nothing to download yet — run a comparison first.';msg.className='msg';return;}
+ var blob=new Blob([t],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
+ var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},500);
+ feedback('Downloaded '+name+'.');
+}
+[A,B].forEach(function(el){el.addEventListener('input',schedule);});
+['optCase','optSpace','optOnly'].forEach(function(id){$(id).addEventListener('change',function(){compare(false);});});
+document.querySelectorAll('.mode').forEach(function(btn){btn.addEventListener('click',function(){setMode(btn.dataset.mode);compare(false);});});
+document.querySelectorAll('.view').forEach(function(btn){btn.addEventListener('click',function(){view=btn.dataset.view;document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x===btn);});if(lastOps)render(lastOps);else compare(false);});});
+$('btnCompare').addEventListener('click',function(){compare(true);});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();compare(true);}});
+$('btnSwap').addEventListener('click',function(){var t=A.value;A.value=B.value;B.value=t;var n=$('nameA').textContent;$('nameA').textContent=$('nameB').textContent;$('nameB').textContent=n;compare(false);feedback('Sides swapped.');});
+$('btnSample').addEventListener('click',function(){
+ A.value='Project update\nThe meeting is on Monday at 10 am.\nPlease bring the report.\nBudget: 500 dollars\nSee you there.';
+ B.value='Project update\nThe meeting is on Tuesday at 11 am.\nPlease bring the final report.\nSee you there.\nThanks!';
+ $('nameA').textContent='';$('nameB').textContent='';compare(false);feedback('Sample text loaded.');});
+$('btnClearAll').addEventListener('click',function(){A.value='';B.value='';$('nameA').textContent='';$('nameB').textContent='';compare(false);});
+document.querySelectorAll('[data-clear]').forEach(function(btn){btn.addEventListener('click',function(){var s=btn.dataset.clear;(s==='A'?A:B).value='';$('name'+s).textContent='';schedule();});});
+document.querySelectorAll('[data-paste]').forEach(function(btn){btn.addEventListener('click',function(){
+ var target=btn.dataset.paste==='A'?A:B;
+ if(!navigator.clipboard||!navigator.clipboard.readText){msg.textContent='Paste is not available in this browser — please click in the box and press Ctrl+V instead.';msg.className='msg';target.focus();return;}
+ navigator.clipboard.readText().then(function(t){target.value=t;schedule();feedback('Pasted from your clipboard.');},function(){msg.textContent='Clipboard permission was denied — please click in the box and press Ctrl+V instead.';msg.className='msg';target.focus();});});});
+function handleFile(input,target,nameEl){
+ input.addEventListener('change',function(){
+  var f=input.files[0];if(!f)return;
+  var ok=/\.(txt|md|json|csv|html|js|css)$/i.test(f.name);
+  if(!ok){msg.textContent='That file type is not supported. Please choose a .txt, .md, .json, .csv, .html, .js or .css text file.';msg.className='msg';input.value='';return;}
+  if(f.size>2*1024*1024){msg.textContent='That file is larger than 2 MB. Please choose a smaller text file.';msg.className='msg';input.value='';return;}
+  var reader=new FileReader();
+  reader.onload=function(){target.value=String(reader.result||'');nameEl.textContent=f.name;schedule();feedback('Loaded '+f.name+' locally — it was not uploaded.');};
+  reader.onerror=function(){msg.textContent='Sorry, that file could not be read. Please try another text file.';msg.className='msg';};
+  reader.readAsText(f);input.value='';
+ });
+}
+handleFile($('fileA'),A,$('nameA'));handleFile($('fileB'),B,$('nameB'));
+$('btnCopyDiff').addEventListener('click',function(){copyText(plainDiff(),'Diff');});
+$('btnCopySummary').addEventListener('click',function(){
+ if(!lastStats){msg.textContent='Nothing to copy yet — run a comparison first.';msg.className='msg';return;}
+ copyText('Text diff summary ('+mode+'): similarity '+lastStats.sim.toFixed(1)+'%, '+lastStats.add+' added, '+lastStats.del+' removed, '+lastStats.same+' unchanged.','Summary');});
+$('btnDlTxt').addEventListener('click',function(){download('text-diff.txt');});
+$('btnDlDiff').addEventListener('click',function(){download('text-diff.diff');});
+$('btnClearHist').addEventListener('click',function(){history=[];renderHistory();feedback('History cleared.');});
+refreshCounts();
+})();
+</script>
+</body>
+</html>
